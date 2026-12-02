@@ -1030,19 +1030,53 @@
         }
 
         /* ============================================================
-           10. PRINT MEDIA STYLES (A4 Standard Pixel-Perfect - Tối đa 2 Trang)
+           10. PRINT MEDIA STYLES (Ép cứng Mục I–V vào 1 Trang A4; Trang 2 chỉ mở khi có ảnh Mục VI)
            ============================================================ */
         @page {
             size: A4 portrait;
-            margin: 8mm 10mm;
+            margin: 6mm 8mm;
         }
+
+        /* Trạng thái đo chiều cao chuẩn A4 trước khi in */
+        body.is-preparing-print .page-container {
+            max-width: 733px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        body.is-preparing-print .document-paper {
+            padding: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        body.is-preparing-print .exec-header { padding-bottom: 5px !important; margin-bottom: 6px !important; }
+        body.is-preparing-print .exec-eagle-logo { height: 32px !important; }
+        body.is-preparing-print .exec-main-title { font-size: 18.5px !important; margin-bottom: 3px !important; }
+        body.is-preparing-print .exec-card { margin-bottom: 5px !important; padding: 6px 10px !important; }
+        body.is-preparing-print .exec-card-head { padding-bottom: 3px !important; margin-bottom: 5px !important; }
+        body.is-preparing-print .exec-card-title-vi { font-size: 12px !important; }
+        body.is-preparing-print .data-row { padding: 2.5px 6px !important; grid-template-columns: 150px 1fr !important; }
+        body.is-preparing-print .data-label { font-size: 10px !important; }
+        body.is-preparing-print .data-value,
+        body.is-preparing-print .product-highlight-box,
+        body.is-preparing-print .scope-statement-box { font-size: 11px !important; line-height: 1.32 !important; }
+        body.is-preparing-print .factory-name-main { font-size: 13px !important; }
+        body.is-preparing-print .criteria-unified-box { padding: 6px 9px !important; }
+        body.is-preparing-print .gender-card { padding: 5px 8px !important; }
+        body.is-preparing-print .gender-row { padding: 1.5px 0 !important; font-size: 10.5px !important; }
+        body.is-preparing-print .criteria-extra-row { padding: 2px 0 !important; font-size: 10.5px !important; }
+        body.is-preparing-print .finance-breakdown-grid { gap: 5px !important; margin-bottom: 5px !important; }
+        body.is-preparing-print .finance-box { padding: 4px 4px !important; }
+        body.is-preparing-print .finance-box-val { font-size: 13px !important; }
+        body.is-preparing-print .clause-list { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 3px 10px !important; }
+        body.is-preparing-print .clause-item { padding: 2.5px 4px !important; font-size: 10.2px !important; line-height: 1.3 !important; border: none !important; border-bottom: 1px dashed #e2e8f0 !important; background: transparent !important; }
+        body.is-preparing-print .exec-footer { margin-top: 6px !important; padding-top: 4px !important; }
 
         @media print {
             body {
                 background: #ffffff !important;
                 color: #000000 !important;
-                font-size: 9.5pt;
-                line-height: 1.35;
+                font-size: 9pt;
+                line-height: 1.3;
             }
 
             .no-print {
@@ -1073,17 +1107,17 @@
             }
 
             .exec-header {
-                padding-bottom: 6px !important;
-                margin-bottom: 8px !important;
+                padding-bottom: 5px !important;
+                margin-bottom: 6px !important;
             }
 
             .exec-eagle-logo {
-                height: 36px !important;
+                height: 32px !important;
             }
 
             .exec-main-title {
-                font-size: 20px !important;
-                margin-bottom: 4px !important;
+                font-size: 18.5px !important;
+                margin-bottom: 3px !important;
                 color: #008080 !important;
                 -webkit-text-fill-color: #008080 !important;
                 background: none !important;
@@ -1091,7 +1125,7 @@
             }
 
             .exec-card-title-vi {
-                font-size: 12.5px !important;
+                font-size: 12px !important;
                 color: #008080 !important;
                 -webkit-text-fill-color: #008080 !important;
                 background: none !important;
@@ -1102,104 +1136,106 @@
                 page-break-inside: avoid;
                 box-shadow: none !important;
                 border: 1px solid #cbd5e1 !important;
-                margin-bottom: 7px !important;
-                padding: 8px 11px !important;
+                margin-bottom: 5px !important;
+                padding: 6px 10px !important;
             }
 
             .exec-card-head {
-                padding-bottom: 4px !important;
-                margin-bottom: 6px !important;
+                padding-bottom: 3px !important;
+                margin-bottom: 5px !important;
             }
 
             .data-row {
-                padding: 3.5px 7px !important;
-                grid-template-columns: 160px 1fr !important;
+                padding: 2.5px 6px !important;
+                grid-template-columns: 150px 1fr !important;
             }
 
             .data-label {
-                font-size: 10.5px !important;
+                font-size: 10px !important;
             }
 
             .data-value, .product-highlight-box, .scope-statement-box {
-                font-size: 11.5px !important;
-                line-height: 1.4 !important;
+                font-size: 11px !important;
+                line-height: 1.32 !important;
             }
 
             .factory-name-main {
-                font-size: 14px !important;
+                font-size: 13px !important;
             }
 
-            .gender-card {
+            .criteria-unified-box {
                 padding: 6px 9px !important;
             }
 
-            .gender-row {
-                padding: 2px 0 !important;
-                font-size: 11px !important;
+            .gender-card {
+                padding: 5px 8px !important;
             }
 
-            .crit-pill-item {
-                padding: 4px 8px !important;
+            .gender-row {
+                padding: 1.5px 0 !important;
+                font-size: 10.5px !important;
+            }
+
+            .criteria-extra-row {
+                padding: 2px 0 !important;
+                font-size: 10.5px !important;
             }
 
             .finance-breakdown-grid {
-                gap: 6px !important;
-                margin-bottom: 6px !important;
+                gap: 5px !important;
+                margin-bottom: 5px !important;
             }
 
             .finance-box {
-                padding: 5px 4px !important;
+                padding: 4px 4px !important;
             }
 
             .finance-box-val {
-                font-size: 13.5px !important;
+                font-size: 13px !important;
+            }
+
+            .clause-list {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 3px 10px !important;
             }
 
             .clause-item {
-                padding: 4px 8px !important;
-                font-size: 11px !important;
-                line-height: 1.35 !important;
+                padding: 2.5px 4px !important;
+                font-size: 10.2px !important;
+                line-height: 1.3 !important;
+                border: none !important;
+                border-bottom: 1px dashed #e2e8f0 !important;
+                background: transparent !important;
+            }
+
+            /* Trang 2 chỉ mở khi có Hình ảnh Mục VI */
+            .page-break-print {
+                page-break-before: always !important;
+                break-before: page !important;
+                margin-top: 0 !important;
             }
 
             .gallery-grid {
                 grid-template-columns: repeat(2, 1fr) !important;
-                gap: 8px !important;
+                gap: 10px !important;
             }
 
             .gallery-card {
-                aspect-ratio: 16/10 !important;
-                max-height: 185px !important;
+                aspect-ratio: 4/3 !important;
+                max-height: 290px !important;
             }
 
             .gallery-card-hint {
                 display: none !important;
             }
 
-            .exec-auth-block {
-                margin-top: 8px !important;
-                padding-top: 8px !important;
-            }
-
-            .auth-col-single {
-                min-height: 84px !important;
-                padding: 8px 12px !important;
-            }
-
-            .auth-commitment {
-                font-size: 10.5px !important;
-                margin: 4px 0 6px 0 !important;
-            }
-
-            .auth-sign-space {
-                padding-top: 10px !important;
-            }
-
             .exec-footer {
-                margin-top: 8px !important;
-                padding-top: 5px !important;
+                margin-top: 6px !important;
+                padding-top: 4px !important;
             }
 
-            .gender-card, .data-row, .crit-pill-item, .finance-box, .clause-item, .crit-inline-defaults {
+            .gender-card, .data-row, .crit-pill-item, .finance-box, .clause-item, .criteria-unified-box {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
@@ -1320,7 +1356,7 @@
                 <span class="btn-label-desktop">SAO CHÉP LIÊN KẾT ZALO</span>
                 <span class="btn-label-mobile" style="display:none;">COPY LINK</span>
             </button>
-            <button type="button" class="btn-act btn-act-print" onclick="window.print()">
+            <button type="button" class="btn-act btn-act-print" onclick="printJobOrderA4()">
                 <span>🖨️</span>
                 <span class="btn-label-desktop">IN / XUẤT PDF (A4)</span>
                 <span class="btn-label-mobile" style="display:none;">IN A4</span>
@@ -1340,6 +1376,8 @@
     <main class="page-container">
         <article class="document-paper">
             <div class="content-layer">
+                <!-- KHỐI TRANG 1: TOÀN BỘ THÔNG TIN (Header + Mục I đến V) -->
+                <div id="page1TextContainer">
 
                 <!-- 1. MASTER HEADER (Logo Đại Bàng Canh Giữa) -->
                 <header class="exec-header">
@@ -1690,9 +1728,19 @@
                 </section>
                 {% endif %}
 
-                <!-- MỤC VI: HÌNH ẢNH THỰC TẾ NHÀ XƯỞNG & SẢN PHẨM (Nén gọn trong tối đa 2 trang A4) -->
+                {% if not (images and images|length > 0) %}
+                <!-- CHÂN TRANG GỌN GÀNG TRÊN TRANG 1 KHI KHÔNG CÓ ẢNH -->
+                <footer class="exec-footer">
+                    <span>MÃ HỒ SƠ: {{ job.code }}</span>
+                    <span class="footer-divider-dot">•</span>
+                    <span class="fct-year-footer-tag">FCT-2026</span>
+                </footer>
+                {% endif %}
+                </div><!-- /#page1TextContainer -->
+
+                <!-- MỤC VI: HÌNH ẢNH THỰC TẾ NHÀ XƯỞNG & KÝ TÚC XÁ (TRANG 2 CHỈ MỞ KHI CÓ ẢNH) -->
                 {% if images and images|length > 0 %}
-                <section class="exec-card">
+                <section class="exec-card page-break-print">
                     <div class="exec-card-head">
                         <div class="exec-card-title-group">
                             <span class="exec-badge-num">VI</span>
@@ -1711,14 +1759,14 @@
                         {% endfor %}
                     </div>
                 </section>
-                {% endif %}
 
-                <!-- CHÂN TRANG GỌN GÀNG (MÃ HỒ SƠ & FCT-2026) -->
+                <!-- CHÂN TRANG GỌN GÀNG TRÊN TRANG 2 -->
                 <footer class="exec-footer">
                     <span>MÃ HỒ SƠ: {{ job.code }}</span>
                     <span class="footer-divider-dot">•</span>
                     <span class="fct-year-footer-tag">FCT-2026</span>
                 </footer>
+                {% endif %}
 
             </div>
         </article>
@@ -1775,6 +1823,35 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeLightbox();
         });
+
+        function fitPage1ForPrint() {
+            const p1 = document.getElementById('page1TextContainer');
+            if (!p1) return;
+            p1.style.zoom = '';
+            document.body.classList.add('is-preparing-print');
+            const maxA4Height = 1030; // ~272mm an toàn trong vùng in 285mm (lề 6mm)
+            const actualHeight = p1.scrollHeight;
+            if (actualHeight > maxA4Height) {
+                const scale = Math.max(0.70, Math.floor((maxA4Height / actualHeight) * 1000) / 1000);
+                p1.style.zoom = String(scale);
+            }
+        }
+
+        function resetPrintFit() {
+            document.body.classList.remove('is-preparing-print');
+            const p1 = document.getElementById('page1TextContainer');
+            if (p1) p1.style.zoom = '';
+        }
+
+        function printJobOrderA4() {
+            fitPage1ForPrint();
+            setTimeout(() => {
+                window.print();
+            }, 30);
+        }
+
+        window.addEventListener('beforeprint', fitPage1ForPrint);
+        window.addEventListener('afterprint', resetPrintFit);
     </script>
 </body>
 </html>
