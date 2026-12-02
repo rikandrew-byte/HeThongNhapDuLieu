@@ -229,7 +229,7 @@
             background: var(--paper-bg);
             border: 1px solid #d8e2ea;
             border-radius: var(--radius-xl);
-            padding: 34px 44px 44px 44px;
+            padding: 24px 32px 28px 32px;
             position: relative;
             box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
             overflow: hidden;
@@ -273,8 +273,8 @@
            3. MASTER HEADER (Bố Cục Tinh Giản: Logo Đại Bàng Canh Giữa, Tiêu Đề Ánh Kim)
            ============================================================ */
         .exec-header {
-            padding-bottom: 18px;
-            margin-bottom: 20px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
             border-bottom: 1.5px solid #e2e8f0;
             position: relative;
             text-align: center;
@@ -284,11 +284,11 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
         }
 
         .exec-eagle-logo {
-            height: 58px;
+            height: 46px;
             width: auto;
             object-fit: contain;
             filter: drop-shadow(0 2px 6px rgba(0, 128, 128, 0.22));
@@ -296,19 +296,19 @@
 
         .exec-title-block {
             text-align: center;
-            margin-top: 2px;
-            padding: 2px 0 2px 0;
+            margin-top: 0;
+            padding: 0;
         }
 
         /* Tiêu đề màu xanh cổ vịt sáng vừa, thanh lịch, sắc nét (Solid Teal #008080) */
         .exec-main-title {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: 32px;
+            font-size: 26px;
             font-weight: 900;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            line-height: 1.22;
-            margin-bottom: 10px;
+            line-height: 1.18;
+            margin-bottom: 6px;
             display: inline-block;
             color: #008080;
         }
@@ -429,8 +429,8 @@
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
             border-radius: var(--radius-lg);
-            padding: 18px 22px;
-            margin-bottom: 16px;
+            padding: 12px 16px;
+            margin-bottom: 11px;
             box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
             transition: box-shadow 0.15s ease;
         }
@@ -443,8 +443,10 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 10px;
-            margin-bottom: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-bottom: 7px;
+            margin-bottom: 9px;
             border-bottom: 1.5px solid #e2e8f0;
         }
 
@@ -489,10 +491,10 @@
 
         .data-row {
             display: grid;
-            grid-template-columns: 200px 1fr;
+            grid-template-columns: 185px 1fr;
             align-items: baseline;
-            gap: 12px;
-            padding: 7px 10px;
+            gap: 10px;
+            padding: 5px 8px;
             border-radius: var(--radius-sm);
             border-bottom: 1px solid #f1f5f9;
             transition: background 0.12s ease;
@@ -560,13 +562,13 @@
         .product-highlight-box {
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
-            border-left: 4.5px solid var(--teal-primary);
+            border-left: 4px solid var(--teal-primary);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
-            padding: 10px 14px;
-            font-size: 13.5px;
+            padding: 6px 11px;
+            font-size: 13px;
             font-weight: 750;
             color: #000000;
-            line-height: 1.55;
+            line-height: 1.45;
         }
 
         /* ============================================================
@@ -574,14 +576,14 @@
            ============================================================ */
         .criteria-dual-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 12px;
-            margin-bottom: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px;
+            margin-bottom: 8px;
         }
 
         .gender-card {
             border-radius: var(--radius-md);
-            padding: 12px 14px;
+            padding: 8px 12px;
             border: 1.5px solid;
             background: #ffffff;
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
@@ -643,15 +645,15 @@
         .general-crit-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            margin-top: 6px;
+            gap: 6px;
+            margin-top: 4px;
         }
 
         .crit-pill-item {
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
             border-radius: var(--radius-sm);
-            padding: 8px 12px;
+            padding: 5px 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -659,45 +661,60 @@
         }
 
         .crit-pill-lbl {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 850;
             color: #1e293b;
             text-transform: uppercase;
         }
 
         .crit-pill-val {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 850;
             color: #000000;
             text-align: right;
+        }
+
+        .crit-inline-defaults {
+            margin-top: 6px;
+            padding: 5px 10px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #334155;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            align-items: center;
         }
 
         /* Scope statement box */
         .scope-statement-box {
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
-            border-left: 4.5px solid var(--teal-primary);
+            border-left: 4px solid var(--teal-primary);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
-            padding: 14px 18px;
-            font-size: 13.5px;
+            padding: 9px 13px;
+            font-size: 13px;
             font-weight: 650;
             color: #000000;
-            line-height: 1.7;
+            line-height: 1.52;
         }
 
         /* Financial Ledger Grid */
         .finance-breakdown-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-bottom: 12px;
+            gap: 8px;
+            margin-bottom: 8px;
         }
 
         .finance-box {
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
             border-radius: var(--radius-md);
-            padding: 10px 8px;
+            padding: 7px 6px;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -743,19 +760,19 @@
         .clause-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 5px;
         }
 
         .clause-item {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
+            gap: 8px;
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
             border-radius: var(--radius-sm);
-            padding: 9px 12px;
-            font-size: 13px;
-            line-height: 1.6;
+            padding: 6px 10px;
+            font-size: 12.5px;
+            line-height: 1.45;
             color: #000000;
             font-weight: 650;
         }
@@ -772,23 +789,25 @@
             letter-spacing: 0.04em;
         }
 
-        /* Gallery Grid (Trang 2 nếu có ảnh) */
+        /* Gallery Grid (Trang 2 nếu có ảnh - tối ưu 2 cột vừa khít 1 trang) */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 12px;
-            margin-top: 8px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 6px;
         }
 
         .gallery-card {
             border: 1.5px solid #cbd5e1;
             background: #ffffff;
             border-radius: var(--radius-md);
-            aspect-ratio: 4/3;
+            aspect-ratio: 16/10;
+            max-height: 220px;
             overflow: hidden;
             box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
             cursor: pointer;
             position: relative;
+            page-break-inside: avoid;
             transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
 
@@ -826,8 +845,8 @@
            7. OFFICIAL SIGNATURE (Chỉ duy nhất Khối Xác Nhận Người Lao Động)
            ============================================================ */
         .exec-auth-block {
-            margin-top: 24px;
-            padding-top: 20px;
+            margin-top: 14px;
+            padding-top: 12px;
             border-top: 1.5px solid #cbd5e1;
             display: flex;
             justify-content: center;
@@ -836,20 +855,20 @@
 
         .auth-col-single {
             width: 100%;
-            max-width: 600px;
+            max-width: 640px;
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
             border-radius: var(--radius-md);
-            padding: 18px 22px;
+            padding: 12px 16px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 150px;
+            min-height: 104px;
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
         }
 
         .auth-col-title-vi {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 900;
             color: #000000;
             text-transform: uppercase;
@@ -858,12 +877,12 @@
         }
 
         .auth-commitment {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 600;
             color: #1e293b;
             font-style: normal;
-            line-height: 1.55;
-            margin: 10px 0 16px 0;
+            line-height: 1.45;
+            margin: 6px 0 10px 0;
         }
 
         .auth-sign-space {
@@ -871,7 +890,7 @@
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            padding-top: 20px;
+            padding-top: 14px;
         }
 
         .sign-guide {
@@ -978,13 +997,19 @@
         }
 
         /* ============================================================
-           10. PRINT MEDIA STYLES (A4 Standard Pixel-Perfect)
+           10. PRINT MEDIA STYLES (A4 Standard Pixel-Perfect - Tối đa 2 Trang)
            ============================================================ */
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
+        }
+
         @media print {
             body {
                 background: #ffffff !important;
                 color: #000000 !important;
-                font-size: 10.5pt;
+                font-size: 9.5pt;
+                line-height: 1.35;
             }
 
             .no-print {
@@ -1001,7 +1026,7 @@
                 box-shadow: none !important;
                 border: none !important;
                 border-radius: 0 !important;
-                padding: 6mm 10mm !important;
+                padding: 0 !important;
             }
 
             .document-paper::before {
@@ -1009,13 +1034,31 @@
             }
 
             .document-paper::after {
-                opacity: 0.035 !important;
+                opacity: 0.03 !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
 
-            .exec-main-title,
+            .exec-header {
+                padding-bottom: 6px !important;
+                margin-bottom: 8px !important;
+            }
+
+            .exec-eagle-logo {
+                height: 36px !important;
+            }
+
+            .exec-main-title {
+                font-size: 20px !important;
+                margin-bottom: 4px !important;
+                color: #008080 !important;
+                -webkit-text-fill-color: #008080 !important;
+                background: none !important;
+                filter: none !important;
+            }
+
             .exec-card-title-vi {
+                font-size: 12.5px !important;
                 color: #008080 !important;
                 -webkit-text-fill-color: #008080 !important;
                 background: none !important;
@@ -1026,26 +1069,104 @@
                 page-break-inside: avoid;
                 box-shadow: none !important;
                 border: 1px solid #cbd5e1 !important;
-                margin-bottom: 10px !important;
-                padding: 12px 14px !important;
+                margin-bottom: 7px !important;
+                padding: 8px 11px !important;
             }
 
-            .memo-highlights-ribbon {
-                margin-bottom: 12px !important;
-                padding: 6px 12px !important;
-                box-shadow: none !important;
-                border: 1px solid #cbd5e1 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
+            .exec-card-head {
+                padding-bottom: 4px !important;
+                margin-bottom: 6px !important;
             }
 
-            .page-break-print {
-                page-break-before: always !important;
-                margin-top: 0 !important;
-                padding-top: 6mm !important;
+            .data-row {
+                padding: 3.5px 7px !important;
+                grid-template-columns: 160px 1fr !important;
             }
 
-            .gender-card, .data-row, .crit-pill-item, .finance-box, .clause-item {
+            .data-label {
+                font-size: 10.5px !important;
+            }
+
+            .data-value, .product-highlight-box, .scope-statement-box {
+                font-size: 11.5px !important;
+                line-height: 1.4 !important;
+            }
+
+            .factory-name-main {
+                font-size: 14px !important;
+            }
+
+            .gender-card {
+                padding: 6px 9px !important;
+            }
+
+            .gender-row {
+                padding: 2px 0 !important;
+                font-size: 11px !important;
+            }
+
+            .crit-pill-item {
+                padding: 4px 8px !important;
+            }
+
+            .finance-breakdown-grid {
+                gap: 6px !important;
+                margin-bottom: 6px !important;
+            }
+
+            .finance-box {
+                padding: 5px 4px !important;
+            }
+
+            .finance-box-val {
+                font-size: 13.5px !important;
+            }
+
+            .clause-item {
+                padding: 4px 8px !important;
+                font-size: 11px !important;
+                line-height: 1.35 !important;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+
+            .gallery-card {
+                aspect-ratio: 16/10 !important;
+                max-height: 185px !important;
+            }
+
+            .gallery-card-hint {
+                display: none !important;
+            }
+
+            .exec-auth-block {
+                margin-top: 8px !important;
+                padding-top: 8px !important;
+            }
+
+            .auth-col-single {
+                min-height: 84px !important;
+                padding: 8px 12px !important;
+            }
+
+            .auth-commitment {
+                font-size: 10.5px !important;
+                margin: 4px 0 6px 0 !important;
+            }
+
+            .auth-sign-space {
+                padding-top: 10px !important;
+            }
+
+            .exec-footer {
+                margin-top: 8px !important;
+                padding-top: 5px !important;
+            }
+
+            .gender-card, .data-row, .crit-pill-item, .finance-box, .clause-item, .crit-inline-defaults {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
@@ -1308,6 +1429,10 @@
                                 <h2 class="exec-card-title-vi">Tiêu Chuẩn &amp; Điều Kiện Tuyển Dụng</h2>
                             </div>
                         </div>
+                        <div style="padding:3px 9px; background:#f0fdfa; border:1px solid #99f6e4; border-radius:6px; display:inline-flex; align-items:center; gap:5px;">
+                            <span style="font-size:10px; font-weight:800; color:#005959; text-transform:uppercase;">Loại hình:</span>
+                            <strong style="font-size:11.5px; color:#008080;">{{ job.job_type or 'Lao động phổ thông' }}</strong>
+                        </div>
                     </div>
 
                     {% macro fmt_measure(val, unit, default_val) -%}
@@ -1322,12 +1447,6 @@
                         {{ s }}
                       {%- endif -%}
                     {%- endmacro %}
-
-                    <!-- Loại hình công việc -->
-                    <div style="margin-bottom:10px; padding:6px 10px; background:#f0fdfa; border:1px solid #99f6e4; border-radius:6px; display:inline-flex; align-items:center; gap:6px;">
-                        <span style="font-size:11px; font-weight:800; color:#005959; text-transform:uppercase;">Loại hình công việc:</span>
-                        <strong style="font-size:12.5px; color:#008080;">{{ job.job_type or 'Lao động phổ thông' }}</strong>
-                    </div>
 
                     <!-- Dual Criteria Grid (Male / Female) -->
                     <div class="criteria-dual-grid">
@@ -1372,19 +1491,11 @@
                         {% endif %}
                     </div>
 
-                    <!-- General Criteria Grid -->
+                    <!-- General Criteria Grid (Ưu tiên Độ tuổi & Hình thức tuyển; gộp thông tin chuẩn thành 1 dòng gọn) -->
                     <div class="general-crit-grid">
                         <div class="crit-pill-item">
                             <span class="crit-pill-lbl">Độ tuổi yêu cầu:</span>
                             <span class="crit-pill-val">{{ criteria.get('age_range', '20 tuổi trở lên') }}</span>
-                        </div>
-                        <div class="crit-pill-item">
-                            <span class="crit-pill-lbl">Học lực / Trình độ:</span>
-                            <span class="crit-pill-val">{{ criteria.get('education', 'PTTH trở lên') }}</span>
-                        </div>
-                        <div class="crit-pill-item">
-                            <span class="crit-pill-lbl">Tình trạng hôn nhân:</span>
-                            <span class="crit-pill-val">{{ criteria.get('marriage', 'Không yêu cầu') }}</span>
                         </div>
                         {% if criteria.get('interview_method') %}
                         <div class="crit-pill-item">
@@ -1392,11 +1503,14 @@
                             <span class="crit-pill-val" style="color:var(--teal-primary);">{{ criteria.get('interview_method') }}</span>
                         </div>
                         {% endif %}
+                    </div>
+                    <div class="crit-inline-defaults">
+                        <span><strong>Học lực:</strong> {{ criteria.get('education', 'PTTH trở lên') }}</span>
+                        <span style="color:#94a3b8;">•</span>
+                        <span><strong>Hôn nhân:</strong> {{ criteria.get('marriage', 'Không yêu cầu') }}</span>
                         {% if criteria.get('contract_term') %}
-                        <div class="crit-pill-item">
-                            <span class="crit-pill-lbl">Thời hạn hợp đồng:</span>
-                            <span class="crit-pill-val">{{ criteria.get('contract_term') }}</span>
-                        </div>
+                        <span style="color:#94a3b8;">•</span>
+                        <span><strong>Hợp đồng:</strong> {{ criteria.get('contract_term') }}</span>
                         {% endif %}
                     </div>
                 </section>
@@ -1484,13 +1598,9 @@
                             <div class="data-value" style="white-space: pre-line;">{{ job.meal_allowance }}</div>
                         </div>
                         {% endif %}
-
-                        <div class="data-row">
-                            <div class="data-label">Bảo hiểm &amp; Quyền lợi:</div>
-                            <div class="data-value" style="font-weight:650; color:var(--teal-dark);">
-                                ✔ Tham gia đầy đủ Bảo hiểm Lao động, Bảo hiểm Y tế &amp; Phúc lợi theo Luật Tiêu chuẩn Lao động Đài Loan.
-                            </div>
-                        </div>
+                    </div>
+                    <div class="crit-inline-defaults" style="margin-top:6px; background:#f0fdfa; border-color:#99f6e4; color:#005959;">
+                        ✔ Đầy đủ Bảo hiểm Lao động, Bảo hiểm Y tế &amp; phúc lợi theo Luật Tiêu chuẩn Lao động Đài Loan.
                     </div>
                 </section>
 
@@ -1517,9 +1627,9 @@
                 </section>
                 {% endif %}
 
-                <!-- MỤC VI: HÌNH ẢNH THỰC TẾ NHÀ XƯỞNG & SẢN PHẨM (TRANG 2 KHI IN) -->
+                <!-- MỤC VI: HÌNH ẢNH THỰC TẾ NHÀ XƯỞNG & SẢN PHẨM (Nén gọn trong tối đa 2 trang A4) -->
                 {% if images and images|length > 0 %}
-                <section class="exec-card page-break-print">
+                <section class="exec-card">
                     <div class="exec-card-head">
                         <div class="exec-card-title-group">
                             <span class="exec-badge-num">VI</span>
