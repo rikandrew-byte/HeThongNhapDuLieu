@@ -9436,22 +9436,22 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                         <hr class="jo-a4-rule">
                     </header>
 
-                    <!-- MỤC I: THÔNG TIN CÔNG XƯỞNG & SẢN PHẨM CHÍNH -->
+                    <!-- MỤC I: THÔNG TIN NHÀ MÁY & SẢN PHẨM CHÍNH -->
                     <section class="jo-a4-section">
                         <div class="jo-a4-sec-bar">
-                            <h4 class="jo-a4-sec-title"><span class="jo-a4-sec-badge">I</span> THÔNG TIN CÔNG XƯỞNG &amp; SẢN PHẨM CHÍNH</h4>
+                            <h4 class="jo-a4-sec-title"><span class="jo-a4-sec-badge">I</span> THÔNG TIN NHÀ MÁY &amp; SẢN PHẨM CHÍNH</h4>
                         </div>
                         <table class="jo-a4-table">
                             <tbody>
                                 <tr>
-                                    <td class="jo-a4-lbl">Tên nhà máy (Công xưởng):</td>
+                                    <td class="jo-a4-lbl">Tên nhà máy:</td>
                                     <td class="jo-a4-val" style="font-size:13px; font-weight:800;">
-                                        ${escJob(factoryName || 'Chưa nhập tên công xưởng')}
+                                        ${escJob(factoryName || 'Chưa nhập tên nhà máy')}
                                     </td>
                                 </tr>
                                 ${workLocation ? `<tr><td class="jo-a4-lbl">Địa điểm làm việc:</td><td class="jo-a4-val" style="font-weight:750;">📍 ${escJob(workLocation)}${workLocation.includes('Đài Loan') ? '' : ', Đài Loan'}</td></tr>` : ''}
                                 <tr>
-                                    <td class="jo-a4-lbl">Sản phẩm sản xuất:</td>
+                                    <td class="jo-a4-lbl">Sản phẩm:</td>
                                     <td class="jo-a4-val" style="font-weight:750; color:#0f172a;">${escJob(productJob || 'Theo quy định cụ thể của công xưởng')}</td>
                                 </tr>
                                 ${factoryWebsite ? `<tr><td class="jo-a4-lbl">Website:</td><td class="jo-a4-val" style="color:#008080; text-decoration:underline; word-break:break-all;">🌐 ${escJob(factoryWebsite)}</td></tr>` : ''}
@@ -9459,10 +9459,10 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                         </table>
                     </section>
 
-                    <!-- MỤC II: TIÊU CHUẨN & ĐIỀU KIỆN TUYỂN DỤNG (Gộp chung 1 khung; Hình thức tuyển & Hợp đồng ở cuối nhóm) -->
+                    <!-- MỤC II: ĐIỀU KIỆN TUYỂN DỤNG (Gộp chung 1 khung; Hình thức tuyển & Hợp đồng ở cuối nhóm) -->
                     <section class="jo-a4-section">
                         <div class="jo-a4-sec-bar">
-                            <h4 class="jo-a4-sec-title"><span class="jo-a4-sec-badge">II</span> TIÊU CHUẨN &amp; ĐIỀU KIỆN TUYỂN DỤNG</h4>
+                            <h4 class="jo-a4-sec-title"><span class="jo-a4-sec-badge">II</span> ĐIỀU KIỆN TUYỂN DỤNG</h4>
                             <span style="padding:2px 7px; background:#f0fdfa; border:1px solid #99f6e4; border-radius:4px; font-size:9.5px; font-weight:800; color:#008080;">${escJob(jobType || 'Lao động phổ thông')}</span>
                         </div>
                         <div style="border:1.5px solid #cbd5e1; border-radius:6px; padding:8px 10px; background:#f8fafc;">
@@ -9477,10 +9477,10 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                         </div>
                     </section>
 
-                    <!-- MỤC III: NỘI DUNG VÀ YÊU CẦU CÔNG VIỆC -->
+                    <!-- MỤC III: NỘI DUNG CÔNG VIỆC -->
                     <section class="jo-a4-section">
                         <div class="jo-a4-sec-bar">
-                            <h4 class="jo-a4-sec-title"><span class="jo-a4-sec-badge">III</span> NỘI DUNG VÀ YÊU CẦU CÔNG VIỆC</h4>
+                            <h4 class="jo-a4-sec-title"><span class="jo-a4-sec-badge">III</span> NỘI DUNG CÔNG VIỆC</h4>
                         </div>
                         <div class="jo-a4-scope">${jobDesc ? escJob(jobDesc) : '<span style="color:#94a3b8; font-style:italic; font-weight:500;">(Chưa nhập mô tả công việc...)</span>'}</div>
                     </section>
