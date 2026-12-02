@@ -674,19 +674,52 @@
             text-align: right;
         }
 
-        .crit-inline-defaults {
-            margin-top: 6px;
-            padding: 5px 10px;
+        /* Unified Criteria Frame (Gộp chung tiêu chuẩn tuyển dụng vào 1 khung) */
+        .criteria-unified-box {
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
             background: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: 6px;
-            font-size: 11.5px;
-            font-weight: 700;
-            color: #334155;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+        .criteria-unified-box.is-male {
+            border-color: #7dd3fc;
+            border-left: 5px solid var(--azure-600);
+            background: #f0f9ff;
+        }
+        .criteria-unified-box.is-female {
+            border-color: #f472b6;
+            border-left: 5px solid var(--rose-600);
+            background: #fdf2f8;
+        }
+        .criteria-unified-divider {
+            height: 1px;
+            border-top: 1px dashed #cbd5e1;
+            margin: 8px 0;
+        }
+        .criteria-extra-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px 16px;
+        }
+        .criteria-extra-row {
             display: flex;
-            flex-wrap: wrap;
-            gap: 6px 14px;
-            align-items: center;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 3px 0;
+            font-size: 12.5px;
+            border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+        }
+        .criteria-extra-lbl {
+            color: #1e293b;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .criteria-extra-val {
+            color: #000000;
+            font-weight: 800;
+            text-align: right;
         }
 
         /* Scope statement box */
@@ -1249,7 +1282,8 @@
                 font-size: 10.5px;
             }
 
-            .general-crit-grid {
+            .general-crit-grid,
+            .criteria-extra-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1408,11 +1442,11 @@
 
                         {% if job.factory_website %}
                         <div class="data-row">
-                            <div class="data-label">Cổng thông tin / Website:</div>
+                            <div class="data-label">Website:</div>
                             <div class="data-value">
                                 <a href="{{ job.factory_website }}" target="_blank" rel="noopener noreferrer" class="web-link-btn">
                                     <span>🌐</span>
-                                    <span>Truy cập Website nhà máy: {{ job.factory_website }}</span>
+                                    <span>{{ job.factory_website }}</span>
                                 </a>
                             </div>
                         </div>
@@ -1448,70 +1482,105 @@
                       {%- endif -%}
                     {%- endmacro %}
 
-                    <!-- Dual Criteria Grid (Male / Female) -->
-                    <div class="criteria-dual-grid">
-                        {% if job.gender_type in ['both', 'male'] %}
-                        <div class="gender-card male">
-                            <div class="gender-card-head">
-                                <span class="gender-title-vi">👨 LAO ĐỘNG NAM</span>
+                    <!-- Unified Criteria Frame (Gộp chung tất cả tiêu chuẩn vào 1 khung; Hình thức tuyển & Hợp đồng ở cuối nhóm) -->
+                    <div class="criteria-unified-box {% if job.gender_type == 'male' %}is-male{% elif job.gender_type == 'female' %}is-female{% endif %}">
+                        {% if job.gender_type == 'both' %}
+                        <div class="criteria-dual-grid" style="margin-bottom:0;">
+                            <div class="gender-card male">
+                                <div class="gender-card-head">
+                                    <span class="gender-title-vi">👨 LAO ĐỘNG NAM</span>
+                                </div>
+                                <div class="gender-row">
+                                    <span class="gender-row-label">Số lượng tuyển:</span>
+                                    <span class="gender-row-val">{{ criteria.get('male_count', '0') }} Người</span>
+                                </div>
+                                <div class="gender-row">
+                                    <span class="gender-row-label">Chiều cao:</span>
+                                    <span class="gender-row-val">{{ fmt_measure(criteria.get('male_height'), 'cm', '165') }}</span>
+                                </div>
+                                <div class="gender-row">
+                                    <span class="gender-row-label">Cân nặng:</span>
+                                    <span class="gender-row-val">{{ fmt_measure(criteria.get('male_weight'), 'kg', '55') }}</span>
+                                </div>
                             </div>
-                            <div class="gender-row">
-                                <span class="gender-row-label">Số lượng tuyển:</span>
-                                <span class="gender-row-val">{{ criteria.get('male_count', '0') }} Người</span>
+
+                            <div class="gender-card female">
+                                <div class="gender-card-head">
+                                    <span class="gender-title-vi">👩 LAO ĐỘNG NỮ</span>
+                                </div>
+                                <div class="gender-row">
+                                    <span class="gender-row-label">Số lượng tuyển:</span>
+                                    <span class="gender-row-val">{{ criteria.get('female_count', '0') }} Người</span>
+                                </div>
+                                <div class="gender-row">
+                                    <span class="gender-row-label">Chiều cao:</span>
+                                    <span class="gender-row-val">{{ fmt_measure(criteria.get('female_height'), 'cm', '155') }}</span>
+                                </div>
+                                <div class="gender-row">
+                                    <span class="gender-row-label">Cân nặng:</span>
+                                    <span class="gender-row-val">{{ fmt_measure(criteria.get('female_weight'), 'kg', '50') }}</span>
+                                </div>
                             </div>
-                            <div class="gender-row">
-                                <span class="gender-row-label">Chiều cao:</span>
-                                <span class="gender-row-val">{{ fmt_measure(criteria.get('male_height'), 'cm', '165') }}</span>
+                        </div>
+                        <div class="criteria-unified-divider"></div>
+                        {% else %}
+                        <div class="gender-card-head" style="color:{% if job.gender_type == 'female' %}var(--rose-600){% else %}var(--azure-600){% endif %};">
+                            <span class="gender-title-vi">{% if job.gender_type == 'female' %}👩 LAO ĐỘNG NỮ{% else %}👨 LAO ĐỘNG NAM{% endif %}</span>
+                        </div>
+                        <div class="criteria-extra-grid" style="margin-bottom:4px;">
+                            <div class="criteria-extra-row">
+                                <span class="criteria-extra-lbl">Số lượng tuyển:</span>
+                                <span class="criteria-extra-val" style="color:{% if job.gender_type == 'female' %}var(--rose-600){% else %}var(--azure-600){% endif %};">
+                                    {{ criteria.get('female_count' if job.gender_type == 'female' else 'male_count', '0') }} Người
+                                </span>
                             </div>
-                            <div class="gender-row">
-                                <span class="gender-row-label">Cân nặng:</span>
-                                <span class="gender-row-val">{{ fmt_measure(criteria.get('male_weight'), 'kg', '55') }}</span>
+                            <div class="criteria-extra-row">
+                                <span class="criteria-extra-lbl">Chiều cao:</span>
+                                <span class="criteria-extra-val" style="color:{% if job.gender_type == 'female' %}var(--rose-600){% else %}var(--azure-600){% endif %};">
+                                    {{ fmt_measure(criteria.get('female_height') if job.gender_type == 'female' else criteria.get('male_height'), 'cm', '155' if job.gender_type == 'female' else '165') }}
+                                </span>
+                            </div>
+                            <div class="criteria-extra-row">
+                                <span class="criteria-extra-lbl">Cân nặng:</span>
+                                <span class="criteria-extra-val" style="color:{% if job.gender_type == 'female' %}var(--rose-600){% else %}var(--azure-600){% endif %};">
+                                    {{ fmt_measure(criteria.get('female_weight') if job.gender_type == 'female' else criteria.get('male_weight'), 'kg', '50' if job.gender_type == 'female' else '55') }}
+                                </span>
+                            </div>
+                            <div class="criteria-extra-row">
+                                <span class="criteria-extra-lbl">Độ tuổi yêu cầu:</span>
+                                <span class="criteria-extra-val">{{ criteria.get('age_range', '20 tuổi trở lên') }}</span>
                             </div>
                         </div>
                         {% endif %}
 
-                        {% if job.gender_type in ['both', 'female'] %}
-                        <div class="gender-card female">
-                            <div class="gender-card-head">
-                                <span class="gender-title-vi">👩 LAO ĐỘNG NỮ</span>
+                        <div class="criteria-extra-grid">
+                            {% if job.gender_type == 'both' %}
+                            <div class="criteria-extra-row">
+                                <span class="criteria-extra-lbl">Độ tuổi yêu cầu:</span>
+                                <span class="criteria-extra-val">{{ criteria.get('age_range', '20 tuổi trở lên') }}</span>
                             </div>
-                            <div class="gender-row">
-                                <span class="gender-row-label">Số lượng tuyển:</span>
-                                <span class="gender-row-val">{{ criteria.get('female_count', '0') }} Người</span>
+                            {% endif %}
+                            <div class="criteria-extra-row">
+                                <span class="criteria-extra-lbl">Học lực / Trình độ:</span>
+                                <span class="criteria-extra-val">{{ criteria.get('education', 'PTTH trở lên') }}</span>
                             </div>
-                            <div class="gender-row">
-                                <span class="gender-row-label">Chiều cao:</span>
-                                <span class="gender-row-val">{{ fmt_measure(criteria.get('female_height'), 'cm', '155') }}</span>
+                            <div class="criteria-extra-row">
+                                <span class="criteria-extra-lbl">Tình trạng hôn nhân:</span>
+                                <span class="criteria-extra-val">{{ criteria.get('marriage', 'Không yêu cầu') }}</span>
                             </div>
-                            <div class="gender-row">
-                                <span class="gender-row-label">Cân nặng:</span>
-                                <span class="gender-row-val">{{ fmt_measure(criteria.get('female_weight'), 'kg', '50') }}</span>
+                            {% if criteria.get('interview_method') %}
+                            <div class="criteria-extra-row">
+                                <span class="criteria-extra-lbl">Hình thức tuyển:</span>
+                                <span class="criteria-extra-val" style="color:var(--teal-primary);">{{ criteria.get('interview_method') }}</span>
                             </div>
+                            {% endif %}
+                            {% if criteria.get('contract_term') %}
+                            <div class="criteria-extra-row">
+                                <span class="criteria-extra-lbl">Thời hạn hợp đồng:</span>
+                                <span class="criteria-extra-val">{{ criteria.get('contract_term') }}</span>
+                            </div>
+                            {% endif %}
                         </div>
-                        {% endif %}
-                    </div>
-
-                    <!-- General Criteria Grid (Ưu tiên Độ tuổi & Hình thức tuyển; gộp thông tin chuẩn thành 1 dòng gọn) -->
-                    <div class="general-crit-grid">
-                        <div class="crit-pill-item">
-                            <span class="crit-pill-lbl">Độ tuổi yêu cầu:</span>
-                            <span class="crit-pill-val">{{ criteria.get('age_range', '20 tuổi trở lên') }}</span>
-                        </div>
-                        {% if criteria.get('interview_method') %}
-                        <div class="crit-pill-item">
-                            <span class="crit-pill-lbl">Hình thức tuyển:</span>
-                            <span class="crit-pill-val" style="color:var(--teal-primary);">{{ criteria.get('interview_method') }}</span>
-                        </div>
-                        {% endif %}
-                    </div>
-                    <div class="crit-inline-defaults">
-                        <span><strong>Học lực:</strong> {{ criteria.get('education', 'PTTH trở lên') }}</span>
-                        <span style="color:#94a3b8;">•</span>
-                        <span><strong>Hôn nhân:</strong> {{ criteria.get('marriage', 'Không yêu cầu') }}</span>
-                        {% if criteria.get('contract_term') %}
-                        <span style="color:#94a3b8;">•</span>
-                        <span><strong>Hợp đồng:</strong> {{ criteria.get('contract_term') }}</span>
-                        {% endif %}
                     </div>
                 </section>
 
@@ -1547,13 +1616,11 @@
                         <div class="finance-box b-base">
                             <div class="finance-box-lbl">Lương Cơ Bản</div>
                             <div class="finance-box-val">{{ job.salary_base or '29,500NT$' }}</div>
-                            <div class="finance-box-sub">Đài tệ / tháng</div>
                         </div>
 
                         <div class="finance-box b-otrate">
                             <div class="finance-box-lbl">Lương Thêm Giờ</div>
                             <div class="finance-box-val">{{ job.salary_overtime or '164NT$/h' }}</div>
-                            <div class="finance-box-sub">Tính theo Luật LĐ</div>
                         </div>
 
                         <div class="finance-box b-othour">
@@ -1561,8 +1628,6 @@
                             <div class="finance-box-val">{{ ot_main }}</div>
                             {% if ot_sub %}
                             <div class="finance-box-sub" style="color:#047857;">{{ ot_sub }}</div>
-                            {% else %}
-                            <div class="finance-box-sub">Bình quân / tháng</div>
                             {% endif %}
                         </div>
 
@@ -1571,8 +1636,6 @@
                             <div class="finance-box-val">{{ ded_main }}</div>
                             {% if ded_sub %}
                             <div class="finance-box-sub" style="color:#b45309;">{{ ded_sub }}</div>
-                            {% else %}
-                            <div class="finance-box-sub">Quy định xưởng</div>
                             {% endif %}
                         </div>
                     </div>
@@ -1649,22 +1712,6 @@
                     </div>
                 </section>
                 {% endif %}
-
-                <!-- XÁC NHẬN CỦA NGƯỜI LAO ĐỘNG (DUY NHẤT Ở CHÂN TRANG) -->
-                <div class="exec-auth-block">
-                    <div class="auth-col-single">
-                        <div>
-                            <div class="auth-col-title-vi">XÁC NHẬN CỦA NGƯỜI LAO ĐỘNG</div>
-                            <p class="auth-commitment">
-                                “Tôi đã được giải thích rõ ràng, đầy đủ và hoàn toàn đồng ý với toàn bộ nội dung công việc, tiêu chuẩn tuyển chọn, mức lương, tăng ca và các khoản khấu trừ nêu trên.”
-                            </p>
-                        </div>
-                        <div class="auth-sign-space">
-                            <span class="sign-guide">(Ký và ghi rõ họ tên)</span>
-                            <span class="sign-date-line">Ngày: ..... / ..... / 202...</span>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- CHÂN TRANG GỌN GÀNG (MÃ HỒ SƠ & FCT-2026) -->
                 <footer class="exec-footer">
