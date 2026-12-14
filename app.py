@@ -3,7 +3,7 @@
 Document Automation System (DAS) - Flask Backend V3.0
 Nhập liệu Tiếng Việt → Hệ thống quản lý và xuất hồ sơ thông minh.
 """
-import os, uuid, re, unicodedata, json, base64, traceback, io, zipfile, requests, time
+import os, uuid, re, unicodedata, json, base64, traceback, io, zipfile, gzip, requests, time
 from collections import defaultdict
 from threading import Lock
 from datetime import date, datetime, timedelta, timezone
@@ -76,6 +76,40 @@ def enforce_custom_domain():
     if 'onrender.com' in request.host and '-pr-' not in request.host:
         url = request.url.replace(request.host, 'cv.fct.vn', 1)
         return redirect(url, code=301)
+
+@app.after_request
+def compress_response(response):
+    # Nén Gzip tự động cho HTML/JSON/JS/CSS (>1KB) để giảm 70-80% băng thông tải danh sách & CV
+    if (
+        response.direct_passthrough
+        or response.status_code < 200
+        or response.status_code >= 300
+        or 'Content-Encoding' in response.headers
+        or 'gzip' not in request.headers.get('Accept-Encoding', '').lower()
+    ):
+        return response
+
+    mimetype = (response.mimetype or '').lower()
+    if mimetype not in ('text/html', 'application/json', 'text/css', 'application/javascript', 'text/plain'):
+        return response
+
+    raw_data = response.get_data()
+    if len(raw_data) < 1024:
+        return response
+
+    compressed = gzip.compress(raw_data, compresslevel=6)
+    if len(compressed) >= len(raw_data):
+        return response
+
+    response.set_data(compressed)
+    response.headers['Content-Encoding'] = 'gzip'
+    response.headers['Content-Length'] = len(compressed)
+    vary = response.headers.get('Vary')
+    if not vary:
+        response.headers['Vary'] = 'Accept-Encoding'
+    elif 'accept-encoding' not in vary.lower():
+        response.headers['Vary'] = f"{vary}, Accept-Encoding"
+    return response
 
 def auth_required(f):
     if os.environ.get('RENDER'):

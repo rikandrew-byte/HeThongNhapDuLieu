@@ -4221,7 +4221,7 @@
         <!-- THANH ĐIỀU HƯỚNG & THAO TÁC TRÊN ĐỈNH FORM (TOP ACTION BAR) -->
         <div class="cv-top-nav-bar flex flex-wrap justify-between items-center mb-6 max-w-4xl mx-auto gap-2.5 sm:gap-3 bg-white p-3 sm:p-3.5 rounded-2xl border border-gray-200/90 shadow-sm">
             <div class="flex items-center gap-2">
-                <button type="button" onclick="cancelEdit(); loadHistory();" class="btn-cta-primary" style="background:#f8fafc; color:#475569; border:1.5px solid #e2e8f0; box-shadow:none; padding:8px 14px; font-size:12.5px; border-radius:10px;">
+                <button type="button" onclick="returnToHistoryList();" class="btn-cta-primary" style="background:#f8fafc; color:#475569; border:1.5px solid #e2e8f0; box-shadow:none; padding:8px 14px; font-size:12.5px; border-radius:10px;">
                     <span>←</span><span> Quay lại Quản lý Hồ Sơ</span>
                 </button>
             </div>
@@ -4232,7 +4232,7 @@
                 </button>
 
                 <!-- Nút Hủy chế độ sửa (trên đỉnh) -->
-                <button type="button" id="btnTopCancel" onclick="cancelEdit(); loadHistory();"
+                <button type="button" id="btnTopCancel" onclick="returnToHistoryList();"
                     class="btn-bar-danger"
                     style="display:none; align-items:center; padding:8px 14px; font-size:12.5px; border-radius:10px; font-weight:700; cursor:pointer;">
                     ✕ Hủy
@@ -4805,7 +4805,7 @@
             <div style="display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; max-width:800px; margin:0 auto;">
 
                 <!-- Hủy (chỉ hiện khi đang sửa) -->
-                <button type="button" id="btnCancelEdit" onclick="cancelEdit(); loadHistory();"
+                <button type="button" id="btnCancelEdit" onclick="returnToHistoryList();"
                     class="btn-bar btn-bar-danger"
                     style="display:none; align-items:center;">
                     ✕ Hủy
@@ -4819,7 +4819,7 @@
                 </button>
  
                 <!-- Hủy / Quay lại (chế độ tạo mới) -->
-                <button type="button" id="btnBackToList" onclick="cancelEdit(); loadHistory();"
+                <button type="button" id="btnBackToList" onclick="returnToHistoryList();"
                     class="btn-bar btn-bar-ghost"
                     style="display:flex; align-items:center;">
                     ✕ Hủy / Quay lại
@@ -5672,8 +5672,8 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                             <button onclick="deleteHistory(${item.id}, this)" class="btn-action">🗑️ Xóa vĩnh viễn</button>
                         </div>
                         <div class="action-grid hidden lg:flex">
-                            ${item.ma_so === 'CHO_DUYET' ? `<button onclick="restoreData(${index})" class="btn-action btn-approve">✅ Duyệt</button>` : ''}
-                            <button onclick="restoreData(${index})" class="btn-action btn-edit">✍️ Sửa</button>
+                            ${item.ma_so === 'CHO_DUYET' ? `<button onclick="restoreData(${index})" onmouseenter="prefetchCandidateData(${index})" class="btn-action btn-approve">✅ Duyệt</button>` : ''}
+                            <button onclick="restoreData(${index})" onmouseenter="prefetchCandidateData(${index})" class="btn-action btn-edit">✍️ Sửa</button>
                             <button onclick="toggleSelected(${item.id}, ${item.is_selected ? 'true' : 'false'}, this)" class="btn-action ${item.is_selected ? 'btn-selected' : 'btn-normal'}">${item.is_selected ? '🎯 Trúng tuyển' : '📝 Chưa trúng'}</button>
                             <a href="/cv/${item.ma_so === 'CHO_DUYET' ? `${item.id}/` : ''}${item.ma_so}${item.ho_ten ? '_' + sanitizeSlug(item.ho_ten) : ''}" target="_blank" class="btn-action btn-view">🖨️ Xem & In</a>
 
@@ -5755,20 +5755,52 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             }
         }
 
+        function returnToHistoryList() {
+            cancelEdit();
+            if (Array.isArray(currentHistoryData) && currentHistoryData.length > 0) {
+                const modal = document.getElementById('historyModal');
+                if (modal) modal.style.display = 'block';
+            } else {
+                loadHistory();
+            }
+        }
+
+        function prefetchCandidateData(index) {
+            const item = currentHistoryData[index];
+            if (!item || item.data_json || item._prefetchPromise) return;
+            item._prefetchPromise = fetch(`/api/history/${item.id}/data`, { credentials: 'same-origin' })
+                .then(res => res.json())
+                .then(result => {
+                    if (result && result.success) {
+                        item.data_json = result.data_json;
+                    }
+                })
+                .catch(() => {})
+                .finally(() => {
+                    delete item._prefetchPromise;
+                });
+        }
+
         async function restoreData(index) {
             let item = currentHistoryData[index];
             if (!item) return;
 
-            // Show loading overlay
-            let loader = document.getElementById('globalLoader');
-            if (!loader) {
-                loader = document.createElement('div');
-                loader.id = 'globalLoader';
-                loader.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(255,255,255,0.7); z-index:999999; display:flex; flex-direction:column; justify-content:center; align-items:center; backdrop-filter:blur(2px);';
-                loader.innerHTML = '<div style="width:40px; height:40px; border:4px solid #e2e8f0; border-top:4px solid #2563eb; border-radius:50%; animation:spin 1s linear infinite;"></div><div style="margin-top:12px; font-weight:700; color:#1e293b; font-family:\'Inter\',sans-serif;">Đang tải hồ sơ...</div><style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>';
-                document.body.appendChild(loader);
+            if (!item.data_json && item._prefetchPromise) {
+                try { await item._prefetchPromise; } catch (e) {}
             }
-            loader.style.display = 'flex';
+
+            // Show loading overlay only if data still needs to be fetched
+            let loader = document.getElementById('globalLoader');
+            if (!item.data_json) {
+                if (!loader) {
+                    loader = document.createElement('div');
+                    loader.id = 'globalLoader';
+                    loader.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(255,255,255,0.7); z-index:999999; display:flex; flex-direction:column; justify-content:center; align-items:center; backdrop-filter:blur(2px);';
+                    loader.innerHTML = '<div style="width:40px; height:40px; border:4px solid #e2e8f0; border-top:4px solid #2563eb; border-radius:50%; animation:spin 1s linear infinite;"></div><div style="margin-top:12px; font-weight:700; color:#1e293b; font-family:\'Inter\',sans-serif;">Đang tải hồ sơ...</div><style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>';
+                    document.body.appendChild(loader);
+                }
+                loader.style.display = 'flex';
+            }
 
             // Nếu dữ liệu JSON chưa được tải (Lazy Loading), hãy tải ngay bây giờ
             if (!item.data_json) {
@@ -5779,16 +5811,16 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                         item.data_json = result.data_json;
                     } else {
                         alert("Không thể tải chi tiết hồ sơ!");
-                        loader.style.display = 'none';
+                        if (loader) loader.style.display = 'none';
                         return;
                     }
                 } catch (e) {
                     alert("Lỗi kết nối khi tải chi tiết!");
-                    loader.style.display = 'none';
+                    if (loader) loader.style.display = 'none';
                     return;
                 }
             }
-            loader.style.display = 'none';
+            if (loader) loader.style.display = 'none';
             
             const data = item.data_json || {};
             const form = document.getElementById('resumeForm');
