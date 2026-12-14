@@ -6140,15 +6140,10 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                 if (contentArchived) {
                     contentArchived.style.display = 'block';
                     (async () => {
-                        if (globalFactories.length === 0 || globalDocs.length === 0) {
-                            try {
-                                const facRes = await fetch('/api/factories', { credentials: 'same-origin' });
-                                globalFactories = await facRes.json();
-                                const docRes = await fetch('/api/docs', { credentials: 'same-origin' });
-                                globalDocs = await docRes.json();
-                            } catch(e) {
-                                console.error(e);
-                            }
+                        try {
+                            await ensureMetadataLoaded({ factories: true, docs: true });
+                        } catch(e) {
+                            console.error(e);
                         }
                         renderArchivedTable();
                     })();
@@ -6509,26 +6504,6 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             } else {
                 row.style.display = 'none';
                 if (btn) btn.innerText = btn.innerText.replace('▲', '▼');
-            }
-        }
-
-        function filterCandidatesByStaff(staff) {
-            switchHistoryTab('candidates');
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) {
-                searchInput.value = (staff === 'Chưa phân bổ') ? '' : staff;
-                filterHistory();
-                searchInput.focus();
-            }
-        }
-
-        function filterCandidatesByJob(jobName) {
-            switchHistoryTab('candidates');
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) {
-                searchInput.value = jobName;
-                filterHistory();
-                searchInput.focus();
             }
         }
 
@@ -7021,17 +6996,11 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             // Lọc ra những người trúng tuyển và chưa lưu trữ
             const passedCandidates = currentHistoryData.filter(item => item.is_selected && !item.is_archived);
 
-            // Nạp dữ liệu nhà máy & môi giới nếu chưa nạp (Lazy loading)
-            if (globalFactories.length === 0 || globalBrokers.length === 0) {
-                try {
-                    const facRes = await fetch('/api/factories', { credentials: 'same-origin' });
-                    globalFactories = await facRes.json();
-                    
-                    const brokerRes = await fetch('/api/brokers', { credentials: 'same-origin' });
-                    globalBrokers = await brokerRes.json();
-                } catch(e) {
-                    console.error("Lỗi nạp thông tin môi giới/nhà máy:", e);
-                }
+            // Nạp dữ liệu nhà máy & môi giới song song nếu chưa có trong cache
+            try {
+                await ensureMetadataLoaded({ factories: true, brokers: true });
+            } catch(e) {
+                console.error("Lỗi nạp thông tin môi giới/nhà máy:", e);
             }
 
             // Cập nhật dropdown Lọc Môi giới
@@ -7448,6 +7417,52 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
         // ─── PHẦN MỞ RỘNG JS: QUẢN LÝ TIẾN ĐỘ VÀ ĐƠN HÀNG (MIGRATED FROM B) ───
         let globalFactories = [];
         let globalDocs = [];
+        let globalBrokers = [];
+        let _metaLoadedFlags = { brokers: false, factories: false, docs: false };
+
+        async function ensureMetadataLoaded({ brokers = false, factories = false, docs = false, force = false } = {}) {
+            const tasks = [];
+            if (brokers && (force || !_metaLoadedFlags.brokers || globalBrokers.length === 0)) {
+                tasks.push(
+                    fetch('/api/brokers', { credentials: 'same-origin' })
+                        .then(r => r.json())
+                        .then(d => {
+                            if (Array.isArray(d)) {
+                                globalBrokers = d;
+                                window.jobOrderBrokers = d;
+                                _metaLoadedFlags.brokers = true;
+                            }
+                        })
+                );
+            }
+            if (factories && (force || !_metaLoadedFlags.factories || globalFactories.length === 0)) {
+                tasks.push(
+                    fetch('/api/factories', { credentials: 'same-origin' })
+                        .then(r => r.json())
+                        .then(d => {
+                            if (Array.isArray(d)) {
+                                globalFactories = d;
+                                _metaLoadedFlags.factories = true;
+                            }
+                        })
+                );
+            }
+            if (docs && (force || !_metaLoadedFlags.docs || globalDocs.length === 0)) {
+                tasks.push(
+                    fetch('/api/docs', { credentials: 'same-origin' })
+                        .then(r => r.json())
+                        .then(d => {
+                            if (Array.isArray(d)) {
+                                globalDocs = d;
+                                _metaLoadedFlags.docs = true;
+                            }
+                        })
+                );
+            }
+            if (tasks.length > 0) {
+                await Promise.all(tasks);
+            }
+        }
  
         async function openPlacementModal(recordId) {
             const item = currentHistoryData.find(i => i.id === recordId);
@@ -7460,13 +7475,9 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             const infoCard = document.getElementById('placementCandidateInfoCard');
             if (infoCard) infoCard.textContent = candText;
             
-            // Tải danh sách nhà máy và giấy tờ từ API trước
+            // Dùng cache hoặc tải song song danh sách nhà máy và giấy tờ
             try {
-                const facRes = await fetch('/api/factories', { credentials: 'same-origin' });
-                globalFactories = await facRes.json();
- 
-                const docRes = await fetch('/api/docs', { credentials: 'same-origin' });
-                globalDocs = await docRes.json();
+                await ensureMetadataLoaded({ factories: true, docs: true });
             } catch(e) {
                 console.error("Lỗi tải thông tin cấu hình đơn hàng:", e);
             }
@@ -7625,8 +7636,6 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             }
         }
  
-        let globalBrokers = [];
-
         function formatBrokerName(b) {
             if (!b) return '-';
             const name = (b.name || '').trim();
@@ -7637,16 +7646,17 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             return `${name} (${nameZh})`;
         }
 
-        async function loadFactoryDocConfig() {
+        async function loadFactoryDocConfig(forceRefresh = false) {
             const tbody = document.getElementById('factoryDocListBody');
             if (!tbody) return;
             tbody.innerHTML = '';
  
             try {
-                // Tải danh sách Môi giới trước
-                const brokerRes = await fetch('/api/brokers', { credentials: 'same-origin' });
-                const brokers = await brokerRes.json();
-                globalBrokers = brokers;
+                // Tải song song hoặc dùng cache đã nạp sẵn
+                await ensureMetadataLoaded({ brokers: true, factories: true, docs: true, force: forceRefresh });
+                const brokers = globalBrokers;
+                const factories = globalFactories;
+                const docs = globalDocs;
 
                 // Render danh sách môi giới ở cột 1 cấu hình
                 const brokerList = document.getElementById('brokerListContainer');
@@ -7678,15 +7688,6 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                         newFactoryBrokerSelect.appendChild(opt);
                     });
                 }
-
-                const facRes = await fetch('/api/factories', { credentials: 'same-origin' });
-                const factories = await facRes.json();
- 
-                const docRes = await fetch('/api/docs', { credentials: 'same-origin' });
-                const docs = await docRes.json();
- 
-                globalFactories = factories;
-                globalDocs = docs;
  
                 const docFacSelect = document.getElementById('docFactorySelect');
                 if (docFacSelect) {
@@ -7833,7 +7834,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                 if (result.success) {
                     document.getElementById('newBrokerName').value = '';
                     document.getElementById('newBrokerNameZh').value = '';
-                    await loadFactoryDocConfig();
+                    await loadFactoryDocConfig(true);
                 } else {
                     alert("Lỗi thêm môi giới: " + (result.error || result.message));
                 }
@@ -7851,7 +7852,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                 });
                 const result = await res.json();
                 if (result.success) {
-                    await loadFactoryDocConfig();
+                    await loadFactoryDocConfig(true);
                 } else {
                     alert("Lỗi xóa môi giới: " + (result.error || result.message));
                 }
@@ -7878,7 +7879,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                 const result = await res.json();
                 if (result.success) {
                     document.getElementById('newFactoryName').value = '';
-                    await loadFactoryDocConfig();
+                    await loadFactoryDocConfig(true);
                 } else {
                     alert("Lỗi thêm nhà máy: " + result.error);
                 }
@@ -7915,7 +7916,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                     document.getElementById('docCodeInput').value = '';
                     document.getElementById('docExpiryDateInput').value = '';
                     if (document.getElementById('docNoteInput')) document.getElementById('docNoteInput').value = '';
-                    await loadFactoryDocConfig();
+                    await loadFactoryDocConfig(true);
                 } else {
                     alert("Lỗi thêm tài liệu: " + result.error);
                 }
@@ -7930,7 +7931,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                 const res = await fetch(`/api/factories/${id}`, { method: 'DELETE', credentials: 'same-origin' });
                 const result = await res.json();
                 if (result.success) {
-                    await loadFactoryDocConfig();
+                    await loadFactoryDocConfig(true);
                 } else {
                     alert("Lỗi xóa nhà máy: " + result.error);
                 }
@@ -7946,7 +7947,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                 const res = await fetch(`/api/docs/${id}`, { method: 'DELETE', credentials: 'same-origin' });
                 const result = await res.json();
                 if (result.success) {
-                    await loadFactoryDocConfig();
+                    await loadFactoryDocConfig(true);
                 } else {
                     alert("Lỗi xóa giấy tờ: " + result.error);
                 }
@@ -8068,7 +8069,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                     const result = await res.json();
                     if (result.success) {
                         closeEditConfigModal();
-                        await loadFactoryDocConfig();
+                        await loadFactoryDocConfig(true);
                         await loadHistory(); // Để update tên hiển thị ở các bảng trúng tuyển
                     } else {
                         alert("Lỗi sửa nhà máy: " + result.error);
@@ -8112,7 +8113,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                     const result = await res.json();
                     if (result.success) {
                         closeEditConfigModal();
-                        await loadFactoryDocConfig();
+                        await loadFactoryDocConfig(true);
                     } else {
                         alert("Lỗi sửa giấy tờ: " + result.error);
                     }
@@ -8562,6 +8563,9 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
 
         async function loadJobOrdersList() {
             try {
+                if ((!Array.isArray(window.jobOrderBrokers) || window.jobOrderBrokers.length === 0) && globalBrokers.length > 0) {
+                    window.jobOrderBrokers = globalBrokers;
+                }
                 const needBrokers = (!Array.isArray(window.jobOrderBrokers) || window.jobOrderBrokers.length === 0);
                 const requests = [fetch('/api/job-orders', { credentials: 'same-origin' })];
                 if (needBrokers) {
@@ -8575,7 +8579,11 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
 
                 if (needBrokers && responses[1] && responses[1].ok) {
                     const bData = await responses[1].json();
-                    if (Array.isArray(bData)) window.jobOrderBrokers = bData;
+                    if (Array.isArray(bData)) {
+                        window.jobOrderBrokers = bData;
+                        globalBrokers = bData;
+                        _metaLoadedFlags.brokers = true;
+                    }
                 }
 
                 populateJobBrokerDropdowns();
@@ -9013,10 +9021,6 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                     }, 2500);
                 }
             }, 180);
-        }
-
-        function filterJobAssignByCode(jobCode) {
-            openJobAssignForOrder('', jobCode);
         }
 
         function openJobOrderView(id) {
@@ -14639,20 +14643,6 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                     stats.style.display = 'block';
                 }
             }
-        }
-
-        function openMiloChat() {
-            const p = document.getElementById('miloPanel');
-            if (p) p.style.display = 'flex';
-            switchMiloTab('chat');
-            syncMiloSidebarOffice(true);
-        }
-
-        function openMiloTour() {
-            const p = document.getElementById('miloPanel');
-            if (p) p.style.display = 'flex';
-            switchMiloTab('tour');
-            syncMiloSidebarOffice(true);
         }
 
         function toggleMiloPanel() {

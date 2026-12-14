@@ -2614,16 +2614,6 @@ def download_history(maso):
         return send_file(io.BytesIO(html_content.encode('utf-8')), mimetype='text/html', as_attachment=True, download_name=filename)
     except: return jsonify({"error": "Error"}), 400
 
-@app.route('/resume-<int:record_id>.html')
-@auth_required
-def api_preview(record_id):
-    try:
-        record = db.session.get(FormHistory, record_id)
-        if not record: return "Not found", 404
-        html_content = generate_html_resume(json.loads(record.data_json), skip_images=True, record=record)
-        return Response(html_content, mimetype="text/html", headers={"Content-Type": "text/html; charset=utf-8"})
-    except Exception as e: return str(e), 500
-
 @app.route('/cv/<path:slug>', methods=['GET'])
 def secure_web_view(slug):
     # Chặn robot xem trước của Line/Zalo/Social để tránh hiện khung preview rườm rà
@@ -2876,22 +2866,6 @@ def api_delete_history(record_id):
             db.session.commit()
         return jsonify({'success': True})
     except: return jsonify({'success': False}), 500
-
-@app.route('/api/history/hard-delete-year', methods=['POST'])
-@auth_required
-def api_hard_delete_year():
-    try:
-        data = request.get_json() or {}
-        year_val = data.get('year')
-        if not year_val or str(year_val) == 'ALL': return jsonify({'success': False, 'error': 'Invalid year'}), 400
-        from sqlalchemy import extract
-        records = FormHistory.query.filter(extract('year', FormHistory.ngay_tao) == int(year_val)).all()
-        for r in records: db.session.delete(r)
-        db.session.commit()
-        return jsonify({'success': True, 'deleted': len(records)})
-    except Exception as e:
-        db.session.rollback()
-        return jsonify({'success': False, 'error': str(e)}), 500
 
 @app.route('/api/history/<int:record_id>/zip-pack', methods=['GET'])
 @auth_required
