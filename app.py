@@ -1279,15 +1279,18 @@ def _protect_html(html: str) -> str:
     )
     return html.replace('</body>', anti_devtools + '</body>')
 
-def generate_html_resume(form_data: dict, template_name='fct_template_v6.18.html', skip_images: bool = False, record=None, **kwargs) -> str:
+def generate_html_resume(form_data: dict, template_name='fct_template_v6.18.html', skip_images: bool = False, record=None, use_static_assets: bool = False, **kwargs) -> str:
     render_data = dict(form_data)
     if skip_images:
         render_data['__skip_images__'] = True
     processed_data = prepare_render_data(render_data, record=record)
-    processed_data['logo_base64'] = _LOGO_B64_CACHE or get_base64_image(os.path.join(BASE_DIR, 'static', 'logo.png'))
-    bg_path = os.path.join(BASE_DIR, 'static', 'banner_bole_qianlima.jpg')
-    if not os.path.exists(bg_path): bg_path = os.path.join(BASE_DIR, 'static', 'fct_bg.png')
-    processed_data['bg_base64']   = _BG_B64_CACHE   or get_base64_image(bg_path, max_size=1200, quality=85)
+    bg_rel = 'banner_bole_qianlima.jpg' if os.path.exists(os.path.join(BASE_DIR, 'static', 'banner_bole_qianlima.jpg')) else 'fct_bg.png'
+    if use_static_assets:
+        processed_data['logo_base64'] = '/static/logo.png'
+        processed_data['bg_base64']   = f'/static/{bg_rel}'
+    else:
+        processed_data['logo_base64'] = _LOGO_B64_CACHE or get_base64_image(os.path.join(BASE_DIR, 'static', 'logo.png'))
+        processed_data['bg_base64']   = _BG_B64_CACHE   or get_base64_image(os.path.join(BASE_DIR, 'static', bg_rel), max_size=1200, quality=85)
     processed_data['clean_name_pdf'] = sanitize_filename_master(processed_data.get('Hoten', ''))
     
     # Nhúng dữ liệu gốc (không chứa ảnh base64 nặng) để có thể nạp lại sau này
@@ -1421,7 +1424,7 @@ def index():
 
 @app.route('/static/<path:filename>')
 def serve_static(filename):
-    return send_from_directory(os.path.join(app.root_path, 'static'), filename)
+    return send_from_directory(os.path.join(app.root_path, 'static'), filename, max_age=2592000)
 
 @app.route('/api/health')
 def health(): return jsonify({'ok': True, 'msg': 'DAS V3.0 running'})
@@ -2688,7 +2691,7 @@ def secure_web_view(slug):
         # Kiểm tra maso trong slug (nếu có id/maso) để đảm bảo tính bảo mật/nhất quán
         # (Nếu dùng Maso từ slug thì record đã khớp rồi)
         
-        html_content = generate_html_resume(json.loads(record.data_json), skip_images=True, record=record)
+        html_content = generate_html_resume(json.loads(record.data_json), skip_images=True, record=record, use_static_assets=True)
         # Tạo tên file đẹp cho trình duyệt
         clean_name = sanitize_filename_master(record.ho_ten)
         filename = f"{record.ma_so}_{clean_name}.html"
