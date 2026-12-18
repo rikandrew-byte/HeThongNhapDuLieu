@@ -489,71 +489,70 @@
             border-bottom: none;
         }
 
-        .data-row:nth-child(odd) {
-            background: #f8fafc;
+        .data-row {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            gap: 12px;
+            padding: 8px 4px;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: baseline;
+        }
+        .data-row:last-child {
+            border-bottom: none;
         }
 
         .data-label {
-            font-size: 12px;
-            font-weight: 850;
-            color: #1e293b;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #64748b;
             text-transform: uppercase;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.04em;
         }
 
         .data-value {
             font-size: 13.5px;
-            font-weight: 700;
-            color: #000000;
-            line-height: 1.55;
+            font-weight: 600;
+            color: #0f172a;
+            line-height: 1.5;
         }
 
         .factory-name-main {
-            font-size: 17px;
-            font-weight: 900;
-            color: #000000;
-            letter-spacing: 0.02em;
-            line-height: 1.35;
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+            line-height: 1.4;
         }
 
         .factory-name-vi {
             font-size: 13px;
-            font-weight: 850;
-            color: #005959;
-            margin-top: 3px;
+            font-weight: 600;
+            color: #0e7490;
+            margin-top: 2px;
         }
 
         .web-link-btn {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            color: #005959;
-            font-weight: 800;
+            color: #0e7490;
+            font-weight: 600;
             text-decoration: none;
-            padding: 4px 12px;
-            border-radius: 6px;
-            background: #f0fdfa;
-            border: 1.5px solid #99f6e4;
-            font-size: 12.5px;
-            transition: all 0.15s ease;
+            font-size: 13px;
+            transition: color 0.15s ease;
         }
 
         .web-link-btn:hover {
-            background: #ccfbf1;
-            color: #004040;
+            color: #155e75;
+            text-decoration: underline;
         }
 
-        /* Thẻ sản phẩm nổi bật rõ ràng */
+        /* Sản phẩm hiển thị gọn gàng, không lồng khung viền dày */
         .product-highlight-box {
-            background: #ffffff;
-            border: 1.5px solid #cbd5e1;
-            border-left: 4px solid var(--teal-primary);
-            border-radius: 0 var(--radius-md) var(--radius-md) 0;
-            padding: 6px 11px;
-            font-size: 13px;
-            font-weight: 750;
-            color: #000000;
-            line-height: 1.45;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #0f172a;
+            line-height: 1.5;
         }
 
         /* ============================================================
@@ -574,15 +573,13 @@
         }
 
         .gender-card.male {
-            border-color: #7dd3fc;
-            border-left: 5px solid var(--azure-600);
-            background: #f0f9ff;
+            border-color: #e2e8f0;
+            background: #ffffff;
         }
 
         .gender-card.female {
-            border-color: #f472b6;
-            border-left: 5px solid var(--rose-600);
-            background: #fdf2f8;
+            border-color: #e2e8f0;
+            background: #ffffff;
         }
 
         .gender-card-head {
@@ -591,16 +588,16 @@
             justify-content: space-between;
             padding-bottom: 6px;
             margin-bottom: 6px;
-            border-bottom: 1.5px dashed rgba(0, 0, 0, 0.12);
+            border-bottom: 1px solid #e2e8f0;
         }
 
-        .gender-card.male .gender-card-head { color: var(--azure-600); }
-        .gender-card.female .gender-card-head { color: var(--rose-600); }
+        .gender-card.male .gender-card-head { color: #0e7490; }
+        .gender-card.female .gender-card-head { color: #0e7490; }
 
         .gender-title-vi {
-            font-size: 12.5px;
-            font-weight: 900;
-            letter-spacing: 0.05em;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
         }
 
@@ -613,17 +610,18 @@
         }
 
         .gender-row-label {
-            color: #1e293b;
-            font-weight: 800;
+            color: #475569;
+            font-weight: 500;
         }
 
         .gender-row-val {
-            font-weight: 850;
-            font-size: 13.5px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            font-size: 13px;
         }
 
-        .gender-card.male .gender-row-val { color: var(--azure-600); }
-        .gender-card.female .gender-row-val { color: var(--rose-600); }
+        .gender-card.male .gender-row-val { color: #0f172a; }
+        .gender-card.female .gender-row-val { color: #0f172a; }
 
         /* General Criteria 2-column grid */
         .general-crit-grid {
@@ -665,19 +663,14 @@
             border: 1px solid #e2e8f0;
             background: #f8fafc;
         }
-        .criteria-unified-box.is-male {
-            border-color: #7dd3fc;
-            border-left: 5px solid var(--azure-600);
-            background: #f0f9ff;
-        }
+        .criteria-unified-box.is-male,
         .criteria-unified-box.is-female {
-            border-color: #f472b6;
-            border-left: 5px solid var(--rose-600);
-            background: #fdf2f8;
+            border-color: #e2e8f0;
+            background: #f8fafc;
         }
         .criteria-unified-divider {
             height: 1px;
-            border-top: 1px dashed #cbd5e1;
+            border-top: 1px solid #e2e8f0;
             margin: 8px 0;
         }
         .criteria-extra-grid {
@@ -707,15 +700,14 @@
 
         /* Scope statement box */
         .scope-statement-box {
-            background: #ffffff;
-            border: 1.5px solid #cbd5e1;
-            border-left: 4px solid var(--teal-primary);
-            border-radius: 0 var(--radius-md) var(--radius-md) 0;
-            padding: 9px 13px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
             font-size: 13px;
-            font-weight: 650;
-            color: #000000;
-            line-height: 1.52;
+            font-weight: 500;
+            color: #0f172a;
+            line-height: 1.55;
         }
 
         /* Financial Ledger Grid */
@@ -727,10 +719,10 @@
         }
 
         .finance-box {
-            background: #ffffff;
-            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: var(--radius-md);
-            padding: 7px 6px;
+            padding: 9px 8px;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -738,15 +730,15 @@
             justify-content: center;
         }
 
-        .finance-box.b-base   { border-top: 3.5px solid var(--azure-600); }
-        .finance-box.b-otrate { border-top: 3.5px solid var(--teal-primary); }
-        .finance-box.b-othour { border-top: 3.5px solid #059669; }
-        .finance-box.b-deduct { border-top: 3.5px solid var(--amber-600); }
+        .finance-box.b-base,
+        .finance-box.b-otrate,
+        .finance-box.b-othour,
+        .finance-box.b-deduct { border-top: 1px solid #e2e8f0; }
 
         .finance-box-lbl {
-            font-size: 11px;
-            font-weight: 850;
-            color: #1e293b;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #64748b;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-bottom: 3px;
@@ -760,10 +752,10 @@
             color: #0f172a;
         }
 
-        .finance-box.b-base .finance-box-val   { color: var(--azure-600); }
-        .finance-box.b-otrate .finance-box-val { color: var(--teal-primary); }
-        .finance-box.b-othour .finance-box-val { color: #059669; }
-        .finance-box.b-deduct .finance-box-val { color: #b45309; }
+        .finance-box.b-base .finance-box-val   { color: #0e7490; }
+        .finance-box.b-otrate .finance-box-val { color: #0f172a; }
+        .finance-box.b-othour .finance-box-val { color: #0f172a; }
+        .finance-box.b-deduct .finance-box-val { color: #475569; }
 
         .finance-box-sub {
             font-size: 11px;
@@ -785,25 +777,27 @@
             align-items: flex-start;
             gap: 8px;
             background: #ffffff;
-            border: 1.5px solid #cbd5e1;
+            border: 1px solid #e2e8f0;
             border-radius: var(--radius-sm);
-            padding: 6px 10px;
+            padding: 7px 10px;
             font-size: 12.5px;
             line-height: 1.45;
-            color: #000000;
-            font-weight: 650;
+            color: #0f172a;
+            font-weight: 500;
         }
 
         .clause-badge {
-            background: var(--teal-primary);
-            color: #ffffff;
+            background: #ecfeff;
+            color: #0e7490;
+            border: 1px solid #a5f3fc;
             font-size: 10.5px;
-            font-weight: 900;
-            padding: 2px 7px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            padding: 1px 6px;
             border-radius: 4px;
             flex-shrink: 0;
             margin-top: 2px;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.03em;
         }
 
         /* Gallery Grid (Trang 2 nếu có ảnh - tối ưu 2 cột vừa khít 1 trang) */
@@ -1358,18 +1352,12 @@
                 <!-- KHỐI TRANG 1: TOÀN BỘ THÔNG TIN (Header + Mục I đến V) -->
                 <div id="page1TextContainer">
 
-                <!-- 1. MASTER HEADER (Logo Đại Bàng Canh Giữa) -->
-                <header class="exec-header">
-                    <!-- Logo Đại bàng canh giữa trang trọng -->
-                    <div class="exec-eagle-center-box">
-                        <img src="{{ url_for('static', filename='eagle_fct_new.png') }}" alt="FCT Crest Seal" class="exec-eagle-logo">
-                    </div>
-
-                    <!-- Khối giữa: Tiêu đề lớn & Mã đơn canh giữa nằm ngay dưới -->
-                    <div class="exec-title-block">
-                        <h1 class="exec-main-title">BẢNG THÔNG TIN CÔNG VIỆC</h1>
-                        
-                        <div class="exec-code-center-box">
+                <!-- 1. EDITORIAL MASTHEAD HEADER (Linear/Stripe B2B Style) -->
+                <header class="exec-header" style="display:flex; align-items:center; justify-content:space-between; gap:16px; text-align:left; padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid #e2e8f0;">
+                    <div class="exec-title-block" style="text-align:left; flex:1; min-width:0;">
+                        <div style="font-size:11px; font-weight:700; color:#0e7490; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">FCT HUMAN RESOURCE · THÔNG BÁO TUYỂN DỤNG</div>
+                        <h1 class="exec-main-title" style="margin-bottom:8px; display:block;">BẢNG THÔNG TIN CÔNG VIỆC</h1>
+                        <div class="exec-code-center-box" style="justify-content:flex-start;">
                             <div class="exec-code-badge">
                                 <span class="exec-code-label">MÃ ĐƠN:</span>
                                 <strong class="exec-code-value">{{ job.code }}</strong>
@@ -1386,10 +1374,13 @@
                                     {% endif %}
                                 {% endif %}
                                 {% if b_code and not job.code.startswith(b_code ~ '-') %}
-                                <span class="broker-chip">🏢 {{ b_code }}</span>
+                                <span class="broker-chip">{{ b_code }}</span>
                                 {% endif %}
                             </div>
                         </div>
+                    </div>
+                    <div class="exec-eagle-center-box" style="margin-bottom:0; flex-shrink:0;">
+                        <img src="{{ url_for('static', filename='eagle_fct_new.png') }}" alt="FCT Crest Seal" class="exec-eagle-logo" style="height:44px;">
                     </div>
                 </header>
 
@@ -1480,9 +1471,9 @@
                                 <h2 class="exec-card-title-vi">Điều Kiện Tuyển Dụng</h2>
                             </div>
                         </div>
-                        <div style="padding:3px 9px; background:#f0fdfa; border:1px solid #99f6e4; border-radius:6px; display:inline-flex; align-items:center; gap:5px;">
-                            <span style="font-size:10px; font-weight:800; color:#005959; text-transform:uppercase;">Loại hình:</span>
-                            <strong style="font-size:11.5px; color:#008080;">{{ job.job_type or 'Lao động phổ thông' }}</strong>
+                        <div style="padding:3px 9px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; display:inline-flex; align-items:center; gap:5px;">
+                            <span style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase;">Loại hình:</span>
+                            <strong style="font-size:11.5px; color:#0e7490;">{{ job.job_type or 'Lao động phổ thông' }}</strong>
                         </div>
                     </div>
 
@@ -1541,25 +1532,25 @@
                         </div>
                         <div class="criteria-unified-divider"></div>
                         {% else %}
-                        <div class="gender-card-head" style="color:{% if job.gender_type == 'female' %}var(--rose-600){% else %}var(--azure-600){% endif %};">
-                            <span class="gender-title-vi">{% if job.gender_type == 'female' %}👩 LAO ĐỘNG NỮ{% else %}👨 LAO ĐỘNG NAM{% endif %}</span>
+                        <div class="gender-card-head" style="color:#0e7490;">
+                            <span class="gender-title-vi">{% if job.gender_type == 'female' %}LAO ĐỘNG NỮ{% else %}LAO ĐỘNG NAM{% endif %}</span>
                         </div>
                         <div class="criteria-extra-grid" style="margin-bottom:4px;">
                             <div class="criteria-extra-row">
                                 <span class="criteria-extra-lbl">Số lượng tuyển:</span>
-                                <span class="criteria-extra-val" style="color:{% if job.gender_type == 'female' %}var(--rose-600){% else %}var(--azure-600){% endif %};">
+                                <span class="criteria-extra-val tabular-nums" style="color:#0e7490;">
                                     {{ criteria.get('female_count' if job.gender_type == 'female' else 'male_count', '0') }} Người
                                 </span>
                             </div>
                             <div class="criteria-extra-row">
                                 <span class="criteria-extra-lbl">Chiều cao:</span>
-                                <span class="criteria-extra-val" style="color:{% if job.gender_type == 'female' %}var(--rose-600){% else %}var(--azure-600){% endif %};">
+                                <span class="criteria-extra-val tabular-nums" style="color:#0f172a;">
                                     {{ fmt_measure(criteria.get('female_height') if job.gender_type == 'female' else criteria.get('male_height'), 'cm', '155' if job.gender_type == 'female' else '165') }}
                                 </span>
                             </div>
                             <div class="criteria-extra-row">
                                 <span class="criteria-extra-lbl">Cân nặng:</span>
-                                <span class="criteria-extra-val" style="color:{% if job.gender_type == 'female' %}var(--rose-600){% else %}var(--azure-600){% endif %};">
+                                <span class="criteria-extra-val tabular-nums" style="color:#0f172a;">
                                     {{ fmt_measure(criteria.get('female_weight') if job.gender_type == 'female' else criteria.get('male_weight'), 'kg', '50' if job.gender_type == 'female' else '55') }}
                                 </span>
                             </div>
