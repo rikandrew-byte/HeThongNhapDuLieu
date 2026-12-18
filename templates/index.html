@@ -9,23 +9,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
-        /* ── Modern Kanban Aesthetics ── */
+        /* ── Modern Kanban Aesthetics (B2B Editorial) ── */
         .kanban-column {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: border-color 0.15s ease;
             position: relative;
         }
         .kanban-column:hover {
-            box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.04), 0 4px 12px -2px rgba(0, 0, 0, 0.02) !important;
-            transform: translateY(-2px);
+            border-color: #cbd5e1 !important;
         }
         .kanban-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 10px;
+            border-radius: 8px;
             padding: 8px 10px;
             cursor: grab;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.04);
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: border-color 0.15s ease;
             display: flex;
             flex-direction: column;
             gap: 5px;
@@ -33,13 +31,10 @@
             overflow: hidden;
         }
         .kanban-card:hover {
-            border-color: #0891b2 !important;
-            box-shadow: 0 10px 15px -3px rgba(8, 145, 178, 0.15), 0 4px 6px -2px rgba(8, 145, 178, 0.05) !important;
-            transform: translateY(-2px);
+            border-color: #0e7490 !important;
         }
         .kanban-card:active {
             cursor: grabbing;
-            transform: scale(0.98);
         }
         .kanban-card::before {
             content: '';
@@ -92,11 +87,9 @@
             gap: 4px;
         }
         .kanban-btn-edit:hover {
-            background: #3b82f6;
+            background: #0e7490;
             color: #ffffff;
-            border-color: #2563eb;
-            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
-            transform: translateY(-1px);
+            border-color: #0e7490;
         }
 
         /* ═══════════════════════════════════════════════════════════
@@ -183,31 +176,20 @@
         ::-webkit-scrollbar-thumb { background: #a5f3fc; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #0891b2; }
 
-        /* ── Premium Sidebar ── */
+        /* ── B2B Enterprise Editorial Sidebar ── */
         .premium-sidebar {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            background: #ffffff;
             position: relative;
             overflow: hidden;
             border-right: 1px solid #e2e8f0;
         }
-        .premium-sidebar::before {
+        .premium-sidebar::before,
+        .premium-sidebar::after {
             display: none !important;
         }
-        .premium-sidebar::after {
-            content: '';
-            position: absolute;
-            top: -60px; right: -60px;
-            width: 220px; height: 220px;
-            background: radial-gradient(circle, rgba(8,145,178,0.08) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-        }
         .sidebar-logo-accent {
-            color: #0891b2;
-            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 55%, #0e7490 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 900;
+            color: #0e7490;
+            font-weight: 800;
             display: inline-block;
         }
         .sidebar-desc {
@@ -245,85 +227,72 @@
 
         /* ── Main Content Area ── */
         .main-content-area {
-            background: #f1f5f9;
+            background: #f8fafc;
         }
 
-        /* ── Premium CTA Button (Xem Lịch Sử) ── */
+        /* ── CTA Button (Editorial) ── */
         .btn-cta-primary {
-            background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+            background: #0e7490;
             color: #fff;
-            font-family: 'Outfit', 'Inter', sans-serif;
-            font-weight: 700;
-            font-size: 14px;
-            padding: 12px 28px;
-            border-radius: 999px;
-            border: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 9px 18px;
+            border-radius: 8px;
+            border: 1px solid #0e7490;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 4px 20px rgba(8,145,178,0.4), 0 2px 6px rgba(14,116,144,0.25);
-            transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
-            letter-spacing: 0.01em;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
             position: relative;
             overflow: hidden;
         }
-        .btn-cta-primary::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
-            opacity: 0;
-            transition: opacity 0.2s;
-        }
-        .btn-cta-primary:hover::before { opacity: 1; }
         .btn-cta-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 28px rgba(8,145,178,0.55), 0 4px 12px rgba(14,116,144,0.35);
+            background: #155e75;
+            border-color: #155e75;
         }
-        .btn-cta-primary:active { transform: translateY(0); }
         .btn-cta-primary span { position: relative; z-index: 1; }
 
         /* ── Section Headings ── */
         .section-heading {
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 1.5rem;
+            gap: 12px;
+            margin-bottom: 1.25rem;
         }
         .section-heading-badge {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 30px; height: 30px;
-            background: linear-gradient(135deg, #0891b2, #0e7490);
+            width: 28px; height: 28px;
+            background: #0e7490;
             color: #fff;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 800;
-            font-size: 13px;
-            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            font-size: 12.5px;
+            border-radius: 6px;
             flex-shrink: 0;
-            box-shadow: 0 2px 8px rgba(8,145,178,0.35);
         }
         .section-heading-text {
-            font-family: 'Outfit', 'Inter', sans-serif;
-            font-size: 17px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
             font-weight: 700;
-            color: #1e293b;
+            color: #0f172a;
             letter-spacing: -0.01em;
         }
         .section-heading-bar {
             flex: 1;
             height: 1px;
-            background: linear-gradient(to right, rgba(8,145,178,0.25), transparent);
+            background: #e2e8f0;
         }
 
         /* ── Form Cards ── */
         .form-card {
-            background: #fff;
-            border-radius: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.04);
-            border: 1px solid rgba(226,232,240,0.8);
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
         }
 
         /* ── Bottom Action Bar (Cố định ở cuối form, hoàn toàn không lơ lửng che chữ) ── */
@@ -412,75 +381,72 @@
         }
 
         .btn-bar-ghost {
-            background: #f8fafc !important;
-            color: #475569 !important;
-            border: 1.5px solid #e2e8f0 !important;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
+            background: #ffffff !important;
+            color: #334155 !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 8px !important;
         }
         .btn-bar-ghost:hover {
-            background: #f1f5f9 !important;
+            background: #f8fafc !important;
             color: #0f172a !important;
             border-color: #cbd5e1 !important;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06) !important;
         }
         .btn-bar-primary {
-            background: linear-gradient(135deg, #0891b2, #0e7490) !important;
+            background: #0e7490 !important;
             color: #fff !important;
-            border: none !important;
-            box-shadow: 0 4px 14px rgba(8,145,178,0.35) !important;
+            border: 1px solid #0e7490 !important;
+            border-radius: 8px !important;
         }
         .btn-bar-primary:hover {
-            box-shadow: 0 6px 20px rgba(8,145,178,0.5) !important;
+            background: #155e75 !important;
+            border-color: #155e75 !important;
         }
         .btn-bar-blue, .btn-print-action {
-            background: #f0f9ff !important;
-            color: #0369a1 !important;
-            border: 1.5px solid #bae6fd !important;
-            box-shadow: 0 1px 2px rgba(3, 105, 161, 0.06) !important;
+            background: #ecfeff !important;
+            color: #0e7490 !important;
+            border: 1px solid #a5f3fc !important;
+            border-radius: 8px !important;
         }
         .btn-bar-blue:hover, .btn-print-action:hover {
-            background: #e0f2fe !important;
-            color: #0c4a6e !important;
-            border-color: #7dd3fc !important;
-            box-shadow: 0 4px 12px rgba(3, 105, 161, 0.14) !important;
+            background: #cffafe !important;
+            color: #155e75 !important;
+            border-color: #67e8f9 !important;
         }
         .btn-word-action {
             background: #f0fdf4 !important;
             color: #15803d !important;
-            border: 1.5px solid #bbf7d0 !important;
-            box-shadow: 0 1px 2px rgba(22, 101, 52, 0.06) !important;
+            border: 1px solid #bbf7d0 !important;
+            border-radius: 8px !important;
         }
         .btn-word-action:hover {
             background: #dcfce7 !important;
             color: #14532d !important;
             border-color: #86efac !important;
-            box-shadow: 0 4px 12px rgba(22, 101, 52, 0.14) !important;
         }
         .btn-bar-danger {
             background: #fef2f2 !important;
             color: #dc2626 !important;
-            border: 1.5px solid #fecaca !important;
-            box-shadow: 0 1px 2px rgba(220, 38, 38, 0.05) !important;
+            border: 1px solid #fecaca !important;
+            border-radius: 8px !important;
         }
         .btn-bar-danger:hover {
             background: #fee2e2 !important;
             color: #b91c1c !important;
             border-color: #fca5a5 !important;
-            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15) !important;
         }
 
-        /* ── Premium Modal ── */
+        /* ── Editorial Modal ── */
         .glass-modal {
             background: #fff !important;
-            border: none !important;
-            box-shadow: 0 32px 80px rgba(0,0,0,0.28), 0 8px 24px rgba(0,0,0,0.12) !important;
-            animation: slideInUp 0.3s cubic-bezier(0.4,0,0.2,1);
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
         }
         .modal-header-dark {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            background: #ffffff;
             border-bottom: 1px solid #e2e8f0;
-            border-radius: 20px 20px 0 0;
-            padding: 16px 20px;
+            border-radius: 8px 8px 0 0;
+            padding: 14px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -604,26 +570,25 @@
             position: sticky;
             top: 104px;
             z-index: 90;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
 
         /* ── History Table ── */
         .history-card-row {
-            transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
-            border-bottom: 1px solid #f1f5f9 !important;
+            transition: background-color 0.15s ease;
+            border-bottom: 1px solid #e2e8f0 !important;
         }
         .history-card-row:hover {
-            background: rgba(8,145,178,0.04) !important;
+            background: #f8fafc !important;
         }
 
-        /* ── Bulk Bar ── */
+        /* ── Bulk Bar (Editorial Light) ── */
         .modal-bulk-bar {
             padding: 10px 20px;
-            background: linear-gradient(135deg, #083344 0%, #0f172a 100%);
-            border-bottom: 1px solid rgba(8,145,178,0.3);
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
         .bulk-bar-top-row,
@@ -637,69 +602,66 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 6px 14px;
-            border-radius: 999px;
+            padding: 5px 12px;
+            border-radius: 6px;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
-            border: 1px solid;
+            border: 1px solid #e2e8f0;
             font-family: 'Inter', sans-serif;
-            transition: all 0.18s cubic-bezier(0.4,0,0.2,1);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
             white-space: nowrap;
         }
-        .bulk-btn:hover { transform: translateY(-1px); }
-        .bulk-btn-indigo { background: rgba(8,145,178,0.18); color: #67e8f9; border-color: rgba(8,145,178,0.35); }
-        .bulk-btn-indigo:hover { background: rgba(8,145,178,0.35); color: #cffafe; }
-        .bulk-btn-teal { background: rgba(20,184,166,0.15); color: #5eead4; border-color: rgba(20,184,166,0.3); }
-        .bulk-btn-teal:hover { background: rgba(20,184,166,0.28); color: #99f6e4; }
-        .bulk-btn-green { background: rgba(16,185,129,0.15); color: #6ee7b7; border-color: rgba(16,185,129,0.3); }
-        .bulk-btn-green:hover { background: rgba(16,185,129,0.28); color: #a7f3d0; }
-        .bulk-btn-purple { background: rgba(168,85,247,0.15); color: #d8b4fe; border-color: rgba(168,85,247,0.3); }
-        .bulk-btn-purple:hover { background: rgba(168,85,247,0.28); color: #e9d5ff; }
-        .bulk-btn-red { background: rgba(239,68,68,0.15); color: #fca5a5; border-color: rgba(239,68,68,0.3); }
-        .bulk-btn-red:hover { background: rgba(239,68,68,0.28); color: #fff; }
-        .bulk-btn-ghost { background: rgba(255,255,255,0.06); color: #64748b; border-color: rgba(255,255,255,0.1); }
-        .bulk-btn-ghost:hover { background: rgba(255,255,255,0.12); color: #94a3b8; }
+        .bulk-btn-indigo { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+        .bulk-btn-indigo:hover { background: #cffafe; color: #155e75; }
+        .bulk-btn-teal { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+        .bulk-btn-teal:hover { background: #ccfbf1; color: #115e59; }
+        .bulk-btn-green { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+        .bulk-btn-green:hover { background: #dcfce7; color: #166534; }
+        .bulk-btn-purple { background: #f8fafc; color: #334155; border-color: #cbd5e1; }
+        .bulk-btn-purple:hover { background: #f1f5f9; color: #0f172a; }
+        .bulk-btn-red { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+        .bulk-btn-red:hover { background: #fee2e2; color: #b91c1c; }
+        .bulk-btn-ghost { background: #ffffff; color: #475569; border-color: #e2e8f0; }
+        .bulk-btn-ghost:hover { background: #f1f5f9; color: #0f172a; }
 
         /* ── Action Buttons in Table ── */
         .badge-maso {
             background: #ecfeff;
             color: #0e7490;
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 6px;
-            font-weight: 800;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
             font-size: 12px;
             border: 1px solid #a5f3fc;
             display: inline-block;
         }
         .btn-action {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
             cursor: pointer;
-            font-weight: 700;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             white-space: nowrap;
             gap: 4px;
-            padding: 5px 8px;
-            border-radius: 999px;
+            padding: 4px 9px;
+            border-radius: 6px;
             font-size: 11px;
             border: 1px solid transparent;
             font-family: 'Inter', sans-serif;
         }
-        .btn-approve { background: #dcfce7; color: #16a34a; border-color: #86efac; }
-        .btn-edit    { background: #fef3c7; color: #d97706; border-color: #fcd34d; }
-        .btn-selected{ background: #dbeafe; color: #0369a1; border-color: #93c5fd; }
-        .btn-normal  { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
-        .btn-view    { background: #ecfeff; color: #0891b2; border-color: #a5f3fc; text-decoration: none; }
-        .btn-copy    { background: #f0fdfa; color: #0d9488; border-color: #99f6e4; }
-        .btn-delete  { background: #fef2f2; color: #ef4444; border-color: #fecaca; }
+        .btn-approve { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+        .btn-edit    { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .btn-selected{ background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+        .btn-normal  { background: #f8fafc; color: #475569; border-color: #e2e8f0; }
+        .btn-view    { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; text-decoration: none; }
+        .btn-copy    { background: #f8fafc; color: #334155; border-color: #e2e8f0; }
+        .btn-delete  { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
         .btn-action:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-            filter: brightness(1.05);
+            filter: brightness(0.96);
         }
-        .btn-action:active { transform: translateY(0); }
 
         /* ── Passed Candidates View Button Styles ── */
         .btn-passed-view {
@@ -834,10 +796,10 @@
             transform: translateY(-1px);
         }
         .filter-btn.active {
-            background: linear-gradient(135deg, #0891b2, #0e7490) !important;
+            background: #0e7490 !important;
             color: #fff !important;
-            border-color: transparent !important;
-            box-shadow: 0 4px 14px rgba(8,145,178,0.45) !important;
+            border-color: #0e7490 !important;
+            box-shadow: none !important;
         }
 
         /* ═══════════════════════════════════════════════════════════
@@ -1065,68 +1027,91 @@
             display: none !important;
         }
 
-        /* Premium style for Lưu Form button */
+        /* Editorial style for Lưu Form button */
         .btn-save-action {
-            background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%) !important;
+            background: #0e7490 !important;
             color: #ffffff !important;
-            box-shadow: 0 4px 16px rgba(8, 145, 178, 0.35) !important;
-            border: none !important;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            padding: 11px 32px !important;
-            border-radius: 999px !important;
-            font-size: 13.5px !important;
-            font-weight: 800 !important;
-            letter-spacing: 0.01em !important;
+            box-shadow: none !important;
+            border: 1px solid #0e7490 !important;
+            transition: background-color 0.15s ease !important;
+            padding: 9px 22px !important;
+            border-radius: 8px !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
             cursor: pointer !important;
             user-select: none !important;
         }
         .btn-save-action:hover {
-            transform: translateY(-2px) scale(1.02) !important;
-            box-shadow: 0 6px 22px rgba(8, 145, 178, 0.5) !important;
-        }
-        .btn-save-action:active {
-            transform: translateY(0) scale(1) !important;
+            background: #155e75 !important;
+            border-color: #155e75 !important;
         }
 
-        /* Premium style for Cập nhật button */
+        /* Editorial style for Cập nhật button */
         .btn-update-action {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+            background: #0e7490 !important;
             color: #ffffff !important;
-            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35) !important;
-            border: none !important;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            padding: 11px 30px !important;
-            border-radius: 999px !important;
-            font-size: 13.5px !important;
-            font-weight: 800 !important;
-            letter-spacing: 0.01em !important;
+            box-shadow: none !important;
+            border: 1px solid #0e7490 !important;
+            transition: background-color 0.15s ease !important;
+            padding: 9px 22px !important;
+            border-radius: 8px !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
             cursor: pointer !important;
             user-select: none !important;
         }
         .btn-update-action:hover {
-            transform: translateY(-2px) scale(1.02) !important;
-            box-shadow: 0 6px 22px rgba(37, 99, 235, 0.5) !important;
-        }
-        .btn-update-action:active {
-            transform: translateY(0) scale(1) !important;
+            background: #155e75 !important;
+            border-color: #155e75 !important;
         }
 
         /* Tinh chỉnh kích thước nút trên thanh Top Action Bar */
         .cv-top-nav-bar #btnTopSave,
         .cv-top-nav-bar #btnTopUpdate {
-            padding: 8px 20px !important;
-            border-radius: 10px !important;
+            padding: 8px 18px !important;
+            border-radius: 8px !important;
             font-size: 13px !important;
         }
         .cv-top-nav-bar #btnTopCancel {
-            padding: 8px 16px !important;
-            border-radius: 10px !important;
+            padding: 8px 14px !important;
+            border-radius: 8px !important;
             font-size: 12.5px !important;
         }
 
         /* Hide bottom bar when history dashboard is open */
         body:has(#historyModal:not([style*="display: none"]):not([style*="display:none"])) .glass-bottom-bar {
             display: none !important;
+        }
+
+        /* ── B2B Enterprise Editorial Global Safeguards ── */
+        table, th, td,
+        .badge-maso, .tabular-nums,
+        #sidebarTotalCount, #sidebarPassedCount, #sidebarJobsCount {
+            font-variant-numeric: tabular-nums;
+        }
+        .cv-top-nav-bar,
+        .form-card,
+        .glass-modal,
+        .passed-filter-toolbar,
+        .kanban-column,
+        .kanban-card {
+            border-radius: 8px !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: none !important;
+        }
+        /* Loại bỏ hoàn toàn glassmorphism / blur & đổ bóng đậm trên toàn hệ thống */
+        [class*="backdrop-blur"],
+        .modal-header-dark,
+        .modal-search-bar {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            box-shadow: none !important;
+        }
+        /* Chuẩn hóa màu nhấn cyan-700 và focus ring sắc nét */
+        input:focus, select:focus, textarea:focus {
+            border-color: #0e7490 !important;
+            box-shadow: none !important;
+            outline: none !important;
         }
     </style>
 </head>
@@ -1137,7 +1122,7 @@
         <div class="w-full flex flex-col items-center">
             <!-- Center Logo, Title, and Version with Golden Ratio spacing -->
             <div class="sidebar-brand-block flex flex-col items-center text-center" style="margin-top: 13px; gap: 13px;">
-                <img class="sidebar-brand-logo" src="{{ url_for('static', filename='logo.png') }}" alt="FCT Logo" onerror="this.onerror=null; this.src='/logo.png';" style="width: 89px; height: 89px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(8,145,178,0.18));">
+                <img class="sidebar-brand-logo" src="{{ url_for('static', filename='logo.png') }}" alt="FCT Logo" onerror="this.onerror=null; this.src='/logo.png';" style="width: 80px; height: 80px; object-fit: contain;">
                 <div>
                     <h1 class="sidebar-logo-text font-extrabold" style="font-size: 21px; line-height: 1.3; letter-spacing: -0.01em;">
                         <span class="sidebar-logo-accent">FCT</span> HR SYSTEM
@@ -1151,7 +1136,7 @@
                 <div class="milo-sidebar-card" onclick="toggleMiloPanel()" title="Bấm để mở Trợ lý AI Daisy & Hướng dẫn Cầm tay chỉ việc">
                     <div style="display: flex; align-items: center; gap: 10px; position: relative; z-index: 1;">
                         <div style="position: relative; width: 40px; height: 40px; flex-shrink: 0;">
-                            <img src="{{ url_for('static', filename='milo_avatar.jpg') }}?v=daisy_boss_2026" alt="Daisy" onerror="this.onerror=null; this.src='{{ url_for('static', filename='logo.png') }}';" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #ffffff; box-shadow: 0 2px 8px rgba(8, 145, 178, 0.25);">
+                            <img src="{{ url_for('static', filename='milo_avatar.jpg') }}?v=daisy_boss_2026" alt="Daisy" onerror="this.onerror=null; this.src='{{ url_for('static', filename='logo.png') }}';" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 1px solid #e2e8f0;">
                             <span class="milo-avatar-status"></span>
                         </div>
                         <div style="flex: 1; min-width: 0;">
@@ -1171,32 +1156,32 @@
             <!-- Thống kê hệ thống -->
             <div id="sidebarStatsWrapper" class="hidden lg:block w-full" style="margin-top: 20px; position:relative; z-index:2; transition: all 0.3s ease;">
                 <p class="font-bold text-slate-400 uppercase tracking-widest" style="font-size: 10px; margin-bottom: 13px;">Thống kê hệ thống</p>
-                <div style="display: flex; flex-direction: column; gap: 13px;">
-                    <div class="flex items-center justify-between bg-white border border-slate-100 rounded-xl shadow-sm" style="padding: 13px;">
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg" style="padding: 11px 13px;">
                         <div class="flex items-center gap-2">
-                            <span style="font-size: 16px;">📁</span>
-                            <span class="font-semibold text-slate-600" style="font-size: 13px;">Tổng số hồ sơ</span>
+                            <span style="font-size: 15px;">📁</span>
+                            <span class="font-semibold text-slate-700" style="font-size: 13px;">Tổng số hồ sơ</span>
                         </div>
-                        <span id="sidebarTotalCount" class="font-bold text-cyan-700 bg-cyan-50 rounded-full" style="font-size: 13px; padding: 3px 8px;">0</span>
+                        <span id="sidebarTotalCount" class="font-bold text-cyan-700 bg-cyan-50 border border-cyan-200 rounded-md tabular-nums" style="font-size: 12.5px; padding: 2px 8px;">0</span>
                     </div>
-                    <div onclick="switchHistoryTab('passed')" class="flex items-center justify-between bg-white hover:bg-teal-50/50 border border-slate-100 hover:border-teal-300 rounded-xl shadow-sm cursor-pointer transition-all" style="padding: 13px;" title="Xem Danh sách trúng tuyển">
+                    <div onclick="switchHistoryTab('passed')" class="flex items-center justify-between bg-slate-50 hover:bg-white border border-slate-200 hover:border-cyan-700 rounded-lg cursor-pointer transition-colors" style="padding: 11px 13px;" title="Xem Danh sách trúng tuyển">
                         <div class="flex items-center gap-2">
-                            <span style="font-size: 16px;">🏆</span>
-                            <span class="font-semibold text-slate-600" style="font-size: 13px;">Đã trúng tuyển</span>
+                            <span style="font-size: 15px;">🏆</span>
+                            <span class="font-semibold text-slate-700" style="font-size: 13px;">Đã trúng tuyển</span>
                         </div>
-                        <span id="sidebarPassedCount" class="font-bold text-teal-700 bg-teal-50 rounded-full" style="font-size: 13px; padding: 3px 8px;">0</span>
+                        <span id="sidebarPassedCount" class="font-bold text-cyan-700 bg-cyan-50 border border-cyan-200 rounded-md tabular-nums" style="font-size: 12.5px; padding: 2px 8px;">0</span>
                     </div>
-                    <div onclick="switchHistoryTab('jobs')" class="flex items-center justify-between bg-white hover:bg-amber-50/50 border border-slate-100 hover:border-amber-300 rounded-xl shadow-sm cursor-pointer transition-all" style="padding: 13px;" title="Xem Quản lý 10 Đơn hàng hiện hữu">
+                    <div onclick="switchHistoryTab('jobs')" class="flex items-center justify-between bg-slate-50 hover:bg-white border border-slate-200 hover:border-cyan-700 rounded-lg cursor-pointer transition-colors" style="padding: 11px 13px;" title="Xem Quản lý Đơn hàng hiện hữu">
                         <div class="flex items-center gap-2">
-                            <span style="font-size: 16px;">💼</span>
-                            <span class="font-semibold text-slate-600" style="font-size: 13px;">Đơn hàng hiện tại</span>
+                            <span style="font-size: 15px;">💼</span>
+                            <span class="font-semibold text-slate-700" style="font-size: 13px;">Đơn hàng hiện tại</span>
                         </div>
-                        <span id="sidebarJobsCount" class="font-bold text-amber-600 bg-amber-50 rounded-full" style="font-size: 13px; padding: 3px 8px;">0</span>
+                        <span id="sidebarJobsCount" class="font-bold text-slate-700 bg-white border border-slate-200 rounded-md tabular-nums" style="font-size: 12.5px; padding: 2px 8px;">0</span>
                     </div>
-                    <div onclick="openSystemSettingsModal()" class="flex items-center justify-between bg-white border border-slate-100 hover:border-cyan-300 hover:bg-cyan-50/40 transition-all rounded-xl shadow-sm cursor-pointer" style="padding: 13px;" title="Mở Cài đặt hệ thống & Giám sát tài nguyên">
+                    <div onclick="openSystemSettingsModal()" class="flex items-center justify-between bg-slate-50 hover:bg-white border border-slate-200 hover:border-cyan-700 transition-colors rounded-lg cursor-pointer" style="padding: 11px 13px;" title="Mở Cài đặt hệ thống & Giám sát tài nguyên">
                         <div class="flex items-center gap-2">
-                            <span style="font-size: 16px;">⚙️</span>
-                            <span class="font-semibold text-slate-600" style="font-size: 13px;">Cài đặt hệ thống</span>
+                            <span style="font-size: 15px;">⚙️</span>
+                            <span class="font-semibold text-slate-700" style="font-size: 13px;">Cài đặt hệ thống</span>
                         </div>
                         <span class="text-slate-400 font-bold" style="font-size: 12px;">→</span>
                     </div>
@@ -1224,7 +1209,7 @@
 
         <div class="block lg:hidden flex-shrink-0 flex items-center gap-2 pl-2">
             <!-- Nút Daisy Header Mobile -->
-            <button type="button" onclick="toggleMiloPanel()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-teal-50 to-cyan-50 border border-cyan-200 shadow-sm active:scale-95 transition-all" title="Mở Trợ lý AI Daisy">
+            <button type="button" onclick="toggleMiloPanel()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-cyan-50 border border-cyan-200 transition-colors" title="Mở Trợ lý AI Daisy">
                 <div class="relative w-6 h-6 rounded-full overflow-hidden border border-white shadow-sm flex-shrink-0">
                     <img src="{{ url_for('static', filename='milo_avatar.jpg') }}?v=daisy_boss_2026" alt="Daisy" class="w-full h-full object-cover">
                     <span class="absolute bottom-0 right-0 w-2 h-2 bg-emerald-500 rounded-full border border-white"></span>
@@ -1368,8 +1353,8 @@
             <div id="historyBulkBar" class="modal-bulk-bar" style="display:none;">
                 <div class="bulk-bar-top-row">
                     <div style="display:flex; align-items:center; gap:8px;">
-                        <span style="font-size:13px; font-weight:700; color:#67e8f9;">Đã chọn: <span id="historySelectedCount" style="background:#0891b2; color:#fff; border-radius:999px; padding:2px 9px; font-size:11px; font-weight:800;">0</span></span>
-                        <div class="desktop-bulk-sep" style="width:1px; height:16px; background:rgba(255,255,255,0.1);"></div>
+                        <span style="font-size:12.5px; font-weight:600; color:#334155;">Đã chọn: <span id="historySelectedCount" class="tabular-nums" style="background:#0e7490; color:#fff; border-radius:6px; padding:2px 8px; font-size:11.5px; font-weight:700;">0</span></span>
+                        <div class="desktop-bulk-sep" style="width:1px; height:16px; background:#e2e8f0;"></div>
                         <button onclick="clearHistorySelection()" class="bulk-btn bulk-btn-ghost">✕ Bỏ chọn</button>
                     </div>
                     <button onclick="bulkDeleteHistory()" class="bulk-btn bulk-btn-red bulk-btn-delete-right">🗑️ Xóa hồ sơ</button>
@@ -1385,23 +1370,23 @@
 
             <!-- Table -->
             <div class="history-container" style="padding:16px 20px;">
-                <table class="history-table" style="width:100%; border-collapse:collapse; background:transparent;">
+                <table class="history-table" style="width:100%; border-collapse:collapse; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden;">
                     <thead>
-                        <tr style="background: linear-gradient(135deg, #0e7490 0%, #0891b2 50%, #0284c7 100%); box-shadow: 0 4px 14px rgba(8, 145, 178, 0.28); border-radius: 12px;">
-                            <th style="padding:12px 12px; width:36px; white-space:nowrap; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">
-                                <input type="checkbox" id="historySelectAll" onchange="toggleHistorySelectAll(this)" style="accent-color:#38bdf8; width:16px; height:16px; cursor:pointer;" title="Chọn tất cả">
+                        <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                            <th style="padding:10px 12px; width:36px; white-space:nowrap;">
+                                <input type="checkbox" id="historySelectAll" onchange="toggleHistorySelectAll(this)" style="accent-color:#0e7490; width:15px; height:15px; cursor:pointer;" title="Chọn tất cả">
                             </th>
-                            <th style="padding:12px 10px; text-align:left; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:#ffffff; width:120px; white-space:nowrap;">
-                                <span style="display:inline-flex; align-items:center; gap:6px;"><span>🔖</span> Mã Số</span>
+                            <th style="padding:10px; text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#475569; width:120px; white-space:nowrap;">
+                                <span style="display:inline-flex; align-items:center; gap:5px;">Mã Số</span>
                             </th>
-                            <th style="padding:12px 10px; text-align:left; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:#ffffff; min-width:150px; max-width:320px; white-space:nowrap;">
-                                <span style="display:inline-flex; align-items:center; gap:6px;"><span>👤</span> Họ Tên</span>
+                            <th style="padding:10px; text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#475569; min-width:150px; max-width:320px; white-space:nowrap;">
+                                <span style="display:inline-flex; align-items:center; gap:5px;">Họ Tên</span>
                             </th>
-                            <th style="padding:12px 10px; text-align:left; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:#ffffff; width:140px; white-space:nowrap;">
-                                <span style="display:inline-flex; align-items:center; gap:6px;"><span>🕒</span> Thời Gian Tạo</span>
+                            <th style="padding:10px; text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#475569; width:140px; white-space:nowrap;">
+                                <span style="display:inline-flex; align-items:center; gap:5px;">Thời Gian Tạo</span>
                             </th>
-                            <th style="padding:12px 10px; text-align:center; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:#ffffff; white-space:nowrap; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
-                                <span style="display:inline-flex; align-items:center; justify-content:center; gap:6px;"><span>⚡</span> Thao Tác</span>
+                            <th style="padding:10px; text-align:center; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#475569; white-space:nowrap;">
+                                <span style="display:inline-flex; align-items:center; justify-content:center; gap:5px;">Thao Tác</span>
                             </th>
                         </tr>
                     </thead>
@@ -1413,41 +1398,41 @@
 
         <!-- Tab 1.5: Passed Candidates Content Area -->
         <div id="tabContent-passed" style="display: none; padding:16px 20px;">
-            <div id="passedSummaryPanel" style="display:block; padding:10px 18px; background:linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border-top:1px solid #a5f3fc; border-bottom:2px solid #67e8f9; animation: fadeIn 0.2s ease-out; box-shadow:inset 0 4px 10px rgba(0,0,0,0.02); margin-bottom:12px;">
-                <div style="font-size:14px; font-weight:850; color:#0e7490; display:flex; align-items:center; gap:8px;">
-                    <span style="font-size:16px;">🏆</span> Danh sách ứng viên trúng tuyển
+            <div id="passedSummaryPanel" style="display:block; padding:10px 16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:12px;">
+                <div style="font-size:13.5px; font-weight:700; color:#0e7490; display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:15px;">🏆</span> Danh sách ứng viên trúng tuyển
                 </div>
             </div>
 
             <!-- Bảng điều khiển View Toggle và Lọc nhanh -->
-            <div class="passed-filter-toolbar" style="display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px; background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; padding:10px 16px; flex-wrap:wrap;">
+            <div class="passed-filter-toolbar" style="display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px 16px; flex-wrap:wrap;">
                 <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
                     <div style="display:flex; align-items:center; gap:6px;">
-                        <label style="font-size:12px; font-weight:800; color:#475569;">Lọc Môi giới:</label>
-                        <select id="kanbanBrokerFilterSelect" onchange="onKanbanBrokerFilterChanged()" style="padding:6px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:12px; font-weight:700; color:#1e293b; outline:none; background:#f8fafc;">
+                        <label style="font-size:12px; font-weight:600; color:#475569;">Lọc Môi giới:</label>
+                        <select id="kanbanBrokerFilterSelect" onchange="onKanbanBrokerFilterChanged()" style="padding:6px 10px; border:1px solid #e2e8f0; border-radius:6px; font-size:12px; font-weight:600; color:#0f172a; outline:none; background:#f8fafc;">
                             <option value="ALL">-- Tất cả môi giới --</option>
                         </select>
                     </div>
                     <div style="display:flex; align-items:center; gap:6px;">
-                        <label style="font-size:12px; font-weight:800; color:#475569;">Lọc Nhà máy:</label>
-                        <select id="kanbanFilterSelect" onchange="renderPassedTable()" style="padding:6px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:12px; font-weight:700; color:#1e293b; outline:none; background:#f8fafc;">
+                        <label style="font-size:12px; font-weight:600; color:#475569;">Lọc Nhà máy:</label>
+                        <select id="kanbanFilterSelect" onchange="renderPassedTable()" style="padding:6px 10px; border:1px solid #e2e8f0; border-radius:6px; font-size:12px; font-weight:600; color:#0f172a; outline:none; background:#f8fafc;">
                             <option value="ALL">-- Tất cả nhà máy --</option>
                         </select>
                     </div>
                 </div>
                 
-                <!-- Nút xuất báo cáo tiến độ Excel giống bên B -->
-                <button type="button" onclick="exportPassedHistoryExcel(event)" style="padding:8px 16px; background:linear-gradient(135deg, #0891b2, #0e7490); color:#ffffff; border:none; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:6px; transition:all 0.15s ease; box-shadow:0 2px 6px rgba(8,145,178,0.25);"
-                    onmouseover="this.style.background='linear-gradient(135deg, #06b6d4, #0891b2)'; this.style.transform='translateY(-1px)';"
-                    onmouseout="this.style.background='linear-gradient(135deg, #0891b2, #0e7490)'; this.style.transform='none';">
+                <!-- Nút xuất báo cáo tiến độ Excel -->
+                <button type="button" onclick="exportPassedHistoryExcel(event)" style="padding:7px 14px; background:#0e7490; color:#ffffff; border:1px solid #0e7490; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px; transition:background-color 0.15s ease;"
+                    onmouseover="this.style.background='#155e75';"
+                    onmouseout="this.style.background='#0e7490';">
                     <span>📊</span> Xuất Excel Tiến Độ
                 </button>
 
-                <div style="display:flex; gap:6px; background:#f1f5f9; padding:4px; border-radius:10px;">
-                    <button type="button" id="toggleViewBtn-kanban" onclick="switchPassedView('kanban')" style="padding:6px 14px; border:none; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; background:#ffffff; color:#0f172a; box-shadow:0 1px 3px rgba(0,0,0,0.05); display:flex; align-items:center; gap:4px;">
+                <div style="display:flex; gap:4px; background:#f8fafc; border:1px solid #e2e8f0; padding:3px; border-radius:8px;">
+                    <button type="button" id="toggleViewBtn-kanban" onclick="switchPassedView('kanban')" style="padding:5px 12px; border:1px solid #e2e8f0; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; background:#ffffff; color:#0f172a; display:flex; align-items:center; gap:4px;">
                         <span>📊</span> Bảng Kanban
                     </button>
-                    <button type="button" id="toggleViewBtn-list" onclick="switchPassedView('list')" style="padding:6px 14px; border:none; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; background:transparent; color:#475569; display:flex; align-items:center; gap:4px;">
+                    <button type="button" id="toggleViewBtn-list" onclick="switchPassedView('list')" style="padding:5px 12px; border:1px solid transparent; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; background:transparent; color:#475569; display:flex; align-items:center; gap:4px;">
                         <span>📝</span> Danh sách
                     </button>
                 </div>
@@ -1461,42 +1446,42 @@
             <!-- View 2: Bảng Kanban Kéo Thả Trực Quan -->
             <div id="passedKanbanContainer" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:12px; align-items:flex-start; min-height:550px;">
                 <!-- 5 Cột Kanban -->
-                <div class="kanban-column" data-status="GOM_HO_SO" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'GOM_HO_SO')" style="flex:1; min-width:190px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:14px; padding:8px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.02);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:2px solid #cbd5e1; padding-bottom:6px;">
-                        <span style="font-size:11px; font-weight:850; color:#475569; display:flex; align-items:center; gap:2px;">📁 GOM HỒ SƠ</span>
-                        <span id="count-GOM_HO_SO" style="background:#cbd5e1; color:#475569; font-size:10px; font-weight:800; padding:1px 6px; border-radius:20px;">0</span>
+                <div class="kanban-column" data-status="GOM_HO_SO" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'GOM_HO_SO')" style="flex:1; min-width:190px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+                        <span style="font-size:11px; font-weight:700; color:#475569; display:flex; align-items:center; gap:2px;">📁 GOM HỒ SƠ</span>
+                        <span id="count-GOM_HO_SO" class="tabular-nums" style="background:#e2e8f0; color:#334155; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:6px;">0</span>
                     </div>
                     <div id="list-GOM_HO_SO" style="display:flex; flex-direction:column; gap:8px; min-height:480px;"></div>
                 </div>
 
-                <div class="kanban-column" data-status="TRINH_CUC" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'TRINH_CUC')" style="flex:1; min-width:190px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:14px; padding:8px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.02);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:2px solid #bfdbfe; padding-bottom:6px;">
-                        <span style="font-size:11px; font-weight:850; color:#1e40af; display:flex; align-items:center; gap:2px;">🏛️ TRÌNH CỤC</span>
-                        <span id="count-TRINH_CUC" style="background:#bfdbfe; color:#1e40af; font-size:10px; font-weight:800; padding:1px 6px; border-radius:20px;">0</span>
+                <div class="kanban-column" data-status="TRINH_CUC" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'TRINH_CUC')" style="flex:1; min-width:190px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+                        <span style="font-size:11px; font-weight:700; color:#0e7490; display:flex; align-items:center; gap:2px;">🏛️ TRÌNH CỤC</span>
+                        <span id="count-TRINH_CUC" class="tabular-nums" style="background:#ecfeff; color:#0e7490; border:1px solid #a5f3fc; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:6px;">0</span>
                     </div>
                     <div id="list-TRINH_CUC" style="display:flex; flex-direction:column; gap:8px; min-height:480px;"></div>
                 </div>
 
-                <div class="kanban-column" data-status="LAM_VISA" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'LAM_VISA')" style="flex:1; min-width:190px; background:#fff7ed; border:1px solid #fed7aa; border-radius:14px; padding:8px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.02);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:2px solid #fed7aa; padding-bottom:6px;">
-                        <span style="font-size:11px; font-weight:850; color:#c2410c; display:flex; align-items:center; gap:2px;">🎫 LÀM VISA</span>
-                        <span id="count-LAM_VISA" style="background:#fed7aa; color:#c2410c; font-size:10px; font-weight:800; padding:1px 6px; border-radius:20px;">0</span>
+                <div class="kanban-column" data-status="LAM_VISA" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'LAM_VISA')" style="flex:1; min-width:190px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+                        <span style="font-size:11px; font-weight:700; color:#b45309; display:flex; align-items:center; gap:2px;">🎫 LÀM VISA</span>
+                        <span id="count-LAM_VISA" class="tabular-nums" style="background:#fffbeb; color:#b45309; border:1px solid #fde68a; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:6px;">0</span>
                     </div>
                     <div id="list-LAM_VISA" style="display:flex; flex-direction:column; gap:8px; min-height:480px;"></div>
                 </div>
 
-                <div class="kanban-column" data-status="NHAN_VISA" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'NHAN_VISA')" style="flex:1; min-width:190px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:14px; padding:8px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.02);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:2px solid #bbf7d0; padding-bottom:6px;">
-                        <span style="font-size:11px; font-weight:850; color:#15803d; display:flex; align-items:center; gap:2px;">✅ CÓ VISA</span>
-                        <span id="count-NHAN_VISA" style="background:#bbf7d0; color:#15803d; font-size:10px; font-weight:800; padding:1px 6px; border-radius:20px;">0</span>
+                <div class="kanban-column" data-status="NHAN_VISA" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'NHAN_VISA')" style="flex:1; min-width:190px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+                        <span style="font-size:11px; font-weight:700; color:#15803d; display:flex; align-items:center; gap:2px;">✅ CÓ VISA</span>
+                        <span id="count-NHAN_VISA" class="tabular-nums" style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:6px;">0</span>
                     </div>
                     <div id="list-NHAN_VISA" style="display:flex; flex-direction:column; gap:8px; min-height:480px;"></div>
                 </div>
 
-                <div class="kanban-column" data-status="XUAT_CANH" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'XUAT_CANH')" style="flex:1; min-width:190px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:14px; padding:8px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.02);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:2px solid #a7f3d0; padding-bottom:6px;">
-                        <span style="font-size:11px; font-weight:850; color:#065f46; display:flex; align-items:center; gap:2px;">✈️ DỰ KIẾN XUẤT CẢNH</span>
-                        <span id="count-XUAT_CANH" style="background:#a7f3d0; color:#065f46; font-size:10px; font-weight:800; padding:1px 6px; border-radius:20px;">0</span>
+                <div class="kanban-column" data-status="XUAT_CANH" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'XUAT_CANH')" style="flex:1; min-width:190px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+                        <span style="font-size:11px; font-weight:700; color:#0e7490; display:flex; align-items:center; gap:2px;">✈️ DỰ KIẾN XUẤT CẢNH</span>
+                        <span id="count-XUAT_CANH" class="tabular-nums" style="background:#ecfeff; color:#0e7490; border:1px solid #a5f3fc; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:6px;">0</span>
                     </div>
                     <div id="list-XUAT_CANH" style="display:flex; flex-direction:column; gap:8px; min-height:480px;"></div>
                 </div>
@@ -4306,7 +4291,7 @@
                     <div class="sm:col-span-2 md:col-span-1"><label class="block text-xs font-bold text-slate-400 uppercase mb-1">Tuổi</label><input type="text" name="Tuoi" id="displayAge" readonly class="w-full border-b-2 border-gray-200 bg-gray-50 py-2 text-sm focus:border-blue-600 focus:outline-none transition-colors"></div>
 
                     <!-- KHUNG CẢNH BÁO TRÙNG LẶP HỒ SƠ ỨNG VIÊN (TỰ ĐỘNG HIỆN KHI TRÙNG TÊN & NGÀY SINH) -->
-                    <div id="duplicateWarningBox" class="hidden sm:col-span-2 p-4 rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 shadow-md transition-all duration-300">
+                    <div id="duplicateWarningBox" class="hidden sm:col-span-2 p-4 rounded-lg border border-amber-300 bg-amber-50 transition-colors">
                         <div class="flex items-start gap-3">
                             <div class="text-2xl flex-shrink-0 animate-bounce">⚠️</div>
                             <div class="flex-1">
@@ -4465,7 +4450,7 @@
 
                 <!-- Dropdown panel nổi thông minh -->
                 <div id="noioDropdownPanel" 
-                     class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white rounded-xl shadow-2xl border border-slate-200 z-50 overflow-hidden text-sm">
+                     class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white rounded-lg border border-slate-200 z-50 overflow-hidden text-sm">
                     
                     <!-- Quick-pick section trong dropdown -->
                     <div class="p-2.5 bg-slate-50/90 border-b border-slate-100">
