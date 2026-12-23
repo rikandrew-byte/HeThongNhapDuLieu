@@ -2442,11 +2442,11 @@
                         <div class="jo-grid-2 jo-mb-12">
                             <div>
                                 <label class="jo-label" for="jobOrder_salaryBase">Lương cơ bản</label>
-                                <input type="text" id="jobOrder_salaryBase" class="jo-input jo-font-strong" value="29,500NT$" placeholder="29,500NT$">
+                                <input type="text" id="jobOrder_salaryBase" class="jo-input jo-font-strong" value="30,900NT$" placeholder="30,900NT$">
                             </div>
                             <div>
                                 <label class="jo-label" for="jobOrder_salaryOvertime">Làm thêm / Giờ</label>
-                                <input type="text" id="jobOrder_salaryOvertime" class="jo-input jo-font-strong" value="164NT$/h" placeholder="164NT$/h">
+                                <input type="text" id="jobOrder_salaryOvertime" class="jo-input jo-font-strong" value="172NT$/h" placeholder="172NT$/h">
                             </div>
                             <div>
                                 <label class="jo-label" for="jobOrder_overtimeHours">Tăng ca dự kiến</label>
@@ -2514,9 +2514,17 @@
                         <div class="jo-upload-bar">
                             <input type="file" id="jobOrderImageFileInput" accept="image/*" multiple onchange="handleJobImageUpload(this)" style="display:none;">
                             <button type="button" onclick="document.getElementById('jobOrderImageFileInput').click()" class="jo-btn-upload">
-                                <span>📁</span> Tải ảnh từ máy tính (tối đa 4 ảnh)
+                                <span>📁</span> Tải ảnh từ máy tính
                             </button>
-                            <span class="jo-helper-inline">Hỗ trợ JPG, PNG, WEBP</span>
+                            <button type="button" onclick="pasteJobImageFromClipboard()" class="jo-btn-upload">
+                                <span>📋</span> Dán ảnh (Ctrl+V)
+                            </button>
+                            <span class="jo-helper-inline">Tối đa 4 ảnh • JPG, PNG, WEBP</span>
+                        </div>
+                        <div id="joImagePasteDropZone" class="jo-paste-drop-zone" tabindex="0"
+                             title="Bấm vào đây rồi nhấn Ctrl+V để dán ảnh, hoặc kéo thả ảnh từ máy tính">
+                            <span>🖼️</span>
+                            <span>Bấm vào khung này rồi nhấn <strong>Ctrl + V</strong> để dán ảnh trực tiếp, hoặc <strong>kéo thả ảnh</strong> vào đây</span>
                         </div>
                         <div id="jobOrderImagesContainer" class="jo-images-grid"></div>
                     </section>
@@ -3512,6 +3520,31 @@
         }
         .jo-btn-upload:hover {
             background: #f0fdfa;
+        }
+        .jo-paste-drop-zone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border: 1.5px dashed #94a3b8;
+            border-radius: 10px;
+            color: #475569;
+            font-size: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            outline: none;
+        }
+        .jo-paste-drop-zone:hover,
+        .jo-paste-drop-zone:focus,
+        .jo-paste-drop-zone.is-dragover {
+            background: #f0fdfa;
+            border-color: #008080;
+            color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.12);
         }
         .jo-images-grid {
             display: flex;
@@ -9157,8 +9190,8 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
 
         function resetJobSalaryDefaults(silent) {
             const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-            setVal('jobOrder_salaryBase', '29,500NT$');
-            setVal('jobOrder_salaryOvertime', '164NT$/h');
+            setVal('jobOrder_salaryBase', '30,900NT$');
+            setVal('jobOrder_salaryOvertime', '172NT$/h');
             setVal('jobOrder_overtimeHours', '72hr/tháng (Đã gồm Thứ Bảy)');
             setVal('jobOrder_deductionAmount', '2500NT$/tháng');
             setVal('jobOrder_shiftPolicy', 'Nhà máy làm việc 02 ca, nghỉ luân phiên nhưng không cố định theo Thứ Bảy , CN.');
@@ -9268,24 +9301,102 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             input.focus();
         }
 
-        function handleJobImageUpload(input) {
-            if (!input.files || input.files.length === 0) return;
-            const files = Array.from(input.files);
+        function addJobImageFiles(fileList) {
+            if (!fileList || fileList.length === 0) return;
+            const files = Array.from(fileList).filter(f => f && (!f.type || f.type.startsWith('image/')));
+            if (files.length === 0) return;
 
+            let warnedLimit = false;
             files.forEach(file => {
                 if (window.jobOrderImages.length >= 4) {
-                    alert('Chỉ hỗ trợ tối đa 4 hình ảnh xưởng / sản phẩm.');
+                    if (!warnedLimit) {
+                        alert('Chỉ hỗ trợ tối đa 4 hình ảnh xưởng / sản phẩm.');
+                        warnedLimit = true;
+                    }
                     return;
                 }
                 const reader = new FileReader();
                 reader.onload = (e) => {
+                    if (window.jobOrderImages.length >= 4) return;
                     window.jobOrderImages.push(e.target.result);
                     renderJobOrderImages();
                 };
                 reader.readAsDataURL(file);
             });
+        }
+
+        function handleJobImageUpload(input) {
+            if (!input.files || input.files.length === 0) return;
+            addJobImageFiles(input.files);
             input.value = '';
         }
+
+        async function pasteJobImageFromClipboard() {
+            if (!navigator.clipboard || !navigator.clipboard.read) {
+                const zone = document.getElementById('joImagePasteDropZone');
+                if (zone) zone.focus();
+                alert('Trình duyệt không hỗ trợ nút đọc Clipboard tự động. Bạn hãy bấm vào khung rồi nhấn Ctrl+V để dán ảnh trực tiếp.');
+                return;
+            }
+            try {
+                const clipboardItems = await navigator.clipboard.read();
+                const imageBlobs = [];
+                for (const item of clipboardItems) {
+                    const imageType = item.types.find(t => t.startsWith('image/'));
+                    if (imageType) {
+                        const blob = await item.getType(imageType);
+                        imageBlobs.push(blob);
+                    }
+                }
+                if (imageBlobs.length === 0) {
+                    alert('Không tìm thấy hình ảnh trong bộ nhớ tạm (Clipboard). Hãy sao chép ảnh trước rồi thử lại.');
+                    return;
+                }
+                addJobImageFiles(imageBlobs);
+            } catch (err) {
+                const zone = document.getElementById('joImagePasteDropZone');
+                if (zone) zone.focus();
+                alert('Vui lòng bấm vào khung dán ảnh bên dưới và nhấn Ctrl+V để dán trực tiếp.');
+            }
+        }
+
+        (function initJobImagePasteAndDrop() {
+            const modalEl = document.getElementById('jobOrderModal');
+            if (modalEl && !modalEl._joPasteInit) {
+                modalEl._joPasteInit = true;
+                modalEl.addEventListener('paste', (e) => {
+                    if (!modalEl.classList.contains('is-open')) return;
+                    const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
+                    const imgFiles = items
+                        .filter(item => item.kind === 'file' && item.type && item.type.startsWith('image/'))
+                        .map(item => item.getAsFile())
+                        .filter(Boolean);
+                    if (imgFiles.length > 0) {
+                        e.preventDefault();
+                        addJobImageFiles(imgFiles);
+                    }
+                });
+            }
+
+            const dropZone = document.getElementById('joImagePasteDropZone');
+            if (dropZone && !dropZone._joDropInit) {
+                dropZone._joDropInit = true;
+                dropZone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    dropZone.classList.add('is-dragover');
+                });
+                dropZone.addEventListener('dragleave', () => {
+                    dropZone.classList.remove('is-dragover');
+                });
+                dropZone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dropZone.classList.remove('is-dragover');
+                    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                        addJobImageFiles(e.dataTransfer.files);
+                    }
+                });
+            }
+        })();
 
         function removeJobImage(index) {
             window.jobOrderImages.splice(index, 1);
@@ -9356,8 +9467,8 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             const contractTerm = gVal('jobOrder_contractTerm', '03 năm + 12').trim();
 
             const jobDesc = gVal('jobOrder_jobDescription').trim();
-            const salaryBase = gVal('jobOrder_salaryBase', '29,500NT$').trim() || '29,500NT$';
-            const salaryOt = gVal('jobOrder_salaryOvertime', '164NT$/h').trim() || '164NT$/h';
+            const salaryBase = gVal('jobOrder_salaryBase', '30,900NT$').trim() || '30,900NT$';
+            const salaryOt = gVal('jobOrder_salaryOvertime', '172NT$/h').trim() || '172NT$/h';
             const otHoursObj = splitParenthesizedNote(gVal('jobOrder_overtimeHours'), '72hr/tháng');
             const dedObj = splitParenthesizedNote(gVal('jobOrder_deductionAmount'), '2500NT$/tháng');
 
@@ -9675,8 +9786,8 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
 
             document.getElementById('jobOrder_jobDescription').value = job.job_description || '';
 
-            document.getElementById('jobOrder_salaryBase').value = job.salary_base || '29,500NT$';
-            document.getElementById('jobOrder_salaryOvertime').value = job.salary_overtime ?? '';
+            document.getElementById('jobOrder_salaryBase').value = job.salary_base || '30,900NT$';
+            document.getElementById('jobOrder_salaryOvertime').value = job.salary_overtime ?? '172NT$/h';
             document.getElementById('jobOrder_overtimeHours').value = job.overtime_hours ?? '';
             document.getElementById('jobOrder_deductionAmount').value = job.deduction_amount ?? '';
             document.getElementById('jobOrder_shiftPolicy').value = job.shift_policy ?? '';

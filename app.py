@@ -313,8 +313,8 @@ class JobOrder(db.Model):
     job_description = db.Column(db.Text, default='')
     
     # Chế độ lương & đãi ngộ
-    salary_base = db.Column(db.String(100), default='29,500NT$')
-    salary_overtime = db.Column(db.String(100), default='164NT$/h')
+    salary_base = db.Column(db.String(100), default='30,900NT$')
+    salary_overtime = db.Column(db.String(100), default='172NT$/h')
     shift_policy = db.Column(db.Text, default='Nhà máy làm việc 02 ca, nghỉ luân phiên nhưng không cố định theo Thứ Bảy , CN.')
     
     # Tăng ca
@@ -5652,8 +5652,8 @@ def api_manage_job_orders():
             gender_type=(data.get('gender_type') or 'both').strip(),
             recruitment_criteria=crit_str,
             job_description=(data.get('job_description') or '').strip(),
-            salary_base=(data.get('salary_base') or '29,500NT$').strip(),
-            salary_overtime=(data.get('salary_overtime') or '164NT$/h').strip(),
+            salary_base=(data.get('salary_base') or '30,900NT$').strip(),
+            salary_overtime=(data.get('salary_overtime') or '172NT$/h').strip(),
             shift_policy=(data.get('shift_policy') or '').strip(),
             overtime_hours=(data.get('overtime_hours') or '').strip(),
             overtime_policy=(data.get('overtime_policy') or '').strip(),
@@ -5676,8 +5676,8 @@ def api_manage_job_orders():
         job.gender_type = (data.get('gender_type') or 'both').strip()
         job.recruitment_criteria = crit_str
         job.job_description = (data.get('job_description') or '').strip()
-        job.salary_base = (data.get('salary_base') or '29,500NT$').strip()
-        job.salary_overtime = (data.get('salary_overtime') or '164NT$/h').strip()
+        job.salary_base = (data.get('salary_base') or '30,900NT$').strip()
+        job.salary_overtime = (data.get('salary_overtime') or '172NT$/h').strip()
         job.shift_policy = (data.get('shift_policy') or '').strip()
         job.overtime_hours = (data.get('overtime_hours') or '').strip()
         job.overtime_policy = (data.get('overtime_policy') or '').strip()
