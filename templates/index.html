@@ -14073,116 +14073,59 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
     <style>
         /* ─── Milo Sidebar Card Enhanced Effects (Shimmer, Radar Dot, Wave Hand, Gradient Badge) ─── */
         .milo-sidebar-card {
-            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 55%, #f5f3ff 100%);
-            border: 1.5px solid #a5f3fc;
-            border-radius: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
             padding: 9px 12px;
-            box-shadow: 0 4px 14px rgba(8, 145, 178, 0.12), 0 0 0 1px rgba(6, 182, 212, 0.25);
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
         .milo-sidebar-card:hover {
-            transform: translateY(-2px);
-            border-color: #38bdf8;
-            box-shadow: 0 8px 24px rgba(8, 145, 178, 0.22), 0 0 0 2px rgba(6, 182, 212, 0.45);
+            background: #ffffff;
+            border-color: #0e7490;
         }
-        /* Cách 1: Tia sáng quét qua định kỳ (Shimmer sweep) */
-        .milo-sidebar-card::before {
-            content: '';
-            position: absolute;
-            top: -60%;
-            left: -120%;
-            width: 70%;
-            height: 220%;
-            background: linear-gradient(
-                90deg,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.75) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            transform: rotate(25deg);
-            animation: miloCardShimmer 4.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
-            pointer-events: none;
-            z-index: 2;
-        }
-        @keyframes miloCardShimmer {
-            0%, 65% {
-                left: -120%;
-            }
-            100% {
-                left: 220%;
-            }
-        }
-        /* Cách 2: Icon bàn tay vẫy chào */
         .milo-wave-hand {
             display: inline-block;
             font-size: 13px;
             transform-origin: 70% 70%;
-            animation: miloWave 2.4s infinite ease-in-out;
+        }
+        .milo-sidebar-card:hover .milo-wave-hand {
+            animation: miloWave 0.8s ease-in-out 1;
         }
         @keyframes miloWave {
             0%, 100% { transform: rotate(0deg); }
-            10%, 30% { transform: rotate(14deg); }
-            20% { transform: rotate(-8deg); }
-            40% { transform: rotate(-4deg); }
-            50% { transform: rotate(10deg); }
-            60% { transform: rotate(0deg); }
+            25% { transform: rotate(14deg); }
+            50% { transform: rotate(-8deg); }
+            75% { transform: rotate(10deg); }
         }
-        /* Cách 2: Chấm trạng thái Radar nhịp thở */
+        /* Chấm trạng thái tĩnh gọn gàng, không nhấp nháy gây rối mắt */
         .milo-avatar-status {
             position: absolute;
             bottom: 0;
             right: 0;
-            width: 11px;
-            height: 11px;
+            width: 10px;
+            height: 10px;
             background: #10b981;
             border: 2px solid #ffffff;
             border-radius: 50%;
-            box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
         }
-        .milo-avatar-status::after {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            border-radius: 50%;
-            border: 2px solid #10b981;
-            animation: miloRadarPulse 1.8s infinite ease-out;
-        }
-        @keyframes miloRadarPulse {
-            0% {
-                transform: scale(0.9);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(2.4);
-                opacity: 0;
-            }
-        }
-        /* Cách 4: Nút Hỏi Milo màu Gradient Cyan nổi bật */
         .milo-ask-badge {
             font-size: 11px;
-            font-weight: 800;
+            font-weight: 700;
             color: #ffffff !important;
-            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
-            padding: 5px 10px;
-            border-radius: 999px;
-            box-shadow: 0 3px 10px rgba(8, 145, 178, 0.35);
+            background: #0e7490;
+            padding: 4px 10px;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             gap: 4px;
             flex-shrink: 0;
-            transition: all 0.2s ease;
-            letter-spacing: 0.3px;
+            transition: background-color 0.15s ease;
         }
         .milo-sidebar-card:hover .milo-ask-badge {
-            transform: scale(1.06);
-            box-shadow: 0 4px 14px rgba(8, 145, 178, 0.55);
-            background: linear-gradient(135deg, #0891b2 0%, #0284c7 100%);
+            background: #155e75;
         }
 
         /* Floating Avatar Widget */
@@ -14198,21 +14141,19 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
         }
         #miloAvatarBtn {
             pointer-events: auto;
-            width: 62px;
-            height: 62px;
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
-            border: 3px solid #ffffff;
-            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4), 0 0 0 2px rgba(6, 182, 212, 0.4);
+            background: #0e7490;
+            border: 1px solid #cbd5e1;
             cursor: pointer;
             position: relative;
             padding: 0;
-            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: border-color 0.15s ease;
             outline: none;
         }
         #miloAvatarBtn:hover {
-            transform: scale(1.08) translateY(-3px);
-            box-shadow: 0 14px 30px rgba(2, 132, 199, 0.55), 0 0 0 3px rgba(6, 182, 212, 0.6);
+            border-color: #0e7490;
         }
         #miloAvatarImg {
             width: 100%;
@@ -14223,20 +14164,13 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
         }
         .milo-status-dot {
             position: absolute;
-            bottom: 2px;
-            right: 2px;
-            width: 15px;
-            height: 15px;
-            background: #22c55e;
-            border: 2.5px solid #ffffff;
+            bottom: 1px;
+            right: 1px;
+            width: 12px;
+            height: 12px;
+            background: #10b981;
+            border: 2px solid #ffffff;
             border-radius: 50%;
-            box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
-            animation: miloPulse 2s infinite;
-        }
-        @keyframes miloPulse {
-            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-            70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
         }
 
         /* Greeting Bubble */
@@ -14737,9 +14671,8 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             }
         }
         .milo-sidebar-card:hover {
-            transform: translateY(-2px);
-            border-color: #06b6d4 !important;
-            box-shadow: 0 8px 20px rgba(8, 145, 178, 0.16) !important;
+            border-color: #0e7490 !important;
+            background: #ffffff !important;
         }
 </style>
 
