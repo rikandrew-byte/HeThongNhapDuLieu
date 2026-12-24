@@ -2300,7 +2300,8 @@
                                     <select id="jobOrder_brokerSelect" class="jo-select" style="flex:1; min-width:0;" onchange="onJobBrokerSelectChange(this.value)">
                                         <option value="">-- Chọn môi giới (HV, DK, TD...) --</option>
                                     </select>
-                                    <button type="button" onclick="openJobOrderAddBrokerModal()" class="jo-btn-outline-teal" style="padding:0 10px; height:38px; border-radius:8px; font-weight:800; font-size:14px; flex-shrink:0; background:#f0fdfa;" title="Thêm công ty môi giới mới">➕</button>
+                                    <button type="button" onclick="openJobOrderAddBrokerModal()" class="jo-btn-outline-teal" style="padding:0 9px; height:38px; border-radius:8px; font-weight:800; font-size:14px; flex-shrink:0; background:#f0fdfa;" title="Thêm công ty môi giới mới">➕</button>
+                                    <button type="button" onclick="openJobOrderEditBrokerModal()" class="jo-btn-outline-teal" style="padding:0 9px; height:38px; border-radius:8px; font-weight:800; font-size:13.5px; flex-shrink:0; background:#f8fafc; border-color:#cbd5e1; color:#334155;" title="Sửa tên công ty môi giới đang chọn">✏️</button>
                                 </div>
                             </div>
                             <div>
@@ -2574,21 +2575,22 @@
         </div>
     </div>
 
-    <!-- MODAL THÊM MÔI GIỚI MỚI (TỪ STUDIO BẢNG CÔNG VIỆC) -->
+    <!-- MODAL THÊM / SỬA MÔI GIỚI (TỪ STUDIO BẢNG CÔNG VIỆC) -->
     <div id="joAddBrokerModal" class="jo-broker-modal-backdrop" style="display:none;" onclick="if(event.target===this) closeJobOrderAddBrokerModal();">
         <div class="jo-broker-modal-card">
             <div class="jo-broker-modal-head">
                 <div style="display:flex; align-items:center; gap:8px;">
                     <span style="font-size:20px;">🏢</span>
                     <div>
-                        <h3 style="margin:0; font-size:15px; font-weight:800; color:#0f172a;">Thêm Đối Tác Môi Giới Mới</h3>
-                        <p style="margin:2px 0 0 0; font-size:11.5px; color:#64748b;">Khai báo đối tác môi giới Đài Loan (HV, DK, TD...)</p>
+                        <h3 id="joBrokerModalTitle" style="margin:0; font-size:15px; font-weight:800; color:#0f172a;">Thêm Đối Tác Môi Giới Mới</h3>
+                        <p id="joBrokerModalSubtitle" style="margin:2px 0 0 0; font-size:11.5px; color:#64748b;">Khai báo đối tác môi giới Đài Loan (HV, DK, TD...)</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeJobOrderAddBrokerModal()" class="jo-btn-close-x" style="font-size:16px; padding:4px 8px;" title="Đóng (Esc)">✕</button>
             </div>
             
             <form id="joAddBrokerForm" onsubmit="event.preventDefault(); submitJobOrderAddBroker();" style="padding:16px 20px;">
+                <input type="hidden" id="joEditBrokerId" value="">
                 <div style="margin-bottom:12px;">
                     <label style="display:block; font-size:12px; font-weight:750; color:#1e293b; margin-bottom:5px;">
                         Tên Môi Giới (Tiếng Việt) <span style="color:#ef4444;">*</span>
@@ -8504,18 +8506,71 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             }
         }
 
-        /* ── Thêm nhanh Đối Tác Môi Giới Mới từ Studio Bảng Công Việc ── */
+        /* ── Thêm / Sửa nhanh Đối Tác Môi Giới từ Studio Bảng Công Việc ── */
         function openJobOrderAddBrokerModal() {
             const modal = document.getElementById('joAddBrokerModal');
             if (!modal) return;
+            const idEl = document.getElementById('joEditBrokerId');
+            const titleEl = document.getElementById('joBrokerModalTitle');
+            const subEl = document.getElementById('joBrokerModalSubtitle');
+            const saveBtn = document.getElementById('joSaveBrokerBtn');
             const nameEl = document.getElementById('joNewBrokerName');
             const nameZhEl = document.getElementById('joNewBrokerNameZh');
             const previewEl = document.getElementById('joNewBrokerCodePreview');
+
+            if (idEl) idEl.value = '';
+            if (titleEl) titleEl.textContent = 'Thêm Đối Tác Môi Giới Mới';
+            if (subEl) subEl.textContent = 'Khai báo đối tác môi giới Đài Loan (HV, DK, TD...)';
+            if (saveBtn) saveBtn.textContent = '💾 Lưu & Chọn Ngay';
             if (nameEl) nameEl.value = '';
             if (nameZhEl) nameZhEl.value = '';
             if (previewEl) previewEl.textContent = '---';
             modal.style.display = 'flex';
             setTimeout(() => nameEl?.focus(), 60);
+        }
+
+        function openJobOrderEditBrokerModal() {
+            const sel = document.getElementById('jobOrder_brokerSelect');
+            const selectedCode = (sel?.value || '').trim().toUpperCase();
+            if (!selectedCode) {
+                alert('Vui lòng chọn một Công ty môi giới trong danh sách trước khi bấm Sửa (hoặc bấm ➕ để thêm mới)!');
+                sel?.focus();
+                return;
+            }
+            const brokers = getJobOrderBrokerList();
+            const found = brokers.find(b => b.code === selectedCode);
+            const rawBrokers = (Array.isArray(window.jobOrderBrokers) && window.jobOrderBrokers.length > 0)
+                ? window.jobOrderBrokers
+                : (typeof globalBrokers !== 'undefined' && Array.isArray(globalBrokers) ? globalBrokers : []);
+            const rawMatch = found
+                ? rawBrokers.find(r => (found.id && r.id === found.id) || computeBrokerShortCode(r.name) === selectedCode)
+                : null;
+
+            const modal = document.getElementById('joAddBrokerModal');
+            if (!modal) return;
+            const idEl = document.getElementById('joEditBrokerId');
+            const titleEl = document.getElementById('joBrokerModalTitle');
+            const subEl = document.getElementById('joBrokerModalSubtitle');
+            const saveBtn = document.getElementById('joSaveBrokerBtn');
+            const nameEl = document.getElementById('joNewBrokerName');
+            const nameZhEl = document.getElementById('joNewBrokerNameZh');
+            const previewEl = document.getElementById('joNewBrokerCodePreview');
+
+            const vnName = found ? found.name : selectedCode;
+            const zhName = rawMatch ? (rawMatch.name_zh || '') : '';
+
+            if (idEl) idEl.value = found?.id || rawMatch?.id || '';
+            if (titleEl) titleEl.textContent = `Chỉnh Sửa Tên Môi Giới [${selectedCode}]`;
+            if (subEl) subEl.textContent = 'Cập nhật tên tiếng Việt / tiếng Trung cho đối tác môi giới';
+            if (saveBtn) saveBtn.textContent = '💾 Cập Nhật & Chọn';
+            if (nameEl) nameEl.value = vnName;
+            if (nameZhEl) nameZhEl.value = zhName;
+            if (previewEl) {
+                const c = computeBrokerShortCode(vnName) || selectedCode;
+                previewEl.textContent = `${c} (VD: ${c}-20261123)`;
+            }
+            modal.style.display = 'flex';
+            setTimeout(() => { nameEl?.focus(); nameEl?.select(); }, 60);
         }
 
         function closeJobOrderAddBrokerModal() {
@@ -8531,6 +8586,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
         }
 
         async function submitJobOrderAddBroker() {
+            const editId = (document.getElementById('joEditBrokerId')?.value || '').trim();
             const nameInput = document.getElementById('joNewBrokerName');
             const nameZhInput = document.getElementById('joNewBrokerNameZh');
             const name = (nameInput?.value || '').trim();
@@ -8549,17 +8605,20 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             }
 
             try {
-                const fullName = nameZh ? `${name} ${nameZh}` : name;
+                const fullName = nameZh && !name.includes(nameZh) ? `${name} ${nameZh}` : name;
+                const payload = { name: fullName, name_zh: nameZh };
+                if (editId) payload.id = editId;
+
                 const res = await fetch('/api/brokers', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name: fullName, name_zh: nameZh }),
+                    body: JSON.stringify(payload),
                     credentials: 'same-origin'
                 });
                 const result = await res.json();
 
                 if (!res.ok || !result.success) {
-                    alert('Lỗi thêm môi giới: ' + (result.error || 'Không thể lưu'));
+                    alert('Lỗi lưu môi giới: ' + (result.error || 'Không thể lưu'));
                     return;
                 }
 
@@ -8577,30 +8636,41 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                     }
                 } catch(e) {
                     if (!Array.isArray(window.jobOrderBrokers)) window.jobOrderBrokers = [];
-                    window.jobOrderBrokers.push(newBroker);
+                    const idx = window.jobOrderBrokers.findIndex(b => b.id === newBroker.id);
+                    if (idx >= 0) window.jobOrderBrokers[idx] = newBroker;
+                    else window.jobOrderBrokers.push(newBroker);
                     if (typeof globalBrokers !== 'undefined' && Array.isArray(globalBrokers)) {
-                        globalBrokers.push(newBroker);
+                        const gIdx = globalBrokers.findIndex(b => b.id === newBroker.id);
+                        if (gIdx >= 0) globalBrokers[gIdx] = newBroker;
+                        else globalBrokers.push(newBroker);
                     }
                 }
 
                 populateJobBrokerDropdowns();
 
-                const shortCode = computeBrokerShortCode(newBroker.name);
+                const shortCode = computeBrokerShortCode(newBroker.name) || 'MG';
                 const brokerSelect = document.getElementById('jobOrder_brokerSelect');
                 if (brokerSelect) {
+                    if (!Array.from(brokerSelect.options).some(o => o.value === shortCode)) {
+                        const opt = document.createElement('option');
+                        opt.value = shortCode;
+                        opt.textContent = `${shortCode} — ${cleanBrokerVnName(newBroker.name) || newBroker.name}`;
+                        brokerSelect.appendChild(opt);
+                    }
                     brokerSelect.value = shortCode;
                     onJobBrokerSelectChange(shortCode);
                 }
 
                 closeJobOrderAddBrokerModal();
-                showJobOrdersToast(`<span>🏢 Đã thêm và tự động chọn đối tác Môi giới: <strong>${escJob(shortCode)} — ${escJob(cleanBrokerVnName(newBroker.name) || newBroker.name)}</strong>.</span>`);
+                const actionLabel = editId ? 'cập nhật' : 'thêm mới';
+                showJobOrdersToast(`<span>🏢 Đã ${actionLabel} và chọn đối tác Môi giới: <strong>${escJob(shortCode)} — ${escJob(cleanBrokerVnName(newBroker.name) || newBroker.name)}</strong>.</span>`);
             } catch(err) {
                 console.error('submitJobOrderAddBroker error:', err);
                 alert('Có lỗi xảy ra khi lưu đối tác môi giới: ' + err.message);
             } finally {
                 if (saveBtn) {
                     saveBtn.disabled = false;
-                    saveBtn.textContent = '💾 Lưu & Chọn Ngay';
+                    saveBtn.textContent = editId ? '💾 Cập Nhật & Chọn' : '💾 Lưu & Chọn Ngay';
                 }
             }
         }
@@ -10007,6 +10077,25 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             const sec2El = document.getElementById('joSec2');
 
             populateJobBrokerDropdowns();
+            if (getJobOrderBrokerList().length === 0) {
+                fetch('/api/brokers', { credentials: 'same-origin' })
+                    .then(r => r.ok ? r.json() : null)
+                    .then(bData => {
+                        if (Array.isArray(bData) && bData.length > 0) {
+                            window.jobOrderBrokers = bData;
+                            if (typeof globalBrokers !== 'undefined') globalBrokers = bData;
+                            populateJobBrokerDropdowns();
+                            if (jobId) {
+                                const j = (window.currentJobOrders || []).find(x => x.id === jobId);
+                                const bEl = document.getElementById('jobOrder_brokerSelect');
+                                if (j && bEl) {
+                                    const bInfo = getJobOrderBrokerInfo(j);
+                                    if (bInfo.code) bEl.value = bInfo.code;
+                                }
+                            }
+                        }
+                    }).catch(() => {});
+            }
             populateJobOrderCloneSelect(isClone ? jobId : '');
 
             if (jobId) {
