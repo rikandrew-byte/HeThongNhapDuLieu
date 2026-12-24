@@ -754,43 +754,6 @@
             filter: brightness(0.96);
         }
 
-        /* ── Passed Candidates View Button Styles ── */
-        .btn-passed-view {
-            padding: 6px 12px;
-            font-size: 11px;
-            font-weight: 700;
-            background: #eff6ff;
-            color: #2563eb;
-            border: 1px solid #bfdbfe;
-            border-radius: 6px;
-            text-decoration: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            white-space: nowrap;
-        }
-        .btn-passed-remove {
-            padding: 6px 12px;
-            font-size: 11px;
-            font-weight: 700;
-            background: #fef2f2;
-            color: #ef4444;
-            border: 1px solid #fecaca;
-            border-radius: 6px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            white-space: nowrap;
-        }
-        @media (max-width: 640px) {
-            .btn-passed-view, .btn-passed-remove {
-                padding: 6px 8px !important;
-                font-size: 10px !important;
-            }
-        }
-
         /* ── Search and Filter Responsive Grid ── */
         .history-filter-grid {
             display: grid;
@@ -5649,7 +5612,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                 renderJobSummaryTable();
             }
             
-            // Cập nhật bảng danh sách trúng tuyển / Kanban nếu tab Passed đang mở
+            // Cập nhật bảng danh sách trúng tuyển nếu tab Passed đang mở
             if (typeof currentActiveHistoryTab !== 'undefined' && currentActiveHistoryTab === 'passed') {
                 renderPassedTable();
             }
@@ -6752,26 +6715,6 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             }
         }
 
-
-        function getStatusBadgeHtml(status, cancelDate) {
-            if (cancelDate || status === 'CANCELLED') {
-                return `<span style="background:#fee2e2; color:#ef4444; font-size:11px; padding:2px 8px; border-radius:12px; font-weight:800; border:1px solid #fca5a5;">❌ ĐÃ HỦY HỒ SƠ</span>`;
-            }
-            switch (status) {
-                case 'GOM_HO_SO':
-                    return `<span style="background:#f1f5f9; color:#475569; font-size:11px; padding:2px 8px; border-radius:12px; font-weight:800; border:1px solid #cbd5e1;">📁 Gom hồ sơ</span>`;
-                case 'TRINH_CUC':
-                    return `<span style="background:#dbeafe; color:#2563eb; font-size:11px; padding:2px 8px; border-radius:12px; font-weight:800; border:1px solid #bfdbfe;">🏛️ Trình cục</span>`;
-                case 'LAM_VISA':
-                    return `<span style="background:#fef3c7; color:#d97706; font-size:11px; padding:2px 8px; border-radius:12px; font-weight:800; border:1px solid #fde68a;">🎫 Làm Visa</span>`;
-                case 'NHAN_VISA':
-                    return `<span style="background:#dcfce7; color:#16a34a; font-size:11px; padding:2px 8px; border-radius:12px; font-weight:800; border:1px solid #bbf7d0;">✅ Có Visa</span>`;
-                case 'XUAT_CANH':
-                    return `<span style="background:#ecfdf5; color:#059669; font-size:11px; padding:2px 8px; border-radius:12px; font-weight:800; border:1px solid #a7f3d0; box-shadow:0 2px 4px rgba(16,185,129,0.1);">✈️ Dự kiến xuất cảnh</span>`;
-                default:
-                    return `<span style="background:#f1f5f9; color:#475569; font-size:11px; padding:2px 8px; border-radius:12px; font-weight:800; border:1px solid #cbd5e1;">📁 Gom hồ sơ</span>`;
-            }
-        }
 
         let currentPassedStageFilter = 'ALL';
         const passedSelectedIds = new Set();
