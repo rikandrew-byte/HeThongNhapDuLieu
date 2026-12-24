@@ -1709,28 +1709,27 @@ CẨM NANG HƯỚNG DẪN NGHIỆP VỤ CHI TIẾT TỪNG TÍNH NĂNG CỦA FCT 
        * Bấm nút "🔍 Lọc nhanh" tại dòng đơn hàng đó: Hệ thống sẽ tự động chuyển về Bảng danh sách và chỉ hiển thị đúng những ứng viên trong đơn hàng đó.
      + Gỡ ứng viên khỏi đơn hàng: Bấm nút "Sửa" trên hồ sơ ứng viên để xóa tên đơn, hoặc chọn các ứng viên rồi dùng chức năng đổi đơn hàng.
 
-4. QUẢN LÝ DANH SÁCH TRÚNG TUYỂN & TIẾN ĐỘ 5 GIAI ĐOẠN (KANBAN):
-   - Mục đích: Kiểm soát chặt chẽ từng mốc hoàn thiện thủ tục xuất cảnh sau khi lao động trúng tuyển.
+4. QUẢN LÝ DANH SÁCH TRÚNG TUYỂN & TIẾN ĐỘ 5 GIAI ĐOẠN (BẢNG THEO DÕI KIỂU EXCEL):
+   - Mục đích: Kiểm soát chặt chẽ từng mốc hoàn thiện thủ tục xuất cảnh sau khi lao động trúng tuyển với giao diện bảng kiểu Excel trực quan, thao tác nhanh trên cả máy tính và điện thoại.
    - Thao tác chi tiết:
      + Bước 1 (Đánh dấu trúng tuyển): Tại bảng danh sách chính, bấm vào nút trạng thái "🎯 Chưa trúng" trên dòng ứng viên để chuyển thành "🎯 Trúng tuyển", sau đó chọn đơn hàng trúng tuyển.
      + Bước 2 (Chuyển sang Tab Quản lý): Nhấp vào tab "🏆 Danh sách trúng tuyển" trên thanh điều hướng.
-     + Bước 3 (Bộ lọc dự án): Phía trên bảng Kanban có 2 dropdown bộ lọc:
-       * Dropdown "Tất cả Môi giới": Lọc hồ sơ theo đối tác môi giới tiếp nhận.
-       * Dropdown "Tất cả Nhà máy": Lọc hồ sơ theo nhà máy tiếp nhận tại Đài Loan.
-     + Bước 4 (Chuyển đổi giao diện): Có 2 nút bấm chuyển đổi:
-       * Nút "📋 Dạng bảng": Xem danh sách phẳng truyền thống với đầy đủ cột chi tiết.
-       * Nút "📊 Dạng thẻ (Kanban)": Xem bảng trực quan gồm 5 cột tương ứng 5 giai đoạn nghiệp vụ.
-     + Bước 5 (Hiểu rõ 5 cột giai đoạn tiến độ):
-       * Cột 1 - "Gom hồ sơ": Giai đoạn tiếp nhận hồ sơ gốc, hoàn thiện dịch thuật công chứng, kiểm tra hộ chiếu, KSK, LLTP2.
-       * Cột 2 - "Trình cục": Hồ sơ đã được chuyển tiếp và nộp lên Cục Quản lý Lao động Ngoài nước / Cơ quan thẩm quyền Đài Loan để xin tờ cấp phép.
-       * Cột 3 - "Làm Visa": Nộp hồ sơ xin cấp thị thực lao động tại Văn phòng Kinh tế và Văn hóa Đài Bắc (TECO).
-       * Cột 4 - "Có Visa": Đã nhận được Visa dán vào hộ chiếu, tiến hành đặt vé máy bay và chuẩn bị xuất cảnh.
-       * Cột 5 - "Xuất cảnh": Lao động đã hoàn tất thủ tục hải quan và chính thức xuất cảnh sang Đài Loan làm việc.
-     + Bước 6 (Thao tác di chuyển tiến độ):
-       * Kéo và Thả (Drag & Drop): Nhấp giữ chuột vào thẻ của ứng viên rồi kéo sang cột giai đoạn tiếp theo và thả chuột.
-       * Dùng nút mũi tên: Trên mỗi thẻ có sẵn nút "◀" (lùi 1 bước) và nút "▶" (tiến 1 bước) giúp đổi giai đoạn cực nhanh trên cả máy tính và điện thoại mà không cần kéo chuột.
-       * Nút Cây bút (✏️): Nhấp vào để mở form cập nhật ngày tháng hoặc ghi chú cụ thể.
-     + Bước 7 (Xuất báo cáo tiến độ): Bấm nút "📊 Xuất Excel Tiến Độ" màu xanh lục ở góc trên để tải file báo cáo tiến độ chi tiết phục vụ họp giao ban hoặc gửi đối tác.
+     + Bước 3 (Lọc nhanh theo Giai đoạn & Từ khóa):
+       * Thanh nút lọc giai đoạn (Pills) ở đầu bảng cho phép lọc 1 chạm kèm số lượng: "📋 Đang xử lý", "📁 Gom hồ sơ", "🏛️ Trình cục", "🎫 Làm Visa", "✅ Có Visa", "✈️ Dự kiến XC", "⚠️ Hạn giấy tờ", "❌ Đã hủy".
+       * Ô tìm kiếm nhanh theo tên, mã số, nhà máy, tờ thẩm định/Visa, ghi chú; cùng 2 dropdown lọc theo "Môi giới" và "Nhà máy".
+     + Bước 4 (Hiểu rõ 5 giai đoạn tiến độ):
+       * 1 - "Gom hồ sơ": Tiếp nhận hồ sơ gốc, dịch thuật công chứng, kiểm tra hộ chiếu, KSK, LLTP2.
+       * 2 - "Trình cục": Nộp hồ sơ lên Cục Quản lý Lao động / Cơ quan thẩm quyền Đài Loan xin tờ cấp phép (Thẩm định).
+       * 3 - "Làm Visa": Nộp hồ sơ xin cấp thị thực lao động tại Văn phòng Kinh tế và Văn hóa Đài Bắc (TECO).
+       * 4 - "Có Visa": Đã nhận Visa dán vào hộ chiếu, đặt vé máy bay và chuẩn bị xuất cảnh.
+       * 5 - "Dự kiến XC": Chốt lịch bay; khi đã xuất cảnh thực tế, bấm nút "🗃️ Xuất cảnh" để lưu trữ sang tab "✈️ Đã xuất cảnh".
+     + Bước 5 (Thao tác cập nhật siêu tốc trên bảng):
+       * Đổi giai đoạn trực tiếp: Chọn thẳng giai đoạn mới ở dropdown ngay trên dòng ứng viên (tự lưu ngay) hoặc bấm nút "▶" để tiến 1 bước.
+       * Sửa nhanh ngày & ghi chú: Bấm thẳng vào các mốc ngày (Trình cục, Visa, Xuất cảnh) hoặc ô Ghi chú trên dòng để nhập trực tiếp (Enter để lưu).
+       * Nút Chi tiết (⚙️): Mở modal đầy đủ để ghép Nhà máy, Tờ Thẩm định, Tờ Visa, nhập hạn 4 loại giấy tờ hoặc đánh dấu Hủy hồ sơ.
+       * Thao tác hàng loạt: Tích chọn nhiều ứng viên bằng checkbox đầu dòng để đổi giai đoạn hàng loạt hoặc lưu trữ sang "Đã xuất cảnh" cùng lúc.
+       * Trên điện thoại: Mỗi dòng tự động chuyển thành thẻ gọn gàng, dễ bấm bằng ngón tay.
+     + Bước 6 (Xuất báo cáo tiến độ): Bấm nút "📊 Xuất Excel Tiến Độ" để chọn ngôn ngữ (Tiếng Việt / Phồn thể 繁體中文) và Môi giới cần xuất.
 
 5. CẢNH BÁO THỜI HẠN GIẤY TỜ PHÁP LÝ:
    - Mục đích: Tránh tình trạng hồ sơ bị đình trệ, bị từ chối cấp Visa hoặc không thể xuất cảnh do giấy tờ hết hạn.
@@ -1908,30 +1907,28 @@ def get_milo_fallback_response(user_msg: str) -> str:
             "[ACTION:OPEN_JOBS]"
         )
         
-    # 5. QUẢN LÝ DANH SÁCH TRÚNG TUYỂN & TIẾN ĐỘ 5 GIAI ĐOẠN (KANBAN)
-    elif any(k in msg for k in ['trúng tuyển', 'tiến độ', 'kanban', 'visa', 'xuất cảnh', 'bước', 'giai đoạn', 'gom hồ sơ', 'trình cục', 'thẩm định']):
+    # 5. QUẢN LÝ DANH SÁCH TRÚNG TUYỂN & TIẾN ĐỘ 5 GIAI ĐOẠN (BẢNG THEO DÕI KIỂU EXCEL)
+    elif any(k in msg for k in ['trúng tuyển', 'tiến độ', 'kanban', 'visa', 'xuất cảnh', 'bước', 'giai đoạn', 'gom hồ sơ', 'trình cục', 'thẩm định', 'hàng loạt']):
         return (
-            "Dạ, quy trình quản lý Danh sách trúng tuyển và Tiến độ 5 giai đoạn tại FCT được thiết kế chuẩn mực theo mô hình Kanban quốc tế, chi tiết như sau ạ:\n\n"
+            "Dạ, chức năng **Quản lý Danh sách trúng tuyển & Tiến độ 5 giai đoạn** tại FCT hiện sử dụng giao diện **Bảng theo dõi kiểu Excel** trực quan, tối ưu cho cả máy tính và điện thoại ạ:\n\n"
             "### 1. Đánh dấu ứng viên Trúng tuyển:\n"
             "- Tại bảng danh sách chính, nhấp vào nút trạng thái **'🎯 Chưa trúng'** trên dòng ứng viên để chuyển sang **'🎯 Trúng tuyển'** và chọn đơn hàng trúng tuyển tương ứng.\n\n"
-            "### 2. Giao diện Quản lý Trúng tuyển (Tab '🏆 Danh sách trúng tuyển'):\n"
-            "- Nhấp vào tab **'🏆 Danh sách trúng tuyển'** trên thanh điều hướng.\n"
-            "- Có thể chuyển đổi qua lại giữa 2 chế độ hiển thị bằng nút bấm ở góc phải:\n"
-            "  + **📋 Dạng bảng**: Xem dạng bảng dữ liệu đầy đủ thông tin chi tiết.\n"
-            "  + **📊 Dạng thẻ (Kanban)**: Xem 5 cột tiến độ trực quan.\n\n"
+            "### 2. Lọc nhanh theo Giai đoạn & Từ khóa (Tab '🏆 Danh sách trúng tuyển'):\n"
+            "- **Thanh lọc 5 giai đoạn**: Bấm 1 chạm để lọc ngay nhóm **📁 Gom hồ sơ**, **🏛️ Trình cục**, **🎫 Làm Visa**, **✅ Có Visa**, **✈️ Dự kiến XC**, **⚠️ Hạn giấy tờ** hoặc **❌ Đã hủy** kèm số lượng thực tế.\n"
+            "- **Tìm kiếm & Lọc**: Tìm nhanh theo tên, mã số, nhà máy, tờ TĐ/Visa, ghi chú và lọc theo **Môi giới / Nhà máy**.\n\n"
             "### 3. Ý nghĩa và nhiệm vụ cụ thể của 5 giai đoạn tiến độ:\n"
             "- **Cột 1: 📁 Gom hồ sơ**: Tiếp nhận hồ sơ gốc của lao động, hoàn thiện bản dịch công chứng tiếng Trung, kiểm tra hạn Hộ chiếu, Giấy khám sức khỏe và Lý lịch tư pháp số 2.\n"
             "- **Cột 2: 🏛️ Trình cục**: Hồ sơ đã nộp lên Cục Quản lý Lao động Ngoài nước / Cơ quan Thẩm quyền Đài Loan để xin cấp Tờ thẩm định/Giấy phép tiếp nhận.\n"
             "- **Cột 3: 📑 Làm Visa**: Hồ sơ hoàn chỉnh đã nộp vào Văn phòng Kinh tế và Văn hóa Đài Bắc (TECO) để xin cấp thị thực lao động.\n"
             "- **Cột 4: 🎫 Có Visa**: Lao động đã chính thức được dán Visa vào hộ chiếu, chuyển sang giai đoạn đặt vé máy bay và chuẩn bị hành lý.\n"
             "- **Cột 5: ✈️ Xuất cảnh**: Lao động đã hoàn tất thủ tục hải quan và chính thức lên máy bay sang Đài Loan làm việc.\n\n"
-            "### 4. Thao tác cập nhật tiến độ cực nhanh:\n"
-            "- **Kéo và thả (Drag & Drop)**: Nhấp giữ chuột vào thẻ của ứng viên rồi kéo thả sang cột tiếp theo.\n"
-            "- **Nút mũi tên nhanh**: Trên mỗi thẻ ứng viên đều có sẵn nút **'◀'** (lùi giai đoạn) và **'▶'** (tiến giai đoạn) giúp thao tác ngay lập tức trên cả máy tính lẫn điện thoại.\n"
-            "- **Nút Cây bút (✏️)**: Nhấp vào để mở form cập nhật ngày tháng hoặc ghi chú cụ thể.\n\n"
-            "### 5. Bộ lọc & Xuất báo cáo chuyên nghiệp:\n"
-            "- Sử dụng 2 dropdown ở đầu tab để lọc theo từng **Môi giới** hoặc **Nhà máy**.\n"
-            "- Nhấp nút **'📊 Xuất Excel Tiến Độ'** màu xanh lục để tải file báo cáo tiến độ chi tiết phục vụ họp giao ban hoặc gửi báo cáo cho đối tác ạ!\n\n"
+            "### 4. Thao tác cập nhật siêu tốc ngay trên bảng:\n"
+            "- **Đổi giai đoạn trực tiếp**: Chọn thẳng giai đoạn mới ở dropdown ngay trên dòng ứng viên (tự lưu tức thì) hoặc bấm nút **'▶'** để tiến 1 bước. Khi ở bước Dự kiến XC, bấm **'🗃️ Xuất cảnh'** để chuyển sang tab **Đã xuất cảnh**.\n"
+            "- **Sửa nhanh ngày & ghi chú**: Bấm trực tiếp vào các mốc ngày (*Trình cục, Visa, Xuất cảnh*) hoặc ô *Ghi chú* trên dòng để sửa ngay.\n"
+            "- **Cập nhật hàng loạt**: Tích chọn nhiều ứng viên bằng checkbox đầu dòng để đổi giai đoạn hoặc lưu trữ xuất cảnh cùng lúc.\n"
+            "- **Nút Chi tiết (⚙️)**: Mở form đầy đủ để ghép Nhà máy, Tờ Thẩm định, Tờ Visa, nhập hạn 4 giấy tờ hoặc đánh dấu Hủy hồ sơ.\n\n"
+            "### 5. Xuất báo cáo Tiến độ Excel:\n"
+            "- Nhấp nút **'📊 Xuất Excel Tiến Độ'**, chọn ngôn ngữ (**Tiếng Việt** hoặc **Phồn thể 繁體中文**) và **Môi giới** cần xuất để tải file theo dõi gửi ban lãnh đạo hoặc đối tác Đài Loan ạ!\n\n"
             "[ACTION:OPEN_PASSED]"
         )
         
@@ -2057,7 +2054,7 @@ def get_milo_fallback_response(user_msg: str) -> str:
             "2. 🔍 **Tìm kiếm & 7 cách lọc hồ sơ đa chiều** (Lọc tên, mã số, tay nghề, kinh nghiệm, NPT, năm, tiền tố MD/FD/KD)\n"
             "3. ➕ **Quy trình nhập hồ sơ mới** (Tự động dịch tiếng Trung Phồn Thể, dán ảnh Ctrl+V, đính kèm giấy tờ pháp lý)\n"
             "4. 💼 **Ghép đơn hàng & Phân bổ công xưởng** (Ghép hàng loạt bằng checkbox hoặc dán danh sách mã số từ Zalo)\n"
-            "5. 🏆 **Quản lý danh sách trúng tuyển & Tiến độ 5 giai đoạn** (Quy trình Kanban: Gom hồ sơ ➔ Trình cục ➔ Làm Visa ➔ Có Visa ➔ Xuất cảnh)\n"
+            "5. 🏆 **Quản lý danh sách trúng tuyển & Tiến độ 5 giai đoạn** (Bảng theo dõi kiểu Excel: đổi giai đoạn trực tiếp, sửa nhanh ngày/ghi chú, thao tác hàng loạt)\n"
             "6. ⚠️ **Hệ thống cảnh báo hạn giấy tờ** (Theo dõi Hộ chiếu, CCCD, KSK, LLTP2 với mã màu Đỏ/Vàng/Xanh)\n"
             "7. 🏗️ **Cấu hình Nhà máy, Môi giới & Quota** (Kiểm soát hạn ngạch Tờ thẩm định & Tờ Visa, chống vượt slots)\n"
             "8. 📊 **Xuất Excel có tích hợp biểu đồ** (Báo cáo tự động dạng cột BarChart và tròn PieChart)\n"
