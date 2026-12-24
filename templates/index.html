@@ -7398,9 +7398,6 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                                 <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:${visaObj ? '#f0fdf4' : '#f8fafc'}; color:${visaObj ? '#15803d' : '#94a3b8'}; border:1px solid ${visaObj ? '#bbf7d0' : '#e2e8f0'};">Visa: ${visaObj ? visaObj.code : '--'}</span>
                             </div>
                         </td>
-                        <td title="${expiry.tooltip}" style="min-width:100px;">
-                            ${expiry.html}
-                        </td>
                         <td style="min-width:170px;">
                             <div style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap;">
                                 <select class="passed-status-select st-${statusVal}" onchange="updatePlacementStatusApi(${item.id}, this.value)">
@@ -7453,7 +7450,6 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                                 <th>Mã số</th>
                                 <th>Họ tên</th>
                                 <th>Nhà máy &amp; Tờ TĐ/Visa</th>
-                                <th>Giấy tờ</th>
                                 <th>Giai đoạn</th>
                                 <th>Trình cục</th>
                                 <th>Visa</th>
@@ -13525,13 +13521,12 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             .passed-table tbody td:nth-child(2)::before { content: "Mã số:"; }
             .passed-table tbody td:nth-child(3)::before { content: "Họ tên:"; }
             .passed-table tbody td:nth-child(4)::before { content: "Nhà máy / TĐ:"; }
-            .passed-table tbody td:nth-child(5)::before { content: "Giấy tờ:"; }
-            .passed-table tbody td:nth-child(6)::before { content: "Giai đoạn:"; }
-            .passed-table tbody td:nth-child(7)::before { content: "Trình cục:"; }
-            .passed-table tbody td:nth-child(8)::before { content: "Visa:"; }
-            .passed-table tbody td:nth-child(9)::before { content: "Xuất cảnh:"; }
-            .passed-table tbody td:nth-child(10)::before { content: "Ghi chú:"; }
-            .passed-table tbody td:nth-child(11) {
+            .passed-table tbody td:nth-child(5)::before { content: "Giai đoạn:"; }
+            .passed-table tbody td:nth-child(6)::before { content: "Trình cục:"; }
+            .passed-table tbody td:nth-child(7)::before { content: "Visa:"; }
+            .passed-table tbody td:nth-child(8)::before { content: "Xuất cảnh:"; }
+            .passed-table tbody td:nth-child(9)::before { content: "Ghi chú:"; }
+            .passed-table tbody td:nth-child(10) {
                 margin-top: 6px !important;
                 padding-top: 8px !important;
                 border-top: 1px dashed #e2e8f0 !important;
