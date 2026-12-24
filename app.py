@@ -5056,6 +5056,43 @@ def api_update_placement(record_id):
     return jsonify({'success': True})
 
 
+# API Cập nhật hàng loạt tiến độ ứng viên trúng tuyển
+@app.route('/api/placements/bulk-update', methods=['POST'])
+@auth_required
+def api_bulk_update_placements():
+    data = request.get_json() or {}
+    ids = data.get('ids', [])
+    if not ids:
+        return jsonify({'success': False, 'error': 'Chưa chọn ứng viên nào'}), 400
+
+    try:
+        int_ids = [int(i) for i in ids]
+    except (TypeError, ValueError):
+        return jsonify({'success': False, 'error': 'Danh sách ID không hợp lệ'}), 400
+
+    records = FormHistory.query.filter(FormHistory.id.in_(int_ids), FormHistory.is_deleted == False).all()
+    if not records:
+        return jsonify({'success': False, 'error': 'Không tìm thấy ứng viên'}), 404
+
+    new_status = data.get('placement_status')
+    is_archived = data.get('is_archived')
+    today_iso = datetime.utcnow().strftime('%Y-%m-%d')
+
+    for r in records:
+        if new_status:
+            r.placement_status = new_status
+            if new_status == 'XUAT_CANH' and not r.date_xuat_canh_actual:
+                r.date_xuat_canh_actual = today_iso
+            if new_status != 'CANCELLED' and (r.cancel_date or ''):
+                r.cancel_date = ''
+                r.cancel_reason = ''
+        if is_archived is not None:
+            r.is_archived = bool(is_archived)
+
+    db.session.commit()
+    return jsonify({'success': True, 'updated': len(records)})
+
+
 # ==============================================================================
 # PIPELINE ANALYTICS & NPT STANDARDIZATION ENDPOINTS
 # ==============================================================================

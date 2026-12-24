@@ -9,87 +9,178 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
-        /* ── Modern Kanban Aesthetics (B2B Editorial) ── */
-        .kanban-column {
-            transition: border-color 0.15s ease;
-            position: relative;
-        }
-        .kanban-column:hover {
-            border-color: #cbd5e1 !important;
-        }
-        .kanban-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 8px 10px;
-            cursor: grab;
-            transition: border-color 0.15s ease;
+        /* ── Passed Candidates Excel-Style Tracking Table ── */
+        .passed-stage-pills {
             display: flex;
-            flex-direction: column;
-            gap: 5px;
-            position: relative;
-            overflow: hidden;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
         }
-        .kanban-card:hover {
-            border-color: #0e7490 !important;
-        }
-        .kanban-card:active {
-            cursor: grabbing;
-        }
-        .kanban-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: #cbd5e1;
-        }
-        /* Color left bar based on placement column parent status classes */
-        .kanban-column[data-status="GOM_HO_SO"] .kanban-card::before { background: #64748b; }
-        .kanban-column[data-status="TRINH_CUC"] .kanban-card::before { background: #3b82f6; }
-        .kanban-column[data-status="LAM_VISA"] .kanban-card::before { background: #f97316; }
-        .kanban-column[data-status="NHAN_VISA"] .kanban-card::before { background: #10b981; }
-        .kanban-column[data-status="XUAT_CANH"] .kanban-card::before { background: #14b8a6; }
-
-        .kanban-btn {
-            width: 24px;
-            height: 24px;
-            background: #f8fafc;
-            color: #64748b;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            font-size: 10px;
-            cursor: pointer;
+        .passed-stage-pill {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            transition: all 0.15s ease;
-        }
-        .kanban-btn:hover {
-            color: #0891b2;
-            border-color: #a5f3fc;
-            background: #ecfeff;
-            transform: translateY(-1px);
-        }
-        .kanban-btn-edit {
-            background: #eff6ff;
-            color: #2563eb;
-            border: 1px solid #bfdbfe;
-            border-radius: 6px;
-            padding: 4px 10px;
-            font-size: 11px;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #475569;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.15s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
+            white-space: nowrap;
         }
-        .kanban-btn-edit:hover {
+        .passed-stage-pill:hover {
+            border-color: #0e7490;
+            color: #0e7490;
+            background: #f0f9ff;
+        }
+        .passed-stage-pill.active {
             background: #0e7490;
             color: #ffffff;
             border-color: #0e7490;
+        }
+        .passed-stage-pill .pill-count {
+            background: rgba(15, 23, 42, 0.08);
+            color: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-variant-numeric: tabular-nums;
+        }
+        .passed-stage-pill.active .pill-count {
+            background: rgba(255, 255, 255, 0.22);
+        }
+        .passed-bulk-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            background: #ecfeff;
+            border: 1px solid #67e8f9;
+            border-radius: 8px;
+        }
+        .passed-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            max-height: calc(100vh - 290px);
+            overflow-y: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+        .passed-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 12.5px;
+            text-align: left;
+        }
+        .passed-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 9px 10px;
+            border-bottom: 2px solid #cbd5e1;
+            border-right: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+        .passed-table thead th:last-child {
+            border-right: none;
+        }
+        .passed-table tbody tr.passed-row {
+            transition: background-color 0.12s ease;
+        }
+        .passed-table tbody tr.passed-row:nth-child(even) {
+            background: #f8fafc;
+        }
+        .passed-table tbody tr.passed-row:hover {
+            background: #f0f9ff;
+        }
+        .passed-table tbody td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            border-right: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+        .passed-table tbody td:last-child {
+            border-right: none;
+        }
+        .passed-status-select {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            outline: none;
+            max-width: 145px;
+        }
+        .passed-status-select.st-GOM_HO_SO { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+        .passed-status-select.st-TRINH_CUC { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+        .passed-status-select.st-LAM_VISA { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+        .passed-status-select.st-NHAN_VISA { background: #f0fdf4; color: #15803d; border-color: #86efac; }
+        .passed-status-select.st-XUAT_CANH { background: #ecfeff; color: #0e7490; border-color: #67e8f9; }
+        .passed-status-select.st-CANCELLED { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+        .passed-date-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            padding: 2px 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #334155;
+            white-space: nowrap;
+        }
+        .passed-date-chip:hover {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+        .passed-date-chip.empty {
+            color: #94a3b8;
+            font-style: italic;
+        }
+        .passed-note-cell {
+            max-width: 170px;
+            font-size: 11.5px;
+            color: #475569;
+            cursor: pointer;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .passed-note-cell:hover {
+            color: #0e7490;
+            text-decoration: underline;
+        }
+        .passed-mini-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .passed-mini-btn:hover {
+            background: #f1f5f9;
         }
 
         /* ═══════════════════════════════════════════════════════════
@@ -1092,9 +1183,7 @@
         .cv-top-nav-bar,
         .form-card,
         .glass-modal,
-        .passed-filter-toolbar,
-        .kanban-column,
-        .kanban-card {
+        .passed-filter-toolbar {
             border-radius: 8px !important;
             border: 1px solid #e2e8f0 !important;
             box-shadow: none !important;
@@ -1396,96 +1485,68 @@
             </div>
         </div>
 
-        <!-- Tab 1.5: Passed Candidates Content Area -->
+        <!-- Tab 1.5: Passed Candidates Content Area (Excel-style Tracking Table) -->
         <div id="tabContent-passed" style="display: none; padding:16px 20px;">
-            <div id="passedSummaryPanel" style="display:block; padding:10px 16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:12px;">
+            <div id="passedSummaryPanel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:12px;">
                 <div style="font-size:13.5px; font-weight:700; color:#0e7490; display:flex; align-items:center; gap:8px;">
-                    <span style="font-size:15px;">🏆</span> Danh sách ứng viên trúng tuyển
+                    <span style="font-size:15px;">🏆</span> Quản lý tiến độ lao động trúng tuyển
+                    <span id="passedTotalBadge" style="background:#cffafe; color:#0e7490; font-size:11px; font-weight:800; padding:2px 8px; border-radius:12px;">0</span>
+                </div>
+                <div style="font-size:11.5px; color:#64748b;">
+                    Đổi giai đoạn trực tiếp trên bảng • Bấm vào ngày hoặc ghi chú để sửa nhanh
                 </div>
             </div>
 
-            <!-- Bảng điều khiển View Toggle và Lọc nhanh -->
-            <div class="passed-filter-toolbar" style="display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px 16px; flex-wrap:wrap;">
-                <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <!-- Thanh lọc nhanh theo giai đoạn -->
+            <div id="passedStagePills" class="passed-stage-pills"></div>
+
+            <!-- Thanh tìm kiếm, lọc Môi giới / Nhà máy & Xuất Excel -->
+            <div class="passed-filter-toolbar" style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:1;">
+                    <input id="passedSearchInput" type="text" oninput="renderPassedTable()" placeholder="🔍 Tìm tên, mã số, nhà máy, tờ TĐ/Visa, ghi chú..." style="min-width:210px; flex:1; max-width:300px; padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:600; color:#0f172a; outline:none;" />
                     <div style="display:flex; align-items:center; gap:6px;">
-                        <label style="font-size:12px; font-weight:600; color:#475569;">Lọc Môi giới:</label>
+                        <label style="font-size:12px; font-weight:600; color:#475569; white-space:nowrap;">Môi giới:</label>
                         <select id="kanbanBrokerFilterSelect" onchange="onKanbanBrokerFilterChanged()" style="padding:6px 10px; border:1px solid #e2e8f0; border-radius:6px; font-size:12px; font-weight:600; color:#0f172a; outline:none; background:#f8fafc;">
                             <option value="ALL">-- Tất cả môi giới --</option>
                         </select>
                     </div>
                     <div style="display:flex; align-items:center; gap:6px;">
-                        <label style="font-size:12px; font-weight:600; color:#475569;">Lọc Nhà máy:</label>
+                        <label style="font-size:12px; font-weight:600; color:#475569; white-space:nowrap;">Nhà máy:</label>
                         <select id="kanbanFilterSelect" onchange="renderPassedTable()" style="padding:6px 10px; border:1px solid #e2e8f0; border-radius:6px; font-size:12px; font-weight:600; color:#0f172a; outline:none; background:#f8fafc;">
                             <option value="ALL">-- Tất cả nhà máy --</option>
                         </select>
                     </div>
                 </div>
-                
+
                 <!-- Nút xuất báo cáo tiến độ Excel -->
-                <button type="button" onclick="exportPassedHistoryExcel(event)" style="padding:7px 14px; background:#0e7490; color:#ffffff; border:1px solid #0e7490; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px; transition:background-color 0.15s ease;"
+                <button type="button" onclick="exportPassedHistoryExcel(event)" style="padding:7px 14px; background:#0e7490; color:#ffffff; border:1px solid #0e7490; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px; transition:background-color 0.15s ease; white-space:nowrap;"
                     onmouseover="this.style.background='#155e75';"
                     onmouseout="this.style.background='#0e7490';">
                     <span>📊</span> Xuất Excel Tiến Độ
                 </button>
+            </div>
 
-                <div style="display:flex; gap:4px; background:#f8fafc; border:1px solid #e2e8f0; padding:3px; border-radius:8px;">
-                    <button type="button" id="toggleViewBtn-kanban" onclick="switchPassedView('kanban')" style="padding:5px 12px; border:1px solid #e2e8f0; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; background:#ffffff; color:#0f172a; display:flex; align-items:center; gap:4px;">
-                        <span>📊</span> Bảng Kanban
-                    </button>
-                    <button type="button" id="toggleViewBtn-list" onclick="switchPassedView('list')" style="padding:5px 12px; border:1px solid transparent; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; background:transparent; color:#475569; display:flex; align-items:center; gap:4px;">
-                        <span>📝</span> Danh sách
-                    </button>
+            <!-- Thanh thao tác hàng loạt -->
+            <div id="passedBulkBar" class="passed-bulk-bar">
+                <div style="font-size:12.5px; font-weight:800; color:#0e7490;">
+                    ✅ Đã chọn <span id="passedBulkCount">0</span> ứng viên
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <select id="passedBulkStatusSelect" style="padding:5px 10px; border:1px solid #0891b2; border-radius:6px; font-size:12px; font-weight:700; color:#0f172a; background:#ffffff;">
+                        <option value="GOM_HO_SO">📁 Gom hồ sơ</option>
+                        <option value="TRINH_CUC">🏛️ Trình cục</option>
+                        <option value="LAM_VISA">🎫 Làm Visa</option>
+                        <option value="NHAN_VISA">✅ Có Visa</option>
+                        <option value="XUAT_CANH">✈️ Dự kiến xuất cảnh</option>
+                    </select>
+                    <button type="button" onclick="bulkUpdatePassedStatus()" style="padding:5px 12px; background:#0e7490; color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">Áp dụng giai đoạn</button>
+                    <button type="button" onclick="bulkArchivePassed()" style="padding:5px 12px; background:#059669; color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">🗃️ Lưu trữ đã xuất cảnh</button>
+                    <button type="button" onclick="clearPassedSelection()" style="padding:5px 10px; background:#fff; color:#475569; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">Bỏ chọn</button>
                 </div>
             </div>
 
-            <!-- View 1: Danh sách truyền thống -->
-            <div id="passedSummaryContainer" style="display:none; flex-direction:column; gap:20px;">
-                <!-- Danh sách trúng tuyển sẽ được render vào đây bằng JS -->
-            </div>
-
-            <!-- View 2: Bảng Kanban Kéo Thả Trực Quan -->
-            <div id="passedKanbanContainer" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:12px; align-items:flex-start; min-height:550px;">
-                <!-- 5 Cột Kanban -->
-                <div class="kanban-column" data-status="GOM_HO_SO" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'GOM_HO_SO')" style="flex:1; min-width:190px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
-                        <span style="font-size:11px; font-weight:700; color:#475569; display:flex; align-items:center; gap:2px;">📁 GOM HỒ SƠ</span>
-                        <span id="count-GOM_HO_SO" class="tabular-nums" style="background:#e2e8f0; color:#334155; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:6px;">0</span>
-                    </div>
-                    <div id="list-GOM_HO_SO" style="display:flex; flex-direction:column; gap:8px; min-height:480px;"></div>
-                </div>
-
-                <div class="kanban-column" data-status="TRINH_CUC" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'TRINH_CUC')" style="flex:1; min-width:190px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
-                        <span style="font-size:11px; font-weight:700; color:#0e7490; display:flex; align-items:center; gap:2px;">🏛️ TRÌNH CỤC</span>
-                        <span id="count-TRINH_CUC" class="tabular-nums" style="background:#ecfeff; color:#0e7490; border:1px solid #a5f3fc; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:6px;">0</span>
-                    </div>
-                    <div id="list-TRINH_CUC" style="display:flex; flex-direction:column; gap:8px; min-height:480px;"></div>
-                </div>
-
-                <div class="kanban-column" data-status="LAM_VISA" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'LAM_VISA')" style="flex:1; min-width:190px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
-                        <span style="font-size:11px; font-weight:700; color:#b45309; display:flex; align-items:center; gap:2px;">🎫 LÀM VISA</span>
-                        <span id="count-LAM_VISA" class="tabular-nums" style="background:#fffbeb; color:#b45309; border:1px solid #fde68a; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:6px;">0</span>
-                    </div>
-                    <div id="list-LAM_VISA" style="display:flex; flex-direction:column; gap:8px; min-height:480px;"></div>
-                </div>
-
-                <div class="kanban-column" data-status="NHAN_VISA" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'NHAN_VISA')" style="flex:1; min-width:190px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
-                        <span style="font-size:11px; font-weight:700; color:#15803d; display:flex; align-items:center; gap:2px;">✅ CÓ VISA</span>
-                        <span id="count-NHAN_VISA" class="tabular-nums" style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:6px;">0</span>
-                    </div>
-                    <div id="list-NHAN_VISA" style="display:flex; flex-direction:column; gap:8px; min-height:480px;"></div>
-                </div>
-
-                <div class="kanban-column" data-status="XUAT_CANH" ondragover="allowDrop(event)" ondrop="handleKanbanDrop(event, 'XUAT_CANH')" style="flex:1; min-width:190px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
-                        <span style="font-size:11px; font-weight:700; color:#0e7490; display:flex; align-items:center; gap:2px;">✈️ DỰ KIẾN XUẤT CẢNH</span>
-                        <span id="count-XUAT_CANH" class="tabular-nums" style="background:#ecfeff; color:#0e7490; border:1px solid #a5f3fc; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:6px;">0</span>
-                    </div>
-                    <div id="list-XUAT_CANH" style="display:flex; flex-direction:column; gap:8px; min-height:480px;"></div>
-                </div>
-            </div>
+            <!-- Bảng theo dõi kiểu Excel -->
+            <div id="passedTableContainer"></div>
         </div>
 
         <!-- Tab Archived: Đã xuất cảnh -->
@@ -1496,7 +1557,7 @@
                     <span style="font-size:16px;">✈️</span> Ứng viên đã xuất cảnh
                     <span id="archivedCountBadge" style="background:#a5f3fc; color:#0e7490; font-size:11px; font-weight:800; padding:2px 8px; border-radius:20px;">0</span>
                 </div>
-                <div style="font-size:12px; color:#0891b2; font-style:italic;">Nhấn "↩️ Phục hồi" để đưa ứng viên trở lại bảng Kanban</div>
+                <div style="font-size:12px; color:#0891b2; font-style:italic;">Nhấn "↩️ Phục hồi" để đưa ứng viên trở lại bảng theo dõi trúng tuyển</div>
             </div>
             <!-- Tìm kiếm -->
             <div style="margin-bottom:12px;">
@@ -6712,60 +6773,184 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
             }
         }
 
-        let currentPassedViewMode = 'kanban';
+        let currentPassedStageFilter = 'ALL';
+        const passedSelectedIds = new Set();
 
-        function switchPassedView(view) {
-            currentPassedViewMode = view;
-            const btnKanban = document.getElementById('toggleViewBtn-kanban');
-            const btnList = document.getElementById('toggleViewBtn-list');
-            
-            if (view === 'kanban') {
-                btnKanban.style.background = '#ffffff';
-                btnKanban.style.color = '#0f172a';
-                btnKanban.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)';
-                btnList.style.background = 'transparent';
-                btnList.style.color = '#475569';
-                btnList.style.boxShadow = 'none';
-                document.getElementById('passedSummaryContainer').style.display = 'none';
-                document.getElementById('passedKanbanContainer').style.display = 'flex';
-            } else {
-                btnList.style.background = '#ffffff';
-                btnList.style.color = '#0f172a';
-                btnList.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)';
-                btnKanban.style.background = 'transparent';
-                btnKanban.style.color = '#475569';
-                btnKanban.style.boxShadow = 'none';
-                document.getElementById('passedKanbanContainer').style.display = 'none';
-                document.getElementById('passedSummaryContainer').style.display = 'flex';
-            }
+        function setPassedStageFilter(stage) {
+            currentPassedStageFilter = stage;
             renderPassedTable();
         }
 
-        function allowDrop(ev) {
-            ev.preventDefault();
+        function clearPassedSelection() {
+            passedSelectedIds.clear();
+            const selectAll = document.getElementById('passedSelectAllCheckbox');
+            if (selectAll) selectAll.checked = false;
+            document.querySelectorAll('.passed-row-checkbox').forEach(cb => { cb.checked = false; });
+            updatePassedBulkBar();
         }
 
-        function handleKanbanDragStart(ev, recordId) {
-            ev.dataTransfer.setData("text/plain", recordId);
+        function togglePassedSelectAll(masterCb) {
+            const checked = masterCb.checked;
+            document.querySelectorAll('.passed-row-checkbox').forEach(cb => {
+                cb.checked = checked;
+                const id = parseInt(cb.value);
+                if (checked) passedSelectedIds.add(id);
+                else passedSelectedIds.delete(id);
+            });
+            updatePassedBulkBar();
         }
 
-        async function handleKanbanDrop(ev, newStatus) {
-            ev.preventDefault();
-            const recordId = ev.dataTransfer.getData("text/plain");
-            if (!recordId) return;
-            await updatePlacementStatusApi(recordId, newStatus);
+        function togglePassedRowSelect(cb) {
+            const id = parseInt(cb.value);
+            if (cb.checked) passedSelectedIds.add(id);
+            else passedSelectedIds.delete(id);
+            updatePassedBulkBar();
         }
 
-        async function moveKanbanStatus(recordId, direction) {
+        function updatePassedBulkBar() {
+            const bar = document.getElementById('passedBulkBar');
+            const countEl = document.getElementById('passedBulkCount');
+            if (!bar || !countEl) return;
+            countEl.textContent = passedSelectedIds.size;
+            bar.style.display = passedSelectedIds.size > 0 ? 'flex' : 'none';
+        }
+
+        async function bulkUpdatePassedStatus() {
+            const ids = Array.from(passedSelectedIds);
+            if (!ids.length) return;
+            const newStatus = document.getElementById('passedBulkStatusSelect').value;
+            try {
+                const res = await fetch('/api/placements/bulk-update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids, placement_status: newStatus }),
+                    credentials: 'same-origin'
+                });
+                const result = await res.json();
+                if (result.success) {
+                    clearPassedSelection();
+                    await loadHistory();
+                } else {
+                    alert('Lỗi cập nhật hàng loạt: ' + (result.error || 'Không rõ lỗi'));
+                }
+            } catch (e) {
+                alert('Lỗi kết nối khi cập nhật hàng loạt.');
+            }
+        }
+
+        async function bulkArchivePassed() {
+            const ids = Array.from(passedSelectedIds);
+            if (!ids.length) return;
+            if (!confirm(`Xác nhận lưu trữ ${ids.length} ứng viên đã chọn sang danh sách Đã xuất cảnh?`)) return;
+            try {
+                const res = await fetch('/api/placements/bulk-update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids, is_archived: true }),
+                    credentials: 'same-origin'
+                });
+                const result = await res.json();
+                if (result.success) {
+                    clearPassedSelection();
+                    await loadHistory();
+                } else {
+                    alert('Lỗi lưu trữ hàng loạt: ' + (result.error || 'Không rõ lỗi'));
+                }
+            } catch (e) {
+                alert('Lỗi kết nối khi lưu trữ hàng loạt.');
+            }
+        }
+
+        async function advancePlacementStatus(recordId) {
             const item = currentHistoryData.find(i => i.id === recordId);
             if (!item) return;
             const statuses = ['GOM_HO_SO', 'TRINH_CUC', 'LAM_VISA', 'NHAN_VISA', 'XUAT_CANH'];
-            let currentIdx = statuses.indexOf(item.placement_status || 'GOM_HO_SO');
-            if (currentIdx === -1) currentIdx = 0;
-            let newIdx = currentIdx + direction;
-            if (newIdx >= 0 && newIdx < statuses.length) {
-                await updatePlacementStatusApi(recordId, statuses[newIdx]);
+            const currentIdx = statuses.indexOf(item.placement_status || 'GOM_HO_SO');
+            const nextIdx = currentIdx === -1 ? 1 : currentIdx + 1;
+            if (nextIdx < statuses.length) {
+                await updatePlacementStatusApi(recordId, statuses[nextIdx]);
             }
+        }
+
+        async function quickSavePlacementField(recordId, patch) {
+            const item = currentHistoryData.find(i => i.id === recordId);
+            if (!item) return;
+            Object.assign(item, patch);
+            renderPassedTable();
+            try {
+                const res = await fetch(`/api/placements/${recordId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(patch),
+                    credentials: 'same-origin'
+                });
+                const result = await res.json();
+                if (!result.success) {
+                    alert('Lỗi cập nhật: ' + (result.error || 'Không rõ lỗi'));
+                    await loadHistory();
+                }
+            } catch (e) {
+                alert('Lỗi kết nối khi cập nhật.');
+                await loadHistory();
+            }
+        }
+
+        function quickEditPlacementDate(recordId, field, currentVal, label) {
+            const container = document.getElementById(`date-cell-${recordId}-${field}`);
+            if (!container || container.querySelector('input')) return;
+            const input = document.createElement('input');
+            input.type = 'date';
+            input.value = currentVal || '';
+            input.title = label;
+            input.style.cssText = 'font-size:11px; padding:1px 4px; border:1px solid #0891b2; border-radius:4px; background:#fff; color:#0f172a; width:112px;';
+            let saved = false;
+            const commit = async () => {
+                if (saved) return;
+                saved = true;
+                const newVal = input.value;
+                if (newVal !== (currentVal || '')) {
+                    await quickSavePlacementField(recordId, { [field]: newVal });
+                } else {
+                    renderPassedTable();
+                }
+            };
+            input.onblur = commit;
+            input.onkeydown = (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); commit(); }
+                if (e.key === 'Escape') { saved = true; renderPassedTable(); }
+            };
+            container.innerHTML = '';
+            container.appendChild(input);
+            input.focus();
+        }
+
+        function quickEditPlacementNote(recordId, currentVal) {
+            const container = document.getElementById(`note-cell-${recordId}`);
+            if (!container || container.querySelector('input')) return;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentVal || '';
+            input.placeholder = 'Nhập ghi chú...';
+            input.style.cssText = 'width:100%; min-width:130px; font-size:11.5px; padding:3px 6px; border:1px solid #0891b2; border-radius:4px; background:#fff; color:#0f172a;';
+            let saved = false;
+            const commit = async () => {
+                if (saved) return;
+                saved = true;
+                const newVal = input.value.trim();
+                if (newVal !== (currentVal || '').trim()) {
+                    await quickSavePlacementField(recordId, { placement_note: newVal });
+                } else {
+                    renderPassedTable();
+                }
+            };
+            input.onblur = commit;
+            input.onkeydown = (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); commit(); }
+                if (e.key === 'Escape') { saved = true; renderPassedTable(); }
+            };
+            container.innerHTML = '';
+            container.appendChild(input);
+            input.focus();
         }
 
         async function updatePlacementStatusApi(recordId, newStatus) {
@@ -6828,7 +7013,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
         }
 
         async function archivePlacement(recordId) {
-            if (!confirm("Xác nhận lưu trữ ứng viên này? Họ sẽ được ẩn khỏi bảng Kanban và lưu trong danh sách Đã xuất cảnh để xuất Excel.")) return;
+            if (!confirm("Xác nhận lưu trữ ứng viên này? Họ sẽ được chuyển sang tab Đã xuất cảnh để lưu trữ và xuất Excel.")) return;
             
             const item = currentHistoryData.find(i => i.id === recordId);
             if (!item) return;
@@ -7043,14 +7228,12 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
         }
 
         async function renderPassedTable() {
-            // Lọc ra những người trúng tuyển và chưa lưu trữ
             const passedCandidates = currentHistoryData.filter(item => item.is_selected && !item.is_archived);
 
-            // Nạp dữ liệu nhà máy & môi giới song song nếu chưa có trong cache
             try {
-                await ensureMetadataLoaded({ factories: true, brokers: true });
-            } catch(e) {
-                console.error("Lỗi nạp thông tin môi giới/nhà máy:", e);
+                await ensureMetadataLoaded({ factories: true, brokers: true, docs: true });
+            } catch (e) {
+                console.error("Lỗi nạp thông tin môi giới/nhà máy/giấy tờ:", e);
             }
 
             // Cập nhật dropdown Lọc Môi giới
@@ -7065,231 +7248,282 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                 });
             }
 
-            // Cập nhật dropdown Lọc đơn hàng/Nhà máy
+            // Cập nhật dropdown Lọc Nhà máy
             const filterSelect = document.getElementById('kanbanFilterSelect');
-            if (filterSelect && filterSelect.options.length <= 1) {
-                if (globalFactories.length > 0) {
-                    filterSelect.innerHTML = '<option value="ALL">-- Tất cả nhà máy --</option>';
-                    globalFactories.forEach(f => {
-                        const opt = document.createElement('option');
-                        opt.value = f.id;
-                        opt.textContent = f.name;
-                        opt.dataset.broker = f.broker_id || '';
-                        filterSelect.appendChild(opt);
-                    });
-                } else {
-                    // Fallback theo tên text nếu chưa load DB (chỉ chạy trong trường hợp dự phòng)
-                    const existingJobs = new Set();
-                    passedCandidates.forEach(item => {
-                        const selJob = (item.selected_job || '').trim();
-                        const firstSelJob = selJob.split(/[,;]+/)[0].trim();
-                        if (firstSelJob) existingJobs.add(firstSelJob.toUpperCase());
-                    });
-                    existingJobs.forEach(jobName => {
-                        const opt = document.createElement('option');
-                        opt.value = jobName;
-                        opt.textContent = jobName;
-                        filterSelect.appendChild(opt);
-                    });
-                }
+            if (filterSelect && filterSelect.options.length <= 1 && globalFactories.length > 0) {
+                filterSelect.innerHTML = '<option value="ALL">-- Tất cả nhà máy --</option>';
+                globalFactories.forEach(f => {
+                    const opt = document.createElement('option');
+                    opt.value = f.id;
+                    opt.textContent = f.name;
+                    opt.dataset.broker = f.broker_id || '';
+                    filterSelect.appendChild(opt);
+                });
             }
 
-            // Lọc danh sách theo bộ lọc đã chọn
             const selectedBroker = brokerFilter ? brokerFilter.value : 'ALL';
             const selectedFilter = filterSelect ? filterSelect.value : 'ALL';
-            
-            const filteredCandidates = passedCandidates.filter(item => {
-                // 1. Lọc theo Môi giới
+            const searchQuery = (document.getElementById('passedSearchInput')?.value || '').trim().toLowerCase();
+
+            // Helper kiểm tra trạng thái giấy tờ
+            const today = new Date();
+            const getExpirySummary = (item) => {
+                const checks = [
+                    { key: 'HC', val: item.passport_expiry, label: 'Hộ chiếu' },
+                    { key: 'CCCD', val: item.id_card_expiry, label: 'CCCD' },
+                    { key: 'SK', val: item.health_check_expiry, label: 'Sức khỏe' },
+                    { key: 'TP2', val: item.judicial_record_2_expiry, label: 'Tư pháp 2' }
+                ];
+                let hasExpired = false;
+                let hasExpiringSoon = false;
+                let filledCount = 0;
+                const badges = [];
+                const tooltips = [];
+
+                checks.forEach(c => {
+                    if (c.val) {
+                        filledCount++;
+                        const expDate = new Date(c.val);
+                        const diffDays = Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
+                        tooltips.push(`${c.label}: ${c.val}`);
+                        if (diffDays <= 0) {
+                            hasExpired = true;
+                            badges.push(`<span style="background:#fee2e2; color:#dc2626; font-size:10px; padding:1px 5px; border-radius:4px; font-weight:800; border:1px solid #fca5a5;">${c.key} hết hạn</span>`);
+                        } else if (diffDays <= 30) {
+                            hasExpiringSoon = true;
+                            badges.push(`<span style="background:#fffbeb; color:#d97706; font-size:10px; padding:1px 5px; border-radius:4px; font-weight:800; border:1px solid #fde68a;">${c.key} &lt;30d</span>`);
+                        }
+                    } else {
+                        tooltips.push(`${c.label}: Chưa nhập`);
+                    }
+                });
+
+                let html = '';
+                if (badges.length > 0) {
+                    html = `<div style="display:flex; flex-wrap:wrap; gap:3px;">${badges.join('')}</div>`;
+                } else if (filledCount === 4) {
+                    html = `<span style="background:#f0fdf4; color:#15803d; font-size:10.5px; padding:2px 6px; border-radius:4px; font-weight:700; border:1px solid #bbf7d0;">✓ Đủ 4/4</span>`;
+                } else if (filledCount > 0) {
+                    html = `<span style="background:#f8fafc; color:#475569; font-size:10.5px; padding:2px 6px; border-radius:4px; font-weight:600; border:1px solid #cbd5e1;">Đã có ${filledCount}/4</span>`;
+                } else {
+                    html = `<span style="color:#94a3b8; font-size:11px; font-style:italic;">Chưa nhập</span>`;
+                }
+                return { html, hasIssue: hasExpired || hasExpiringSoon, tooltip: tooltips.join('\n') };
+            };
+
+            // Lọc bước 1: theo Môi giới, Nhà máy, Từ khóa tìm kiếm (dùng để đếm số lượng cho các Stage Pills)
+            const baseFiltered = passedCandidates.filter(item => {
                 if (selectedBroker !== 'ALL') {
                     const fac = globalFactories.find(f => f.id === item.factory_id);
                     if (!fac || fac.broker_id !== selectedBroker) return false;
                 }
-                
-                // 2. Lọc theo Nhà máy
                 if (selectedFilter !== 'ALL') {
-                    // Nếu selectedFilter là ID nhà máy từ globalFactories
                     if (globalFactories.some(f => f.id === selectedFilter)) {
                         if (item.factory_id !== selectedFilter) return false;
                     } else {
-                        // Fallback lọc theo text tương đối nếu selectedFilter là text
                         const selJob = (item.selected_job || '').trim().toUpperCase();
                         if (!selJob.includes(selectedFilter.toUpperCase())) return false;
                     }
                 }
+                if (searchQuery) {
+                    const facObj = globalFactories.find(f => f.id === item.factory_id);
+                    const facName = facObj ? facObj.name : (item.selected_job || '');
+                    const appObj = globalDocs.find(d => d.id === item.appraisal_id);
+                    const visaObj = globalDocs.find(d => d.id === item.visa_id);
+                    const haystack = `${item.ma_so || ''} ${item.ho_ten || ''} ${facName} ${appObj?.code || ''} ${visaObj?.code || ''} ${item.nguoi_phu_trach || ''} ${item.placement_note || ''}`.toLowerCase();
+                    if (!haystack.includes(searchQuery)) return false;
+                }
                 return true;
             });
 
-            if (currentPassedViewMode === 'list') {
-                const container = document.getElementById('passedSummaryContainer');
-                if (!container) return;
-                container.innerHTML = '';
-                
-                if (filteredCandidates.length === 0) {
-                    container.innerHTML = '<div style="text-align:center; padding: 20px; color: #666; background:#fff; border-radius:12px; border:1px solid #e2e8f0;">Chưa có ứng viên nào trúng tuyển theo bộ lọc này.</div>';
-                    return;
+            // Tính số lượng cho từng pill
+            const stageCounts = {
+                ALL: 0,
+                GOM_HO_SO: 0,
+                TRINH_CUC: 0,
+                LAM_VISA: 0,
+                NHAN_VISA: 0,
+                XUAT_CANH: 0,
+                DOC_WARNING: 0,
+                CANCELLED: 0
+            };
+
+            baseFiltered.forEach(item => {
+                const isCancelled = !!(item.cancel_date || item.placement_status === 'CANCELLED');
+                if (isCancelled) {
+                    stageCounts.CANCELLED++;
+                } else {
+                    stageCounts.ALL++;
+                    const st = item.placement_status || 'GOM_HO_SO';
+                    if (stageCounts[st] !== undefined) stageCounts[st]++;
+                    if (getExpirySummary(item).hasIssue) stageCounts.DOC_WARNING++;
                 }
-                
-                const jobMap = {};
-                filteredCandidates.forEach(item => {
-                    const selJob = (item.selected_job || '').trim();
-                    const firstSelJob = selJob.split(/[,;]+/)[0].trim();
-                    const jobKey = firstSelJob ? firstSelJob.toUpperCase() : 'CHƯA RÕ ĐƠN HÀNG';
-                    if (!jobMap[jobKey]) jobMap[jobKey] = [];
-                    jobMap[jobKey].push(item);
-                });
-                
-                const sortedJobs = Object.keys(jobMap).sort((a, b) => {
-                    if (a === 'CHƯA RÕ ĐƠN HÀNG') return 1;
-                    if (b === 'CHƯA RÕ ĐƠN HÀNG') return -1;
-                    return a.localeCompare(b);
-                });
-                
-                sortedJobs.forEach(jobName => {
-                    const candidates = jobMap[jobName];
-                    const isUnknown = jobName === 'CHƯA RÕ ĐƠN HÀNG';
-                    
-                    const card = document.createElement('div');
-                    card.style.cssText = `background: #fff; border-radius: 12px; border: 1px solid ${isUnknown ? '#fca5a5' : '#86efac'}; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); overflow: hidden;`;
-                    
-                    const header = document.createElement('div');
-                    header.style.cssText = `background: ${isUnknown ? '#fef2f2' : '#f0fdf4'}; border-bottom: 1px solid ${isUnknown ? '#fecaca' : '#bbf7d0'}; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;`;
-                    header.innerHTML = `
-                        <div style="font-weight: 800; color: ${isUnknown ? '#991b1b' : '#166534'}; font-size: 14px; text-transform: uppercase;">
-                            ${isUnknown ? '⚠️' : '🏆'} ĐƠN HÀNG: ${jobName}
-                        </div>
-                        <div style="background: ${isUnknown ? '#f87171' : '#22c55e'}; color: #fff; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 20px;">
-                            ${candidates.length} NGƯỜI
-                        </div>
-                    `;
-                    card.appendChild(header);
-                    
-                    const list = document.createElement('div');
-                    list.style.padding = '8px 16px';
-                    
-                    candidates.sort((a, b) => compareCandidateMaso(a.ma_so, b.ma_so, a.id, b.id));
-                    candidates.forEach((item, index) => {
-                        const row = document.createElement('div');
-                        row.style.cssText = `display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed #e2e8f0; gap: 8px; flex-wrap: wrap;`;
-                        if (index === candidates.length - 1) row.style.borderBottom = 'none';
-                        
-                        let warningsHtml = '';
-                        const today = new Date();
-                        const checkExpiry = (dateStr, name) => {
-                            if (!dateStr) return;
-                            const expDate = new Date(dateStr);
-                            const diffTime = expDate - today;
-                            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                            if (diffDays <= 0) {
-                                warningsHtml += `<span style="background:#fee2e2; color:#ef4444; font-size:9.5px; padding:2px 6px; border-radius:4px; font-weight:800; border:1px solid #fca5a5; margin-left:4px;">⚠️ ${name} hết hạn</span>`;
-                            } else if (diffDays <= 30) {
-                                warningsHtml += `<span style="background:#fffbeb; color:#d97706; font-size:9.5px; padding:2px 6px; border-radius:4px; font-weight:800; border:1px solid #fde68a; margin-left:4px;">⚠️ Hạn ${name} &lt; 30 ngày</span>`;
-                            }
-                        };
-                        
-                        checkExpiry(item.passport_expiry, 'Hộ chiếu');
-                        checkExpiry(item.health_check_expiry, 'Khám sức khỏe');
-                        checkExpiry(item.id_card_expiry, 'CCCD');
-                        checkExpiry(item.judicial_record_2_expiry, 'Tư pháp');
- 
-                        row.innerHTML = `
-                            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; min-width: 180px; flex: 1;">
-                                <span style="font-weight: 700; color: #1e293b; font-size: 14px;" title="${item.ho_ten}">${item.ho_ten}</span>
-                                <span style="background: #f1f5f9; color: #475569; font-size: 11px; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1; flex-shrink: 0;">${item.ma_so}</span>
-                                ${getStatusBadgeHtml(item.placement_status, item.cancel_date)}
-                                ${warningsHtml ? `<div style="display:flex; flex-wrap:wrap; gap:4px;">${warningsHtml}</div>` : ''}
-                            </div>
-                            <div style="display: flex; gap: 6px; flex-shrink: 0;">
-                                <button onclick="openPlacementModal(${item.id})" class="btn-passed-view" style="background:#3b82f6; border-color:#2563eb; color:#fff;">⚙️ <span class="hidden sm:inline">Tiến độ & Giấy tờ</span><span class="sm:hidden">Sửa</span></button>
-                                <a href="/cv/${item.ma_so === 'CHO_DUYET' ? `${item.id}/` : ''}${item.ma_so}${item.ho_ten ? '_' + sanitizeSlug(item.ho_ten) : ''}" target="_blank" class="btn-passed-view">🖨️ <span class="hidden sm:inline">Xem/In</span><span class="sm:hidden">Xem</span></a>
-                                <button onclick="toggleSelected(${item.id}, true, this, true, '${jobName.replace(/'/g, "\\'")}')" class="btn-passed-remove">❌ <span class="hidden sm:inline">Bỏ trúng tuyển</span><span class="sm:hidden">Bỏ</span></button>
-                            </div>
-                        `;
-                        list.appendChild(row);
-                    });
-                    
-                    card.appendChild(list);
-                    container.appendChild(card);
-                });
-            } else {
-                // RENDER KANBAN VIEW
-                const columns = ['GOM_HO_SO', 'TRINH_CUC', 'LAM_VISA', 'NHAN_VISA', 'XUAT_CANH'];
-                
-                // Reset columns UI
-                columns.forEach(col => {
-                    const listDiv = document.getElementById(`list-${col}`);
-                    if (listDiv) listDiv.innerHTML = '';
-                    const countSpan = document.getElementById(`count-${col}`);
-                    if (countSpan) countSpan.textContent = '0';
-                });
- 
-                const colCounts = { 'GOM_HO_SO': 0, 'TRINH_CUC': 0, 'LAM_VISA': 0, 'NHAN_VISA': 0, 'XUAT_CANH': 0 };
- 
-                filteredCandidates.forEach(item => {
-                    const status = item.placement_status || 'GOM_HO_SO';
-                    if (!columns.includes(status)) return;
- 
-                    colCounts[status]++;
- 
-                    const listDiv = document.getElementById(`list-${status}`);
-                    if (!listDiv) return;
- 
-                    // Kiểm tra hạn giấy tờ
-                    let warningsHtml = '';
-                    const today = new Date();
-                    const checkExpiry = (dateStr, name) => {
-                        if (!dateStr) return;
-                        const expDate = new Date(dateStr);
-                        const diffTime = expDate - today;
-                        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                        if (diffDays <= 0) {
-                            warningsHtml += `<span style="background:#fee2e2; color:#ef4444; font-size:9.5px; padding:2px 6px; border-radius:4px; font-weight:800; border:1px solid #fca5a5;" title="Hết hạn ${name}">⚠️ ${name} hết hạn</span>`;
-                        } else if (diffDays <= 30) {
-                            warningsHtml += `<span style="background:#fffbeb; color:#d97706; font-size:9.5px; padding:2px 6px; border-radius:4px; font-weight:800; border:1px solid #fde68a;" title="Sắp hết hạn ${name} (${diffDays} ngày)">⚠️ Hạn ${name} &lt; 30d</span>`;
-                        }
-                    };
- 
-                    checkExpiry(item.passport_expiry, 'Hộ chiếu');
-                    checkExpiry(item.health_check_expiry, 'Sức khỏe');
-                    checkExpiry(item.id_card_expiry, 'CCCD');
-                    checkExpiry(item.judicial_record_2_expiry, 'Tư pháp');
- 
-                    const facName = item.selected_job || '';
- 
-                    const card = document.createElement('div');
-                    card.className = 'kanban-card';
-                    card.draggable = true;
-                    card.ondragstart = (e) => handleKanbanDragStart(e, item.id);
-                    card.style.paddingLeft = '16px'; // Để không đè lên thanh màu bên trái
-                    
-                    card.innerHTML = `
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                            <span style="font-weight:800; color:#0f172a; font-size:13.5px; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:'Inter', sans-serif;" title="${item.ho_ten}">${item.ho_ten}</span>
-                            <span style="font-size:10px; font-weight:800; background:#f1f5f9; color:#475569; padding:2px 6px; border-radius:6px; font-family:monospace; border:1px solid #e2e8f0; flex-shrink:0;">${item.ma_so}</span>
-                        </div>
-                        <div style="font-size:11px; color:#0891b2; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; gap:4px;" title="Nhà máy: ${facName}">
-                            <span>🏭</span> <span>${facName || '<span style="color:#94a3b8; font-weight:500; font-style:italic;">Chưa rõ đơn</span>'}</span>
-                        </div>
-                        <div style="display:flex; flex-direction:column; gap:4px; margin-top:2px;">${warningsHtml}</div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px; gap:8px;">
-                            <div style="display:flex; gap:4px;">
-                                <button onclick="moveKanbanStatus(${item.id}, -1)" class="kanban-btn" title="Lùi lại">◀</button>
-                                ${item.placement_status === 'XUAT_CANH' 
-                                    ? `<button onclick="archivePlacement(${item.id})" class="kanban-btn" style="background:#fee2e2; color:#ef4444; border-color:#fca5a5; font-size:9px;" title="Lưu trữ (Ẩn khỏi bảng)">🗃️</button>` 
-                                    : `<button onclick="moveKanbanStatus(${item.id}, 1)" class="kanban-btn" title="Tiến lên">▶</button>`
-                                }
-                            </div>
-                            <button onclick="openPlacementModal(${item.id})" class="kanban-btn-edit">⚙️ Sửa</button>
-                        </div>
-                    `;
-                    listDiv.appendChild(card);
-                });
- 
-                // Update headers counts
-                columns.forEach(col => {
-                    const countSpan = document.getElementById(`count-${col}`);
-                    if (countSpan) countSpan.textContent = colCounts[col];
-                });
+            });
+
+            const totalBadge = document.getElementById('passedTotalBadge');
+            if (totalBadge) totalBadge.textContent = stageCounts.ALL;
+
+            // Render Stage Pills
+            const pillsContainer = document.getElementById('passedStagePills');
+            if (pillsContainer) {
+                const pillDefs = [
+                    { key: 'ALL', label: '📋 Đang xử lý', count: stageCounts.ALL },
+                    { key: 'GOM_HO_SO', label: '📁 Gom hồ sơ', count: stageCounts.GOM_HO_SO },
+                    { key: 'TRINH_CUC', label: '🏛️ Trình cục', count: stageCounts.TRINH_CUC },
+                    { key: 'LAM_VISA', label: '🎫 Làm Visa', count: stageCounts.LAM_VISA },
+                    { key: 'NHAN_VISA', label: '✅ Có Visa', count: stageCounts.NHAN_VISA },
+                    { key: 'XUAT_CANH', label: '✈️ Dự kiến XC', count: stageCounts.XUAT_CANH },
+                    { key: 'DOC_WARNING', label: '⚠️ Hạn giấy tờ', count: stageCounts.DOC_WARNING },
+                    { key: 'CANCELLED', label: '❌ Đã hủy', count: stageCounts.CANCELLED }
+                ];
+                pillsContainer.innerHTML = pillDefs.map(p => `
+                    <button type="button" onclick="setPassedStageFilter('${p.key}')" class="passed-stage-pill ${currentPassedStageFilter === p.key ? 'active' : ''}">
+                        <span>${p.label}</span>
+                        <span class="pill-count">${p.count}</span>
+                    </button>
+                `).join('');
             }
+
+            // Lọc bước 2: theo Stage Pill đang chọn
+            const finalCandidates = baseFiltered.filter(item => {
+                const isCancelled = !!(item.cancel_date || item.placement_status === 'CANCELLED');
+                if (currentPassedStageFilter === 'CANCELLED') return isCancelled;
+                if (isCancelled) return false;
+                if (currentPassedStageFilter === 'ALL') return true;
+                if (currentPassedStageFilter === 'DOC_WARNING') return getExpirySummary(item).hasIssue;
+                return (item.placement_status || 'GOM_HO_SO') === currentPassedStageFilter;
+            });
+
+            // Sắp xếp theo mã số / mới nhất
+            finalCandidates.sort((a, b) => compareCandidateMaso(a.ma_so, b.ma_so, a.id, b.id));
+
+            const container = document.getElementById('passedTableContainer');
+            if (!container) return;
+
+            if (finalCandidates.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:40px 20px; background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; color:#94a3b8;">
+                        <div style="font-size:32px; margin-bottom:8px;">📋</div>
+                        <div style="font-size:13.5px; font-weight:700;">Không có ứng viên trúng tuyển nào phù hợp với bộ lọc hiện tại.</div>
+                    </div>`;
+                updatePassedBulkBar();
+                return;
+            }
+
+            const renderDateChip = (id, field, val, prefixLabel) => {
+                const empty = !val;
+                const safeVal = val || '';
+                const text = empty ? `${prefixLabel}: --` : `${prefixLabel}: ${safeVal}`;
+                return `<div id="date-cell-${id}-${field}" onclick="quickEditPlacementDate(${id}, '${field}', '${safeVal}', '${prefixLabel}')" class="passed-date-chip ${empty ? 'empty' : ''}" title="Bấm để sửa ${prefixLabel}">${text}</div>`;
+            };
+
+            const rowsHtml = finalCandidates.map(item => {
+                const facObj = globalFactories.find(f => f.id === item.factory_id);
+                const facName = facObj ? facObj.name : (item.selected_job || 'Chưa gán nhà máy');
+                const appObj = globalDocs.find(d => d.id === item.appraisal_id);
+                const visaObj = globalDocs.find(d => d.id === item.visa_id);
+                const expiry = getExpirySummary(item);
+                const isCancelled = !!(item.cancel_date || item.placement_status === 'CANCELLED');
+                const statusVal = isCancelled ? 'CANCELLED' : (item.placement_status || 'GOM_HO_SO');
+                const isChecked = passedSelectedIds.has(item.id) ? 'checked' : '';
+                const cvHref = `/cv/${item.ma_so === 'CHO_DUYET' ? `${item.id}/` : ''}${item.ma_so}${item.ho_ten ? '_' + sanitizeSlug(item.ho_ten) : ''}`;
+                const safeNote = (item.placement_note || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                const safeJobName = (facName || '').replace(/'/g, "\\'");
+
+                const advanceBtn = isCancelled
+                    ? ''
+                    : (statusVal === 'XUAT_CANH'
+                        ? `<button type="button" onclick="archivePlacement(${item.id})" class="passed-mini-btn" style="background:#ecfdf5; color:#059669; border-color:#a7f3d0;" title="Lưu trữ vào Đã xuất cảnh">🗃️ Xuất cảnh</button>`
+                        : `<button type="button" onclick="advancePlacementStatus(${item.id})" class="passed-mini-btn" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;" title="Chuyển sang bước tiếp theo">▶</button>`);
+
+                return `
+                    <tr class="passed-row">
+                        <td style="text-align:center; width:34px;">
+                            <input type="checkbox" class="passed-row-checkbox" value="${item.id}" ${isChecked} onchange="togglePassedRowSelect(this)" style="cursor:pointer; width:15px; height:15px;" />
+                        </td>
+                        <td style="white-space:nowrap;">
+                            <span style="font-family:monospace; font-weight:700; color:#475569; background:#f1f5f9; padding:2px 6px; border-radius:4px; border:1px solid #cbd5e1; font-size:11.5px;">${item.ma_so || '-'}</span>
+                        </td>
+                        <td style="min-width:140px;">
+                            <a href="${cvHref}" target="_blank" style="font-weight:800; color:#0f172a; text-decoration:none; display:block;" title="Mở CV Xem/In">${item.ho_ten || '-'}</a>
+                            ${item.nguoi_phu_trach ? `<div style="font-size:10.5px; color:#64748b; margin-top:2px;">NPT: ${item.nguoi_phu_trach}</div>` : ''}
+                        </td>
+                        <td style="min-width:155px;">
+                            <div style="font-weight:700; color:#0891b2; font-size:12px;">🏭 ${facName}</div>
+                            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:3px;">
+                                <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:${appObj ? '#eff6ff' : '#f8fafc'}; color:${appObj ? '#1d4ed8' : '#94a3b8'}; border:1px solid ${appObj ? '#bfdbfe' : '#e2e8f0'};">TĐ: ${appObj ? appObj.code : '--'}</span>
+                                <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:${visaObj ? '#f0fdf4' : '#f8fafc'}; color:${visaObj ? '#15803d' : '#94a3b8'}; border:1px solid ${visaObj ? '#bbf7d0' : '#e2e8f0'};">Visa: ${visaObj ? visaObj.code : '--'}</span>
+                            </div>
+                        </td>
+                        <td title="${expiry.tooltip}" style="min-width:100px;">
+                            ${expiry.html}
+                        </td>
+                        <td style="min-width:170px;">
+                            <div style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap;">
+                                <select class="passed-status-select st-${statusVal}" onchange="updatePlacementStatusApi(${item.id}, this.value)">
+                                    <option value="GOM_HO_SO" ${statusVal === 'GOM_HO_SO' ? 'selected' : ''}>📁 Gom hồ sơ</option>
+                                    <option value="TRINH_CUC" ${statusVal === 'TRINH_CUC' ? 'selected' : ''}>🏛️ Trình cục</option>
+                                    <option value="LAM_VISA" ${statusVal === 'LAM_VISA' ? 'selected' : ''}>🎫 Làm Visa</option>
+                                    <option value="NHAN_VISA" ${statusVal === 'NHAN_VISA' ? 'selected' : ''}>✅ Có Visa</option>
+                                    <option value="XUAT_CANH" ${statusVal === 'XUAT_CANH' ? 'selected' : ''}>✈️ Dự kiến XC</option>
+                                    <option value="CANCELLED" ${statusVal === 'CANCELLED' ? 'selected' : ''}>❌ Đã hủy</option>
+                                </select>
+                                ${advanceBtn}
+                            </div>
+                        </td>
+                        <td style="min-width:118px;">
+                            ${renderDateChip(item.id, 'date_trinh_cuc', item.date_trinh_cuc, 'Nộp')}
+                            ${renderDateChip(item.id, 'date_trinh_cuc_expected', item.date_trinh_cuc_expected, 'DK')}
+                        </td>
+                        <td style="min-width:118px;">
+                            ${renderDateChip(item.id, 'date_lam_visa', item.date_lam_visa, 'Nộp')}
+                            ${renderDateChip(item.id, 'date_nhan_visa', item.date_nhan_visa, 'Có')}
+                        </td>
+                        <td style="min-width:118px;">
+                            ${renderDateChip(item.id, 'date_xuat_canh', item.date_xuat_canh, 'DK')}
+                            ${renderDateChip(item.id, 'date_xuat_canh_actual', item.date_xuat_canh_actual, 'TT')}
+                        </td>
+                        <td style="min-width:130px; max-width:180px;">
+                            <div id="note-cell-${item.id}" onclick="quickEditPlacementNote(${item.id}, '${safeNote}')" class="passed-note-cell" title="${safeNote || 'Bấm để thêm ghi chú'}">
+                                ${item.placement_note ? item.placement_note : '<span style="color:#94a3b8; font-style:italic;">+ Ghi chú</span>'}
+                            </div>
+                        </td>
+                        <td style="white-space:nowrap; text-align:center;">
+                            <div style="display:inline-flex; gap:4px; align-items:center;">
+                                <button type="button" onclick="openPlacementModal(${item.id})" class="passed-mini-btn" style="background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe;" title="Mở chi tiết tiến độ & giấy tờ">⚙️</button>
+                                <a href="${cvHref}" target="_blank" class="passed-mini-btn" title="Xem / In CV">🖨️</a>
+                                <button type="button" onclick="toggleSelected(${item.id}, true, this, true, '${safeJobName}')" class="passed-mini-btn" style="color:#dc2626; border-color:#fecaca;" title="Bỏ trúng tuyển">❌</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="passed-table-wrapper">
+                    <table class="passed-table">
+                        <thead>
+                            <tr>
+                                <th style="text-align:center; width:34px;">
+                                    <input type="checkbox" id="passedSelectAllCheckbox" onchange="togglePassedSelectAll(this)" style="cursor:pointer; width:15px; height:15px;" title="Chọn tất cả" />
+                                </th>
+                                <th>Mã số</th>
+                                <th>Họ tên</th>
+                                <th>Nhà máy &amp; Tờ TĐ/Visa</th>
+                                <th>Giấy tờ</th>
+                                <th>Giai đoạn</th>
+                                <th>Trình cục</th>
+                                <th>Visa</th>
+                                <th>Xuất cảnh</th>
+                                <th>Ghi chú</th>
+                                <th style="text-align:center;">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+                </div>
+            `;
+            updatePassedBulkBar();
         }
 
         // ─── TAB ĐÃ XUẤT CẢNH (ARCHIVED) ───
@@ -7421,7 +7655,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                 tdAction.innerHTML = `
                     <div style="display:flex; gap:6px; justify-content:center; align-items:center;">
                         <a href="/cv/${item.ma_so === 'CHO_DUYET' ? item.id + '/' : ''}${item.ma_so}${item.ho_ten ? '_' + sanitizeSlug(item.ho_ten) : ''}" target="_blank" style="display:inline-flex; align-items:center; gap:4px; padding:5px 10px; background:#2563eb; color:#fff; border-radius:7px; font-size:11px; font-weight:800; text-decoration:none; cursor:pointer; border:none; transition: all 0.15s; white-space:nowrap;" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='#2563eb'">🖨️ Xem/In</a>
-                        <button onclick="unarchivePlacement(${item.id})" style="display:inline-flex; align-items:center; gap:4px; padding:5px 10px; background:#fff; color:#d97706; border:1.5px solid #fde68a; border-radius:7px; font-size:11px; font-weight:800; cursor:pointer; transition: all 0.15s; white-space:nowrap;" onmouseover="this.style.background='#fffbeb'" onmouseout="this.style.background='#fff'" title="Phục hồi về bảng Kanban">↩️ Phục hồi</button>
+                        <button onclick="unarchivePlacement(${item.id})" style="display:inline-flex; align-items:center; gap:4px; padding:5px 10px; background:#fff; color:#d97706; border:1.5px solid #fde68a; border-radius:7px; font-size:11px; font-weight:800; cursor:pointer; transition: all 0.15s; white-space:nowrap;" onmouseover="this.style.background='#fffbeb'" onmouseout="this.style.background='#fff'" title="Phục hồi về bảng theo dõi trúng tuyển">↩️ Phục hồi</button>
                     </div>
                 `;
                 tr.appendChild(tdAction);
@@ -7433,7 +7667,7 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
         }
 
         async function unarchivePlacement(recordId) {
-            if (!confirm("Phục hồi ứng viên này về bảng Kanban (trạng thái Dự kiến xuất cảnh)?")) return;
+            if (!confirm("Phục hồi ứng viên này về bảng theo dõi trúng tuyển (trạng thái Dự kiến xuất cảnh)?")) return;
             const item = currentHistoryData.find(i => i.id === recordId);
             if (!item) return;
 
@@ -13287,17 +13521,78 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                 gap: 2px !important;
                 width: 100% !important;
             }
-            .passed-filter-toolbar select {
+            .passed-filter-toolbar select,
+            .passed-filter-toolbar input {
                 width: 100% !important;
-                padding: 5px 8px !important;
-                font-size: 11.5px !important;
+                max-width: none !important;
+                padding: 6px 8px !important;
+                font-size: 12px !important;
                 box-sizing: border-box !important;
             }
-            #passedKanbanContainer {
-                min-height: 300px !important;
+            .passed-stage-pills {
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                padding-bottom: 4px !important;
+                -webkit-overflow-scrolling: touch !important;
             }
-            #passedKanbanContainer .kanban-column > div:last-child {
-                min-height: 200px !important;
+            .passed-table-wrapper {
+                max-height: none !important;
+                overflow: visible !important;
+                border: none !important;
+                background: transparent !important;
+            }
+            .passed-table thead { display: none !important; }
+            .passed-table,
+            .passed-table tbody,
+            .passed-table tr,
+            .passed-table td {
+                display: block !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            .passed-table tr.passed-row {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 12px !important;
+                margin-bottom: 10px !important;
+                padding: 10px 12px !important;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.04) !important;
+            }
+            .passed-table tbody td {
+                padding: 4px 0 !important;
+                border: none !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 8px !important;
+                max-width: none !important;
+                text-align: right !important;
+            }
+            .passed-table tbody td::before {
+                font-size: 10.5px !important;
+                font-weight: 700 !important;
+                color: #94a3b8 !important;
+                text-transform: uppercase !important;
+                letter-spacing: 0.04em !important;
+                flex-shrink: 0 !important;
+                text-align: left !important;
+            }
+            .passed-table tbody td:nth-child(1) { justify-content: flex-start !important; }
+            .passed-table tbody td:nth-child(1)::before { content: "Chọn:"; }
+            .passed-table tbody td:nth-child(2)::before { content: "Mã số:"; }
+            .passed-table tbody td:nth-child(3)::before { content: "Họ tên:"; }
+            .passed-table tbody td:nth-child(4)::before { content: "Nhà máy / TĐ:"; }
+            .passed-table tbody td:nth-child(5)::before { content: "Giấy tờ:"; }
+            .passed-table tbody td:nth-child(6)::before { content: "Giai đoạn:"; }
+            .passed-table tbody td:nth-child(7)::before { content: "Trình cục:"; }
+            .passed-table tbody td:nth-child(8)::before { content: "Visa:"; }
+            .passed-table tbody td:nth-child(9)::before { content: "Xuất cảnh:"; }
+            .passed-table tbody td:nth-child(10)::before { content: "Ghi chú:"; }
+            .passed-table tbody td:nth-child(11) {
+                margin-top: 6px !important;
+                padding-top: 8px !important;
+                border-top: 1px dashed #e2e8f0 !important;
+                justify-content: flex-end !important;
             }
 
             /* ===== TAB 3: ĐÃ XUẤT CẢNH - MOBILE CARD LAYOUT ===== */
@@ -14968,63 +15263,33 @@ async function loadHistory(searchQuery = '', skipUIInit = false) {
                     }
                 },
                 {
+                    target: '#passedStagePills',
+                    title: '📌 Lọc Nhanh Theo 5 Giai Đoạn',
+                    text: 'Bấm vào từng giai đoạn (<em>Gom hồ sơ, Trình cục, Làm Visa, Có Visa, Dự kiến XC, Hạn giấy tờ, Đã hủy</em>) để lọc ngay danh sách ứng viên ở bước đó kèm số lượng trực tiếp.',
+                    before: () => {}
+                },
+                {
                     target: '#kanbanBrokerFilterSelect',
                     title: '🤝 Lọc Theo Đối Tác Môi Giới',
-                    text: 'Khi cần đối soát tiến độ hồ sơ với một công ty Môi giới cụ thể, anh/chị chọn tên Môi giới tại đây để bảng Kanban chỉ hiển thị riêng nhóm lao động thuộc đơn vị đó phụ trách.',
+                    text: 'Khi cần đối soát tiến độ hồ sơ với một công ty Môi giới cụ thể, anh/chị chọn tên Môi giới tại đây để bảng chỉ hiển thị riêng nhóm lao động thuộc đơn vị đó phụ trách.',
                     before: () => {}
                 },
                 {
                     target: '#kanbanFilterSelect',
                     title: '🏭 Lọc Theo Nhà Máy Tiếp Nhận',
-                    text: 'Dropdown này giúp anh/chị xem riêng danh sách trúng tuyển của một nhà máy/xí nghiệp cụ thể ở Đài Loan (ví dụ: <em>Cự Xương, Bội Nhì, Lạc Dung...</em>) để kiểm tra quân số.',
+                    text: 'Dropdown này giúp anh/chị xem riêng danh sách trúng tuyển của một nhà máy/xí nghiệp cụ thể ở Đài Loan để kiểm tra quân số.',
                     before: () => {}
                 },
                 {
                     target: 'button[onclick="exportPassedHistoryExcel(event)"]',
                     title: '📊 Xuất Báo Cáo Tiến Độ Ra Excel',
-                    text: 'Bấm nút <strong>📊 Xuất Excel Tiến Độ</strong> để tải file Excel báo cáo tiến độ chi tiết, phân chia rõ ràng theo từng giai đoạn và nhà máy, rất tiện gửi báo cáo lãnh đạo!',
+                    text: 'Bấm nút <strong>📊 Xuất Excel Tiến Độ</strong> để tải file Excel báo cáo tiến độ chi tiết (hỗ trợ Tiếng Việt & Phồn thể), rất tiện gửi báo cáo lãnh đạo và đối tác!',
                     before: () => {}
                 },
                 {
-                    target: '#toggleViewBtn-kanban',
-                    title: '🔄 Chuyển Đổi: Bảng Kanban & Danh Sách',
-                    text: 'Hệ thống hỗ trợ 2 chế độ hiển thị linh hoạt:<br>• <strong>📊 Bảng Kanban</strong>: Kéo thả trực quan theo 5 cột tiến độ.<br>• <strong>📝 Danh sách</strong>: Bảng dữ liệu gom gọn theo từng đơn hàng.',
-                    before: () => {}
-                },
-                {
-                    target: '.kanban-column[data-status="GOM_HO_SO"]',
-                    title: '📁 Giai Đoạn 1: GOM HỒ SƠ',
-                    text: 'Điểm xuất phát ngay sau khi trúng tuyển: Nhân viên FCT phụ trách sẽ liên hệ ứng viên để thu thập trọn bộ giấy tờ gốc: Hộ chiếu, CCCD, Bằng cấp, Giấy KSK và Lý lịch tư pháp số 2.',
-                    before: () => {}
-                },
-                {
-                    target: '.kanban-column[data-status="TRINH_CUC"]',
-                    title: '🏛️ Giai Đoạn 2: TRÌNH CỤC (Lao Động)',
-                    text: 'Sau khi hồ sơ hoàn tất và đạt chuẩn, hồ sơ sẽ được nộp lên Cục Quản lý Lao động hoặc cơ quan thẩm quyền Đài Loan để xin cấp thư phê duyệt (Tờ Thẩm Định / Quota).',
-                    before: () => {}
-                },
-                {
-                    target: '.kanban-column[data-status="LAM_VISA"]',
-                    title: '🎫 Giai Đoạn 3: LÀM VISA (Thị Thực)',
-                    text: 'Khi đã có giấy phép từ Cục, hồ sơ được chuyển tiếp sang Văn phòng Kinh tế & Văn hóa Đài Bắc (TECO) để xin cấp thị thực lao động (Visa) dán vào hộ chiếu.',
-                    before: () => {}
-                },
-                {
-                    target: '.kanban-column[data-status="NHAN_VISA"]',
-                    title: '✅ Giai Đoạn 4: CÓ VISA',
-                    text: 'Đã nhận Visa từ TECO! Lúc này ứng viên đã đủ điều kiện pháp lý để xuất cảnh. Nhân viên sẽ tiến hành đặt vé máy bay, xếp lịch giáo dục định hướng lần cuối.',
-                    before: () => {}
-                },
-                {
-                    target: '.kanban-column[data-status="XUAT_CANH"]',
-                    title: '✈️ Giai Đoạn 5: DỰ KIẾN XUẤT CẢNH',
-                    text: 'Chốt ngày bay! Khi lao động chính thức bay sang Đài Loan, hồ sơ sẽ hoàn tất chu kỳ quản lý và được tự động chuyển sang mục <strong>✈️ Đã xuất cảnh</strong>.',
-                    before: () => {}
-                },
-                {
-                    target: '#passedKanbanContainer',
-                    title: '💡 Thao Tác Kéo Thả & Điều Hướng Thẻ',
-                    text: '• <strong>Kéo & Thả</strong>: Dùng chuột kéo bất kỳ thẻ ứng viên nào từ cột này sang cột khác để cập nhật tiến độ.<br>• <strong>Nút mũi tên</strong>: Bấm <strong>▶</strong> để tiến 1 bước hoặc <strong>◀</strong> để lùi 1 bước.<br>• Bấm <strong>⚙️ Sửa</strong> trên thẻ để cập nhật ngày tờ trình, số visa, ghi chú!',
+                    target: '#passedTableContainer',
+                    title: '💡 Bảng Theo Dõi Kiểu Excel & Sửa Nhanh',
+                    text: '• <strong>Đổi giai đoạn trực tiếp</strong>: Chọn ngay trên dropdown ở cột Giai đoạn hoặc bấm <strong>▶</strong> để tiến 1 bước.<br>• <strong>Sửa ngày & ghi chú nhanh</strong>: Bấm thẳng vào mốc ngày hoặc ô ghi chú để cập nhật.<br>• <strong>Thao tác hàng loạt</strong>: Tích chọn nhiều ứng viên để chuyển giai đoạn hoặc lưu trữ Xuất cảnh cùng lúc.',
                     before: () => {}
                 }
             ],
